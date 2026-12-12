@@ -1,0 +1,45 @@
+/* Pages de l'ancien site (fiches milliardaires et rubriques associées) relues sous actualites.fr par _worker.js :
+   identité du nouveau site (couleurs, polices, en-tête et pied de page communs). Chargée après l'ancienne feuille
+   de style, qui garde la mise en page des fiches. Règles d'en-tête et de pied de page reprises de pages.css. */
+@font-face{font-family:"Bodoni Moda";src:url(/assets/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Archivo;src:url(/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;
+  --vert:#0A3A2A;--vert-f:#062619;--or:#D4AF37;--or-f:#8A6914;--encre:#0F1B16;--gris:#4F5E57;--filet:#D9E2DC;--pale:#F1F5F2;--sur-vert:#C7D6CD;
+  --didone:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--texte:Archivo,"Helvetica Neue",Arial,sans-serif;
+  /* Variables de l'ancienne feuille, ramenées à la palette vert bouteille et or, sans mode sombre. */
+  --bg:#fff;--paper:#fff;--ink:var(--encre);--mute:var(--gris);--rule:var(--filet);--wine:var(--vert);--teal:var(--vert);
+  --gold:var(--or-f);--goldbar:linear-gradient(100deg,#8A6914,#D4AF37 45%,#8A6914);--night:var(--vert-f);--acc:#0B7A4B}
+body{background:#fff;color:var(--encre);font-family:var(--texte)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+/* Couleurs écrites en dur dans l'ancienne feuille. */
+.billet .bv{color:var(--vert)}
+.bio-nav{background:rgba(241,245,242,.97)}
+.bio-nav a:hover{color:var(--vert)}
+.hero .tagline{color:var(--or)}
+
+.pg-head{background:var(--vert);border-bottom:1px solid rgba(212,175,55,.45);font-family:var(--texte)}
+.pg-head .wrap,.pied .wrap{max-width:1100px;margin:0 auto;padding-left:20px;padding-right:20px}
+.pg-head .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;padding-top:15px;padding-bottom:13px}
+.pg-head .logo,.pied .logo{font:700 25px/1 var(--didone);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.pg-head .logo span,.pied .logo span{color:var(--or)}
+.pg-head .tag{font-size:14px;color:var(--sur-vert)}
+.pg-head nav{display:flex;gap:20px;overflow-x:auto;flex:1 1 100%}
+.pg-head nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:#fff}
+.pg-head nav a:hover{color:var(--or)}
+@media (min-width:760px){.pg-head nav{flex:0 1 auto;margin-left:auto}}
+
+.pied{background:var(--vert-f);color:#9FB7AA;font:14px/1.55 var(--texte);margin-top:20px}
+.pied .wrap{padding-top:34px;padding-bottom:28px}
+.pied-grille{display:grid;gap:26px 32px;grid-template-columns:minmax(0,1fr)}
+.pied-marque p{margin:12px 0 0;max-width:360px;line-height:1.5}
+.pied a{color:#E4ECE7;text-decoration:none}
+.pied a:hover{color:var(--or);text-decoration:underline}
+.pied h2{font:600 17px/1.2 var(--didone);color:var(--or);margin:2px 0 10px;letter-spacing:0}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied li{margin:0 0 7px}
+.pied-bas{border-top:1px solid rgba(212,175,55,.35);margin-top:28px;padding-top:16px;font-size:12.5px;line-height:1.55}
+.pied-bas p{margin:0 0 6px;max-width:920px}
+.pied-cta{display:inline-block;border:1px solid var(--or);color:#fff!important;padding:8px 14px;border-radius:2px;font-weight:600}
+.pied-cta:hover{background:var(--or);color:var(--vert-f)!important;text-decoration:none!important}
+@media (min-width:640px){.pied-grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.pied-grille{grid-template-columns:1.5fr 1fr 1fr 1fr}}

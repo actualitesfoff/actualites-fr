@@ -6,7 +6,7 @@ import { cpSync, mkdirSync, rmSync, writeFileSync, copyFileSync, readFileSync, r
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSite } from '../lib/site.mjs';
-import { footer } from '../lib/gabarit.mjs';
+import { entete, footer } from '../lib/gabarit.mjs';
 import { loadForbes } from '../lib/milliardaires.mjs';
 import { loadBillionaires } from '../lib/pipeline.mjs';
 
@@ -26,6 +26,13 @@ copyFileSync(path.join(ROOT, 'lib/marches.mjs'), path.join(OUT, 'assets/marches.
 writeFileSync(path.join(OUT, '.nojekyll'), '');
 // En-têtes servis par Cloudflare Pages : le site est indexé sur actualites.fr, jamais sur l'adresse *.pages.dev.
 writeFileSync(path.join(OUT, '_headers'), 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\n\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
+
+// En-tête et pied de page posés par _worker.js sur les pages de l'ancien site (liens absolus, toutes profondeurs).
+const worker = path.join(OUT, '_worker.js');
+const source = readFileSync(worker, 'utf8');
+const ligne = "export const GABARIT = { entete: '', pied: '' };";
+if (!source.includes(ligne)) throw new Error('_worker.js : gabarit introuvable');
+writeFileSync(worker, source.replace(ligne, `export const GABARIT = ${JSON.stringify({ entete: entete('/'), pied: footer('/') })};`));
 
 // Pied de page commun injecté dans la home : un seul texte fait foi.
 const home = path.join(OUT, 'index.html');

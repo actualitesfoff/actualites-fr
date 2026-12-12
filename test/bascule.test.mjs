@@ -62,3 +62,26 @@ test('Bascule : page 404 à liens absolus, plan du site en deux parties', () => 
   assert.deepEqual(locs, ['https://actualites.fr/', 'https://actualites.fr/elus/', 'https://actualites.fr/radar/', 'https://actualites.fr/societe/tesla/']);
   assert.match(s['sitemap-site.xml'], /<lastmod>2026-12-13<\/lastmod>/);
 });
+
+test('Bascule : pages de l’ancien site habillées aux couleurs du nouveau', async () => {
+  const { habiller } = await import('../site/_worker.js');
+  const { entete, footer } = await import('../lib/gabarit.mjs');
+  const g = { entete: entete('/'), pied: footer('/') };
+  const vieux = '<html><head><link rel="stylesheet" href="/assets/site.css"></head><body><header class="top"><a>Fortunes</a></header><main>fiche</main><footer class="band">ancien pied</footer></body></html>';
+  const neuf = habiller(vieux, g);
+  assert.match(neuf, /<link rel="stylesheet" href="\/assets\/site\.css"><link rel="stylesheet" href="\/assets\/fiches\.css">/);
+  assert.match(neuf, /<header class="pg-head">[\s\S]*href="\/recherche\/">Rechercher<\/a>/);
+  assert.match(neuf, /<footer class="pied">[\s\S]*href="\/mentions-legales\/"/);
+  assert.ok(!neuf.includes('class="top"') && !neuf.includes('ancien pied'));
+  assert.match(neuf, /<main>fiche<\/main>/);
+  assert.equal(habiller(vieux, { entete: '', pied: '' }), vieux, 'sans gabarit, page intacte');
+  assert.equal(habiller('<p>sans repères</p>', g), '<p>sans repères</p>');
+  const env = { ASSETS: { fetch: async () => new Response('', { status: 404 }) } };
+  const rec = async (url) => url.endsWith('.css') ? new Response('body{}', { headers: { 'content-type': 'text/css' } }) : new Response(vieux, { headers: { 'content-type': 'text/html; charset=utf-8', 'content-length': '999' } });
+  const worker = (await import('../site/_worker.js')).default;
+  const html = await worker.fetch(new Request('https://actualites.fr/milliardaires/x/'), env, null, rec, g);
+  assert.equal(html.headers.get('content-length'), null);
+  assert.match(await html.text(), /class="pg-head"/);
+  assert.equal(await (await worker.fetch(new Request('https://actualites.fr/assets/site.css'), env, null, rec, g)).text(), 'body{}');
+  assert.match(readFileSync(new URL('../site/assets/fiches.css', import.meta.url), 'utf8'), /--wine:var\(--vert\)[\s\S]*\.pg-head nav a\{/);
+});
