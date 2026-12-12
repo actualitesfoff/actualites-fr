@@ -31,7 +31,7 @@ Journal (entrée la plus récente en premier).
 2. **Archiver `recherchefr/actualitesfr`** (Settings > General > Archive this repository, depuis le compte recherchefr) : arrête sa collecte et son site en double, garde l'historique et les fichiers lisibles.
 3. Compte développeur X et plafond mensuel (dans 25 €/mois).
 4. Outil de lettre : Brevo retenu (voir 7).
-5. Bascule du domaine actualites.fr vers ce site (et compte Cloudflare) : plus tard, sur validation.
+5. Bascule du domaine actualites.fr : **validée le 13 déc.** (« mets le site en ligne avec cette version dès maintenant ») ; en cours (voir Journal).
 6. Avis juridique : RGPD pour l'offre Pro ; élus américains.
 7. **Brevo et UptimeRobot** (accord du 12 déc. ; comptes créés par le porteur du projet, sessions ouvertes le 12 déc. à 23:08 UTC). Faits par Claude dans le navigateur du porteur du projet le 12 déc. vers 23:15 UTC : UptimeRobot, sondes HTTP toutes les 5 min « Actualites.fr : site » (https://actualites-fr.pages.dev/) et « Actualites.fr : formulaire de contact » (https://actualites-contact.actualites-fr.workers.dev/sante), alerte par e-mail à l'adresse du compte (une sonde « actualites.fr » existait déjà) ; Brevo, domaine d'envoi `lettre.actualites.fr` ajouté (non authentifié), liste « Lettre du matin » (n° 3). Restent au porteur du projet : vérifier son téléphone dans Brevo (exigé avant le premier envoi) ; ajouter dans la zone actualites.fr (ancien compte Cloudflare, en « DNS only ») : TXT `lettre` = `brevo-code:3649aefa82fe1d56edf00321ea280b7b`, CNAME `brevo1._domainkey.lettre` → `b1.lettre-actualites-fr.dkim.brevo.com`, CNAME `brevo2._domainkey.lettre` → `b2.lettre-actualites-fr.dkim.brevo.com` (DMARC déjà conforme selon Brevo) ; créer une clé API Brevo et l'enregistrer comme secret `BREVO_API_KEY` du dépôt.
 8. Numéro de téléphone de l'hébergeur GitHub (données servies par GitHub) non repris faute de source officielle.
@@ -63,6 +63,13 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-12 23:50 UTC, Claude (Opus 5.5) : bascule du domaine préparée
+- Demande du porteur du projet (00:30 heure de Bruxelles) : mettre le site en ligne sur actualites.fr dès maintenant ; expéditeur « Actualites.fr », matin@lettre.actualites.fr, premier envoi montré avant départ (« oui ok ») ; fichier DNS nettoyé à réimporter.
+- Constaté : les 297 fiches milliardaires de l'ancien site sont servies sous actualites.fr/milliardaires/<fiche>/ (et rubriques fortunes-invisibles, influence, observatoire, etc.) ; le même contenu répond sur https://actualites-milliardaires.pages.dev (HTTP 200 sur /milliardaires/stephen-schwarzman/).
+- Fait : `site/_worker.js` et `site/_routes.json` (pour les chemins de l'ancien site seulement : notre page d'abord, sinon relecture sur l'ancien déploiement, même adresse, redirections ramenées sur actualites.fr) ; page 404 (désactive le repli « monopage » de Pages) ; plan du site en deux parties (`sitemap.xml` → `sitemap-site.xml` + `sitemap-milliardaires.xml` relu) ; site indexable sur actualites.fr (balises noindex retirées, `robots.txt` ouvert), en-tête noindex conservé sur `*.pages.dev` ; flux Atom pointant vers https://actualites.fr/radar/. Zone DNS nettoyée pour le nouveau compte (hors dépôt, remise au porteur du projet).
+- Tests exécutés : `npm test` → 93 réussis, 0 échec (dont `test/bascule.test.mjs`, réponses de l'ancien site imitées) ; build local : `_worker.js`, `_routes.json`, `404.html`, plans du site présents, 2 567 adresses.
+- Reste : import de la zone dans le nouveau compte et changement des serveurs de noms chez le bureau d'enregistrement (porteur du projet) ; rattachement de actualites.fr et www au projet Pages, redirection www → actualites.fr (Claude, dans le tableau de bord du nouveau compte) ; contrôle en ligne.
 
 ### 2026-12-12 22:55 UTC, Claude (Opus 5.5) : recherche sur le site
 - Demande du porteur du projet : services utiles en plus (réponse : Brevo, UptimeRobot, Cloudflare Web Analytics, Pagefind ; paiement plus tard, Lemon Squeezy écarté car fermé aux inscriptions depuis le 16 nov. 2026) ; « ok » pour commencer par Pagefind pendant qu'il crée les comptes Brevo et UptimeRobot.
