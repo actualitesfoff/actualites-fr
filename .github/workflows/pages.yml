@@ -58,6 +58,8 @@ jobs:
           CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT || needs.contact.outputs.endpoint }}
         run: |
           node scripts/build.mjs --data "$RUNNER_TEMP/donnees"
+          # Index de recherche (Pagefind, licence MIT, récupéré par npx : aucune dépendance ajoutée au dépôt).
+          npm run recherche
           echo "Fichiers : $(find dist -type f | wc -l) (limite de l'offre gratuite Pages : 20 000)"
       - name: Jeton présent ?
         id: cf

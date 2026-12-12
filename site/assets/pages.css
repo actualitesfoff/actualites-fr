@@ -160,3 +160,21 @@ code{font-size:.92em;background:var(--pale);padding:1px 5px;border-radius:2px}
 .garde li{margin:0 0 8px}
 @media (min-width:760px){.cas,.offres{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis-6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:520px){.fn{grid-template-columns:minmax(0,1fr);gap:6px}}
+/* Recherche (recherche/) : champ unique, résultats en liste, type en pastille. */
+.recherche{margin:8px 0 10px;max-width:760px}
+.recherche label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.recherche-ligne{display:flex;gap:8px}
+.recherche input{flex:1 1 auto;font:17px/1.4 var(--texte);color:var(--encre);border:1px solid #B9C7BF;border-radius:2px;padding:12px 14px;background:#fff}
+.recherche input:focus{outline:2px solid var(--or);outline-offset:1px;border-color:var(--vert)}
+.recherche button{flex:none;background:var(--vert);color:#fff;font:600 16px/1 var(--texte);padding:0 20px;border:0;border-radius:2px;cursor:pointer}
+.recherche button:hover{background:#114B37}
+.resultats{list-style:none;margin:8px 0 24px;padding:0;max-width:760px}
+.resultats li{border-top:1px solid var(--filet);padding:14px 0}
+.resultats li:last-child{border-bottom:1px solid var(--filet)}
+.resultats a{text-decoration:none}
+.resultats a strong{font:600 20px/1.25 var(--didone);color:var(--vert)}
+.resultats a:hover strong{text-decoration:underline}
+.resultats p{margin:6px 0 0;color:var(--gris)}
+.resultats mark{background:#F6EDC8;color:var(--encre);padding:0 1px}
+.badge.type-societe{background:var(--pale);color:var(--vert);border:1px solid var(--filet)}
+.badge.type-dirigeant{background:#FBF5E2;color:var(--or-f);border:1px solid #EADFB5}

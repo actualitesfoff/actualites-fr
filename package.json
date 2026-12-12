@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "collect": "node collect.mjs --state .state",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "recherche": "npx --yes pagefind@1.6.0 --site dist --glob \"{societe,dirigeant}/**/*.html\" --quiet"
   }
 }
