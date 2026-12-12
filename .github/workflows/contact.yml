@@ -1,55 +1,107 @@
-# Formulaire de contact : Worker Cloudflare (offre gratuite) et base D1, sans KV ni service payant.
-# Déployé par l'API Cloudflare avec curl, sans dépendance npm. Tant que les secrets ne sont pas fournis, ne fait
-# rien et l'indique (le formulaire du site prépare alors le message dans la messagerie du visiteur).
-# Secrets du dépôt attendus (Settings > Secrets and variables > Actions) :
-#   CLOUDFLARE_API_TOKEN   jeton limité au compte du projet : Workers Scripts (édition), D1 (édition)
-#   CLOUDFLARE_ACCOUNT_ID  identifiant du compte Cloudflare du projet
-#   CONTACT_SALT           chaîne aléatoire (empreinte quotidienne anti-abus, l'adresse IP n'est jamais conservée)
-#   CONTACT_ADMIN_TOKEN    chaîne aléatoire de 32 caractères au moins (lecture des messages par GET /messages)
-# Après le premier déploiement, reporter l'adresse affichée dans la variable du dépôt CONTACT_ENDPOINT.
+# Formulaire de contact : Worker Cloudflare (offre gratuite) et base D1, sans KV ni service payant, sur le compte
+# Cloudflare du site. Déployé par l'API Cloudflare avec curl, sans dépendance npm.
+# Appelé par le workflow du site (pages.yml) à chaque passage : ne redéploie que si le code, le schéma, ce fichier
+# ou les origines autorisées ont changé (empreinte VERSION), et ne renvoie l'adresse du formulaire que si le
+# Worker répond. Lancement manuel possible (Actions > Formulaire de contact > Run workflow, option « forcer »).
+#
+# Un seul secret obligatoire : CLOUDFLARE_API_TOKEN, jeton du compte Cloudflare du site avec, sur Account :
+# Cloudflare Pages (édition), Workers Scripts (édition), D1 (édition). Sans lui, rien n'est fait et le formulaire du
+# site prépare le message dans la messagerie du visiteur.
+# Facultatifs : variable CLOUDFLARE_ACCOUNT_ID (sinon, compte du site ci-dessous) ; secret CONTACT_ADMIN_TOKEN
+# (32 caractères au moins) pour lire les messages par GET /messages. Sans lui, les messages se lisent dans la console
+# D1 du tableau de bord Cloudflare (base actualites-contact). Le sel anti-abus est tiré au hasard au premier
+# déploiement puis conservé par Cloudflare : il n'est écrit ni dans le dépôt ni dans les journaux.
 name: Formulaire de contact
 
 on:
-  push:
-    branches: [main]
-    paths: ['worker/contact/**', '.github/workflows/contact.yml']
+  workflow_call:
+    outputs:
+      endpoint:
+        description: Adresse du formulaire (vide si le Worker n'est pas en service)
+        value: ${{ jobs.deploy.outputs.endpoint }}
   workflow_dispatch:
+    inputs:
+      forcer:
+        description: Redéployer même si rien n'a changé
+        type: boolean
+        default: false
 
 permissions:
   contents: read
-
-concurrency:
-  group: contact
-  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: contact
+      cancel-in-progress: false
+    outputs:
+      endpoint: ${{ steps.service.outputs.endpoint }}
     env:
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      CONTACT_SALT: ${{ secrets.CONTACT_SALT }}
+      CF_API: https://api.cloudflare.com/client/v4
+      CF_ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID || '02e01f5b7cc77c08edc2e377d371e50d' }}
       CONTACT_ADMIN_TOKEN: ${{ secrets.CONTACT_ADMIN_TOKEN }}
+      FORCER: ${{ inputs.forcer && 'oui' || 'non' }}
       SCRIPT: actualites-contact
       BASE: actualites-contact
-      ORIGINS: https://recherchefr.github.io,https://actualites.fr,https://www.actualites.fr
+      PROJET: actualites-fr
+      DOMAINES: https://actualites.fr,https://www.actualites.fr
+      # Sous-domaines workers.dev essayés, dans l'ordre, si le compte n'en a pas encore.
+      SOUS_DOMAINES: actualites-fr actualitesfr-site actualites-fr-contact
     steps:
       - uses: actions/checkout@v4
-      - name: Secrets présents ?
+      - name: Jeton présent ?
         id: ready
         run: |
-          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ] || [ -z "$CONTACT_SALT" ] || [ ${#CONTACT_ADMIN_TOKEN} -lt 32 ]; then
+          if [ -z "$CF_TOKEN" ]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Formulaire de contact non déployé : secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, CONTACT_SALT et CONTACT_ADMIN_TOKEN (32 caractères au moins) à fournir."
+            echo "::notice::Formulaire de contact non déployé : secret CLOUDFLARE_API_TOKEN à fournir (Settings > Secrets and variables > Actions)."
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Base D1 (création si absente, schéma)
+          if [ -n "$CONTACT_ADMIN_TOKEN" ] && [ ${#CONTACT_ADMIN_TOKEN} -lt 32 ]; then
+            echo "::warning::CONTACT_ADMIN_TOKEN ignoré : 32 caractères au moins."
+          fi
+      - name: État actuel (origines, empreinte, sous-domaine)
         if: steps.ready.outputs.ready == 'true'
+        id: etat
         run: |
           set -euo pipefail
-          api="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT"
+          api="$CF_API/accounts/$CF_ACCOUNT"
+          auth=(-H "Authorization: Bearer $CF_TOKEN")
+          # Origine autorisée : adresse réelle du projet Cloudflare Pages s'il existe déjà.
+          pages=$(curl -sS "${auth[@]}" "$api/pages/projects/$PROJET" | jq -r '.result.subdomain // empty')
+          origins="https://${pages:-$PROJET.pages.dev},$DOMAINES"
+          echo "ORIGINS=$origins" >> "$GITHUB_ENV"
+          admin=non; [ ${#CONTACT_ADMIN_TOKEN} -ge 32 ] && admin=oui
+          version=$( { cat worker/contact/index.mjs worker/contact/schema.sql .github/workflows/contact.yml; echo "$origins $admin"; } | sha256sum | cut -c1-16)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          actuelle=$(curl -sS "${auth[@]}" "$api/workers/scripts/$SCRIPT/settings" | jq -r '[.result.bindings[]? | select(.name == "VERSION") | .text] | first // empty')
+          if [ "$actuelle" = "$version" ] && [ "$FORCER" != "oui" ]; then
+            echo "deployer=false" >> "$GITHUB_OUTPUT"; echo "Worker à jour ($version)."
+          else
+            echo "deployer=true" >> "$GITHUB_OUTPUT"; echo "Déploiement nécessaire : ${actuelle:-absent} -> $version."
+          fi
+          sub=$(curl -sS "${auth[@]}" "$api/workers/subdomain" | jq -r '.result.subdomain // empty')
+          if [ -z "$sub" ]; then
+            for nom in $SOUS_DOMAINES; do
+              if curl -sS "${auth[@]}" -H 'Content-Type: application/json' -X PUT "$api/workers/subdomain" -d "{\"subdomain\":\"$nom\"}" | jq -e '.success' > /dev/null; then
+                sub=$nom; echo "Sous-domaine workers.dev créé : $sub.workers.dev"; break
+              fi
+            done
+          fi
+          if [ -z "$sub" ]; then
+            echo "::error::Aucun sous-domaine workers.dev sur le compte : en choisir un dans Workers & Pages (Your subdomain), puis relancer."
+            exit 1
+          fi
+          echo "SUB=$sub" >> "$GITHUB_ENV"
+      - name: Base D1 (création si absente, schéma)
+        if: steps.ready.outputs.ready == 'true' && steps.etat.outputs.deployer == 'true'
+        run: |
+          set -euo pipefail
+          api="$CF_API/accounts/$CF_ACCOUNT"
           auth=(-H "Authorization: Bearer $CF_TOKEN")
           id=$(curl -fsS "${auth[@]}" "$api/d1/database?name=$BASE" | jq -r --arg n "$BASE" '.result[] | select(.name == $n) | .uuid' | head -1)
           if [ -z "$id" ]; then
@@ -66,27 +118,53 @@ jobs:
             curl -fsS "${auth[@]}" -H 'Content-Type: application/json' -X POST "$api/d1/database/$id/query" -d "$body" | jq -e '.success' > /dev/null
           done
           echo "Schéma appliqué."
-      - name: Worker (téléversement, sous-domaine workers.dev, purge quotidienne)
-        if: steps.ready.outputs.ready == 'true'
+      - name: Worker (téléversement, workers.dev, purge quotidienne)
+        if: steps.ready.outputs.ready == 'true' && steps.etat.outputs.deployer == 'true'
         run: |
           set -euo pipefail
-          api="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT"
+          api="$CF_API/accounts/$CF_ACCOUNT"
           auth=(-H "Authorization: Bearer $CF_TOKEN")
-          jq -n --arg db "$D1_ID" --arg origins "$ORIGINS" --arg salt "$CONTACT_SALT" --arg admin "$CONTACT_ADMIN_TOKEN" '{
+          # Secrets déjà posés sur le Worker : repris tels quels (liaison « inherit »), jamais renvoyés en clair.
+          poses=$(curl -sS "${auth[@]}" "$api/workers/scripts/$SCRIPT/secrets" | jq -r '[.result[]?.name] | join(" ")')
+          secrets='[]'
+          if [[ " $poses " == *" SALT "* ]]; then
+            secrets=$(jq -c '. + [{type:"inherit", name:"SALT"}]' <<< "$secrets")
+          else
+            sel=$(openssl rand -hex 32); echo "::add-mask::$sel"
+            secrets=$(jq -c --arg v "$sel" '. + [{type:"secret_text", name:"SALT", text:$v}]' <<< "$secrets")
+            echo "Sel anti-abus tiré au hasard."
+          fi
+          if [ ${#CONTACT_ADMIN_TOKEN} -ge 32 ]; then
+            secrets=$(jq -c --arg v "$CONTACT_ADMIN_TOKEN" '. + [{type:"secret_text", name:"ADMIN_TOKEN", text:$v}]' <<< "$secrets")
+          elif [[ " $poses " == *" ADMIN_TOKEN "* ]]; then
+            secrets=$(jq -c '. + [{type:"inherit", name:"ADMIN_TOKEN"}]' <<< "$secrets")
+          fi
+          jq -n --arg db "$D1_ID" --arg origins "$ORIGINS" --arg version "$VERSION" --argjson secrets "$secrets" '{
             main_module: "index.mjs", compatibility_date: "2026-12-01",
-            bindings: [
+            bindings: ([
               { type: "d1", name: "DB", id: $db },
               { type: "plain_text", name: "ALLOWED_ORIGINS", text: $origins },
-              { type: "secret_text", name: "SALT", text: $salt },
-              { type: "secret_text", name: "ADMIN_TOKEN", text: $admin }
-            ] }' > "$RUNNER_TEMP/metadata.json"
+              { type: "plain_text", name: "VERSION", text: $version }
+            ] + $secrets) }' > "$RUNNER_TEMP/metadata.json"
           curl -fsS "${auth[@]}" -X PUT "$api/workers/scripts/$SCRIPT" \
             -F "metadata=@$RUNNER_TEMP/metadata.json;type=application/json" \
             -F "index.mjs=@worker/contact/index.mjs;filename=index.mjs;type=application/javascript+module" | jq -e '.success' > /dev/null
+          rm -f "$RUNNER_TEMP/metadata.json"
           curl -fsS "${auth[@]}" -H 'Content-Type: application/json' -X POST "$api/workers/scripts/$SCRIPT/subdomain" -d '{"enabled":true}' | jq -e '.success' > /dev/null
           curl -fsS "${auth[@]}" -H 'Content-Type: application/json' -X PUT "$api/workers/scripts/$SCRIPT/schedules" -d '[{"cron":"23 3 * * *"}]' | jq -e '.success' > /dev/null
-          sub=$(curl -fsS "${auth[@]}" "$api/workers/subdomain" | jq -r '.result.subdomain')
-          url="https://$SCRIPT.$sub.workers.dev"
-          sleep 5
-          curl -fsS "$url/sante" | jq -e '.ok' > /dev/null && echo "Worker en ligne."
-          echo "::notice::Formulaire de contact en ligne : $url/contact (à reporter dans la variable du dépôt CONTACT_ENDPOINT)."
+          echo "Worker téléversé ($VERSION), origines : $ORIGINS"
+      - name: Worker en service ?
+        if: steps.ready.outputs.ready == 'true'
+        id: service
+        run: |
+          url="https://$SCRIPT.$SUB.workers.dev"
+          # Un sous-domaine workers.dev tout neuf peut mettre une minute à répondre.
+          for _ in $(seq 1 12); do
+            if curl -fsS --max-time 10 "$url/sante" | jq -e '.ok' > /dev/null 2>&1; then
+              echo "endpoint=$url/contact" >> "$GITHUB_OUTPUT"
+              echo "::notice::Formulaire de contact en ligne : $url/contact"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::Le Worker $url ne répond pas encore : le formulaire du site reste en mode messagerie."

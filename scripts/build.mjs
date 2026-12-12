@@ -24,6 +24,8 @@ for (const file of ['render.mjs', 'signals.mjs']) copyFileSync(path.join(ROOT, '
 // Horloge des marchés partagée avec la home (site/assets/salle.mjs l'importe depuis assets/).
 copyFileSync(path.join(ROOT, 'lib/marches.mjs'), path.join(OUT, 'assets/marches.mjs'));
 writeFileSync(path.join(OUT, '.nojekyll'), '');
+// En-têtes servis par Cloudflare Pages : prévisualisation non indexée (à retirer à la bascule du domaine).
+writeFileSync(path.join(OUT, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
 
 // Pied de page commun injecté dans la home : un seul texte fait foi.
 const home = path.join(OUT, 'index.html');

@@ -4,8 +4,8 @@ Chaque matin, les cessions, achats et intentions de vente déclarés par les dir
 États-Unis, avec ce qui les rend importants : montant, fonction, ventes groupées, ventes programmées, déclarations
 tardives, et le lien vers le document officiel.
 
-- Prévisualisation du site : https://recherchefr.github.io/actualitesfr/ (non indexée)
-- Données publiées par la collecte : branche [`donnees`](https://github.com/recherchefr/actualitesfr/tree/donnees)
+- Prévisualisation du site : https://actualites-fr.pages.dev/ (Cloudflare Pages, non indexée)
+- Données publiées par la collecte : branche [`donnees`](https://github.com/actualitesfoff/actualites-fr/tree/donnees)
 - Positionnement et concurrence : [`docs/concurrence-et-positionnement.md`](docs/concurrence-et-positionnement.md)
 - État du chantier et priorités : [`RELAIS.md`](RELAIS.md)
 

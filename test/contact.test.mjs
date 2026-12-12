@@ -29,10 +29,10 @@ function d1() {
 
 const T = Date.parse('2026-12-09T22:00:00Z');
 const base = { objet: 'pro', nom: 'Camille Martin', email: 'camille@cabinet.example', societe: 'Cabinet exemple', message: 'Nous voulons suivre les cessions de nos clients dirigeants.', consentement: 'oui', site_web: '', t0: String(T - 10_000) };
-const env = db => ({ DB: db, ALLOWED_ORIGINS: 'https://recherchefr.github.io,https://actualites.fr', SALT: 'sel-de-test', ADMIN_TOKEN: 'x'.repeat(40) });
+const env = db => ({ DB: db, ALLOWED_ORIGINS: 'https://actualites-fr.pages.dev,https://actualites.fr', SALT: 'sel-de-test', ADMIN_TOKEN: 'x'.repeat(40) });
 // Envois reçus « maintenant » par le Worker : formulaire affiché 10 secondes plus tôt.
 const live = extra => ({ ...base, t0: String(Date.now() - 10_000), ...extra });
-const post = (body, { origin = 'https://recherchefr.github.io', ip = '203.0.113.7' } = {}) => new Request('https://contact.example.workers.dev/contact', {
+const post = (body, { origin = 'https://actualites-fr.pages.dev', ip = '203.0.113.7' } = {}) => new Request('https://contact.example.workers.dev/contact', {
   method: 'POST', body: new URLSearchParams(body).toString(),
   headers: { 'Content-Type': 'application/x-www-form-urlencoded', Origin: origin, 'CF-Connecting-IP': ip },
 });
@@ -53,7 +53,7 @@ test('Réception : message conservé, référence renvoyée, origine contrôlée
   const db = d1();
   const res = await worker.fetch(post(live()), env(db));
   assert.equal(res.status, 201);
-  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://recherchefr.github.io');
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://actualites-fr.pages.dev');
   const corps = await res.json();
   assert.match(corps.reference, /^[0-9A-F]{8}$/);
   const rows = db.raw.prepare('SELECT * FROM messages').all();

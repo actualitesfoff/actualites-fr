@@ -44,7 +44,8 @@ test('Pages institutionnelles : sept pages, éditeur, hébergeurs, limites d’u
   assert.match(ml, /2025-001763387/);
   assert.match(ml, /Pierre Thoney, en qualité de représentant légal/);
   assert.match(ml, /GitHub, Inc\./);
-  assert.match(ml, /Cloudflare, Inc\., 101 Townsend Street/);
+  assert.match(ml, /hébergé par Cloudflare, Inc\. \(service Cloudflare Pages\), 101 Townsend Street/);
+  assert.match(pages['confidentialite/index.html'], /Il s’agit de Cloudflare, Inc\./);
   assert.match(pages['cgu/index.html'], /13107\(c\)/);
   assert.match(pages['confidentialite/index.html'], /ne dépose aucun cookie/);
   assert.match(pages['sources/index.html'], /Clerk of the House/);
@@ -124,7 +125,7 @@ test('Élus : page publique sur PTR réels, avertissement 13107(c), liens vers l
   assert.match(html, /Rapports déposés sur papier/);
   assert.match(html, /Sénat/);
   assert.ok(!html.includes(EM_DASH));
-  for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/(disclosures-clerk\.house\.gov\/public_disc\/|raw\.githubusercontent\.com\/recherchefr\/actualitesfr\/donnees\/)/, href);
+  for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/(disclosures-clerk\.house\.gov\/public_disc\/|raw\.githubusercontent\.com\/actualitesfoff\/actualites-fr\/donnees\/)/, href);
   const home = elusHome(data);
   assert.equal(home.achatsRecents.length + home.ventesRecents.length <= 10, true);
   assert.ok(home.ventesRecents.every(o => o.direction === 'vente'));

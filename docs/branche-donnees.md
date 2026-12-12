@@ -1,6 +1,6 @@
 # Actualites.fr Intelligence : données publiées
 
-Branche générée automatiquement par le workflow `Collecte horaire` du dépôt recherchefr/actualitesfr (code de la branche `main`). Ne pas modifier à la main : chaque exécution remplace cette branche par un commit unique.
+Branche générée automatiquement par le workflow `Collecte horaire` du dépôt actualitesfoff/actualites-fr (code de la branche `main`). Ne pas modifier à la main : chaque exécution remplace cette branche par un commit unique.
 
 - `public/latest.json` : vue consommée par la page Radar (entreprises suivies, identités vérifiées, documents officiels, couverture médiatique).
 - `public/status.json` : état des sources et des 24 dernières exécutions, y compris les échecs.

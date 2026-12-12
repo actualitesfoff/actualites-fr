@@ -100,7 +100,7 @@ test('Lettre du matin arrêtée à 6 h (Paris) sur déclarations AMF réelles, j
   assert.ok(!all.includes('<script>alert'), 'échappement');
   assert.ok(all.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
   // Liens externes : documents officiels, fiches actualites.fr et nos propres données publiques uniquement.
-  for (const [, href] of all.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/(www\.sec\.gov|bdif\.amf-france\.org|actualites\.fr|raw\.githubusercontent\.com\/recherchefr\/actualitesfr\/donnees)\//, href);
+  for (const [, href] of all.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/(www\.sec\.gov|bdif\.amf-france\.org|actualites\.fr|raw\.githubusercontent\.com\/actualitesfoff\/actualites-fr\/donnees)\//, href);
   const index = JSON.parse(files['societes/index.json']);
   assert.ok(Object.values(index.societes).includes('l-air-liquide'));
   assert.ok(Object.values(index.dirigeants).includes('benoit-potier'));

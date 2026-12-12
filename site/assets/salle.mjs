@@ -4,7 +4,7 @@
 // liens externes limités aux documents officiels (sec.gov, bdif.amf-france.org).
 import { duree, etatMarche, prochaineLettre, prochainScan } from './marches.mjs';
 
-const BASE = 'https://raw.githubusercontent.com/recherchefr/actualitesfr/donnees/public/';
+const BASE = 'https://raw.githubusercontent.com/actualitesfoff/actualites-fr/donnees/public/';
 const DAY = 86_400_000;
 const calme = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);

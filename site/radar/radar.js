@@ -3,7 +3,7 @@
 // et seuls les liens https ou internes aux fiches sont rendus cliquables.
 import { bulletinHTML, signalLabel, fmtDate, fmtDateTime } from './lib/render.mjs';
 
-const DATA_BASE = 'https://raw.githubusercontent.com/recherchefr/actualitesfr/donnees/public/';
+const DATA_BASE = 'https://raw.githubusercontent.com/actualitesfoff/actualites-fr/donnees/public/';
 const STALE_AFTER_MS = 3 * 3_600_000;
 const $ = id => document.getElementById(id);
 

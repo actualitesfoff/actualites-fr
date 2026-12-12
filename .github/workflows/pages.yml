@@ -1,13 +1,17 @@
-# Site de prévisualisation sur GitHub Pages (gratuit pour un dépôt public), tant que actualites.fr sert l'ancien
-# site. Reconstruit après chaque collecte : home, Radar, pages sociétés et dirigeants, lettre du matin et archive,
-# générées depuis la branche « donnees ». Tant que Pages n'est pas activé (Settings > Pages > Source : GitHub
-# Actions), le site est construit et vérifié mais pas déployé, sans échec.
+# Site de prévisualisation sur Cloudflare Pages (offre gratuite, compte Cloudflare du site), tant que actualites.fr
+# sert l'ancien site. Reconstruit après chaque collecte : home, Radar, pages sociétés et dirigeants, lettre du matin
+# et archive, générées depuis la branche « donnees ». Le formulaire de contact (Worker et base D1) est mis en place
+# ou mis à jour au passage par contact.yml, et son adresse est injectée dans la page contact/.
+# Envoi direct depuis GitHub Actions (wrangler pages deploy, récupéré à l'exécution par npx, licence MIT ou
+# Apache-2.0) : aucune build Cloudflare consommée, aucune dépendance ajoutée au dépôt.
+# Un seul secret attendu : CLOUDFLARE_API_TOKEN (voir contact.yml). Sans lui, le site est construit et vérifié mais
+# pas déployé, sans échec.
 name: Site de prévisualisation
 
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'lib/**', 'scripts/build.mjs', 'config/**', 'data/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'lib/**', 'scripts/build.mjs', 'config/**', 'data/**', 'worker/**', '.github/workflows/pages.yml', '.github/workflows/contact.yml']
   workflow_run:
     workflows: ['Collecte horaire']
     types: [completed]
@@ -15,19 +19,27 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: site
+  cancel-in-progress: false
 
 jobs:
-  build:
+  contact:
+    uses: ./.github/workflows/contact.yml
+    secrets: inherit
+
+  site:
+    needs: contact
+    # Le site part même si le formulaire n'a pas pu être déployé (il reste alors en mode messagerie).
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      enabled: ${{ steps.pages.outputs.enabled }}
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_API: https://api.cloudflare.com/client/v4
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || '02e01f5b7cc77c08edc2e377d371e50d' }}
+      PROJET: actualites-fr
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,32 +53,44 @@ jobs:
           if git fetch -q --depth 1 origin donnees; then git checkout -q FETCH_HEAD -- . && echo "Données récupérées."; else echo "Pas encore de données."; fi
       - name: Construction
         env:
-          # Adresse du Worker du formulaire de contact (variable du dépôt, fixée après le premier déploiement de
-          # .github/workflows/contact.yml). Absente : le formulaire prépare le message dans la messagerie du visiteur.
-          CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
-        run: node scripts/build.mjs --data "$RUNNER_TEMP/donnees"
-      - name: Pages activé ?
-        id: pages
-        env:
-          GH_TOKEN: ${{ github.token }}
+          # Adresse du formulaire : variable du dépôt CONTACT_ENDPOINT si elle est fixée, sinon celle du Worker en
+          # service. Absente : le formulaire prépare le message dans la messagerie du visiteur.
+          CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT || needs.contact.outputs.endpoint }}
         run: |
-          if gh api "repos/${GITHUB_REPOSITORY}/pages" > /dev/null 2>&1; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          node scripts/build.mjs --data "$RUNNER_TEMP/donnees"
+          echo "Fichiers : $(find dist -type f | wc -l) (limite de l'offre gratuite Pages : 20 000)"
+      - name: Jeton présent ?
+        id: cf
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Site construit mais non déployé : secret CLOUDFLARE_API_TOKEN à fournir (Settings > Secrets and variables > Actions)."
           else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::GitHub Pages n'est pas activé : site construit mais non déployé (Settings > Pages > Source : GitHub Actions)."
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
-      - if: steps.pages.outputs.enabled == 'true'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    if: needs.build.outputs.enabled == 'true'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Projet Cloudflare Pages (création si absent)
+        if: steps.cf.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          api="$CF_API/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects"
+          auth=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          sub=$(curl -sS "${auth[@]}" "$api/$PROJET" | jq -r '.result.subdomain // empty')
+          if [ -z "$sub" ]; then
+            sub=$(curl -fsS "${auth[@]}" -H 'Content-Type: application/json' -X POST "$api" \
+              -d "{\"name\":\"$PROJET\",\"production_branch\":\"main\"}" | jq -r '.result.subdomain')
+            echo "Projet Pages créé."
+          fi
+          echo "SITE=https://$sub" >> "$GITHUB_ENV"
+      - name: Déploiement
+        if: steps.cf.outputs.ready == 'true'
+        run: |
+          npx --yes wrangler@4 pages deploy dist --project-name "$PROJET" --branch main \
+            --commit-hash "$GITHUB_SHA" --commit-message "Site du $(date -u +%Y-%m-%dT%H:%MZ)" --commit-dirty=true
+      - name: Vérification
+        if: steps.cf.outputs.ready == 'true'
+        run: |
+          for _ in $(seq 1 6); do
+            if curl -fsS --max-time 15 "$SITE/" | grep -q 'Actualites.fr'; then echo "::notice::Site en ligne : $SITE/"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::$SITE/ ne répond pas après le déploiement."; exit 1
