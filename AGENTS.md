@@ -44,6 +44,7 @@ lib/            moteur : net (client HTTP borné, liste blanche), parse (GDELT, 
                 amf et pdf (déclarations AMF), edgar-current (flux SEC), congres et zip (élus de la Chambre, STOCK Act),
                 senat (élus du Sénat, site eFD après accord), pages (sociétés, dirigeants, lettre du matin), elus,
                 milliardaires, institution (pages légales et méthode), contact (formulaire), intelligence (offre pro),
+                recherche (page de recherche, index Pagefind),
                 gabarit (en-tête et pied de page communs), site (assemblage), marches, journal
 worker/contact/ Worker Cloudflare et base D1 du formulaire de contact (déployé par .github/workflows/contact.yml)
 collect.mjs     collecte : node collect.mjs --state <dossier>
@@ -75,8 +76,9 @@ npm run collect   # collecte réelle dans .state/ (réseau requis)
 ```
 
 Node 20 ou plus. Aucune dépendance npm à ce jour : en ajouter une seulement si indispensable, licence notée.
-Seule exception, hors du dépôt : `wrangler` (Cloudflare, MIT ou Apache-2.0), récupéré par `npx` dans le workflow
-`pages` pour envoyer le site sur Cloudflare Pages.
+Seules exceptions, hors du dépôt et récupérées par `npx` dans le workflow `pages` : `wrangler` (Cloudflare, MIT ou
+Apache-2.0) pour envoyer le site sur Cloudflare Pages, `pagefind` 1.6.0 (MIT) pour l'index de recherche
+(`npm run recherche` après `npm run build`).
 
 ## 5. Git, déploiement, agilité
 

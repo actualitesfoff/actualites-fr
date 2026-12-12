@@ -13,7 +13,7 @@ Journal (entrée la plus récente en premier).
 | Dirigeants (Form 4) | Validé en réel le 9 déc. : première collecte GitHub (518 dépôts, 483 transactions du portefeuille), 3 transactions contrôlées contre le XML SEC (identiques). Flux « Latest Filings » ajouté (PR #1) : l'index quotidien arrive avec plusieurs jours de retard et répond 403 quand il manque. |
 | AMF | Lecteur livré (`lib/amf.mjs`, `lib/pdf.mjs`) : liste BDIF, PDF convertis par pdftotext, lecture prudente (remises d'actions de performance, allers-retours, ventes liées à un plan, hors marché, déclarations tardives). Validé en direct depuis l'environnement Claude le 9 déc. (40 déclarations, 0 erreur) et depuis GitHub Actions le 9 déc. à 17:55 UTC (61 appels, 0 erreur : pas de blocage des IP non françaises constaté). |
 | Marque et home | Nom du site : Actualites.fr (sans accent), sous-titre « Actualités financières » (demande du porteur du projet, 9 déc.). Home : bandeau d'état en direct, salle de scan (comptes à rebours marchés, scan, lettre ; radar des opérations sur 7 jours ; journal du dernier passage), Wall Street avant Paris. Calendriers NYSE et Euronext Paris 2026 et 2027 dans `lib/marches.mjs`, à prolonger fin 2027. |
-| Site | **En ligne : https://actualites-fr.pages.dev/** (Cloudflare Pages, compte du site, constaté le 12 déc. à 22:33 UTC : HTTP 200, en-têtes `x-robots-tag: noindex, nofollow`, `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, mentions légales « hébergé par Cloudflare, Inc. (service Cloudflare Pages) »). Reconstruit après chaque collecte (runs 49034791167 puis 49035262596, succès). Pages générées depuis la branche `donnees` : home, Radar, sociétés, dirigeants, annuaires, lettre du matin et archive, élus, milliardaires, pages légales, contact, Intelligence Pro (build du 12 déc. : 954 sociétés, 1 593 déclarants, 2 587 fichiers sur 20 000 permis). Domaine actualites.fr inchangé (ancien site). |
+| Site | **En ligne : https://actualites-fr.pages.dev/** (Cloudflare Pages, compte du site, constaté le 12 déc. à 22:33 UTC : HTTP 200, en-têtes `x-robots-tag: noindex, nofollow`, `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, mentions légales « hébergé par Cloudflare, Inc. (service Cloudflare Pages) »). Reconstruit après chaque collecte (runs 49034791167 puis 49035262596, succès). Pages générées depuis la branche `donnees` : home, Radar, sociétés, dirigeants, annuaires, lettre du matin et archive, élus, milliardaires, pages légales, contact, Intelligence Pro, recherche (`recherche/` : sociétés et dirigeants par nom, symbole, ISIN ou CIK ; index Pagefind construit au build, 2 547 pages indexées le 12 déc., recherche exécutée dans le navigateur) (build du 12 déc. : 954 sociétés, 1 593 déclarants, 2 587 fichiers sur 20 000 permis). Domaine actualites.fr inchangé (ancien site). |
 | Lettre du matin | Arrêtée par la collecte dans `public/lettres/<date>.json` au premier passage après 6 h (Paris) chaque jour ouvré, jamais réécrite ; attente jusqu'à 10 h si SEC ou AMF en retard, puis publication avec avertissement. Lettres arrêtées constatées : 9, 10 et 11 déc. (celle du 11 à 06:56 UTC) ; aucune le samedi 12. Aucun envoi par e-mail. |
 | Lecture prudente | Requalifiés : achats automatiques ESPP, réinvestissement de dividendes, plan retraite (sortis des achats et des achats groupés : les 30 « acheteurs » TSMC du 9 déc. étaient l'ESPP) ; signalés : ventes pour régler l'impôt, date d'opération postérieure à la déclaration (Eramet). Proches d'un dirigeant (personnes physiques) : nom non repris, aucune page. |
 | Élus américains | Chambre des représentants (PR #11) et Sénat (PR #14). Chambre : index du Clerk relu toutes les 6 h, rapports PTR des 60 derniers jours, 25 par passage ; constaté en production le 9 déc. à 21:21 UTC (20 rapports, 152 opérations, 5 papier). Sénat : site eFD, conditions d'utilisation acceptées au nom du projet par son porteur le 9 déc. 2026 ; session, liste des PTR reçus depuis 60 jours, 20 rapports par passage ; validé en réel depuis l'environnement Claude le 9 déc. à 22:02 UTC (19 appels sans erreur, 17 rapports, 156 opérations), constaté en production le 9 déc. à 22:07 UTC (19 appels, 0 erreur) et toujours ok le 12 déc. L'État du sénateur n'est pas donné par la liste eFD. Partie gratuite uniquement (5 U.S.C. § 13107(c)). |
@@ -30,10 +30,11 @@ Journal (entrée la plus récente en premier).
 1. Valider le persona et l'offre (`docs/concurrence-et-positionnement.md`), dont la priorité redonnée à l'AMF et la FSMA.
 2. **Archiver `recherchefr/actualitesfr`** (Settings > General > Archive this repository, depuis le compte recherchefr) : arrête sa collecte et son site en double, garde l'historique et les fichiers lisibles.
 3. Compte développeur X et plafond mensuel (dans 25 €/mois).
-4. Outil de lettre d'information (offre gratuite) et adresse d'expédition.
+4. Outil de lettre : Brevo retenu (voir 7).
 5. Bascule du domaine actualites.fr vers ce site (et compte Cloudflare) : plus tard, sur validation.
 6. Avis juridique : RGPD pour l'offre Pro ; élus américains.
-7. Numéro de téléphone de l'hébergeur GitHub (données servies par GitHub) non repris faute de source officielle.
+7. Comptes **Brevo** (lettre du matin par e-mail, offre gratuite : 300 envois par jour) et **UptimeRobot** (surveillance du site et du formulaire) : accord donné le 12 déc. (« ok », 23:49 heure de Bruxelles), comptes à créer par le porteur du projet. Brevo demandera des enregistrements DNS sur actualites.fr, zone de l'ancien compte Cloudflare : à ajouter par le porteur du projet.
+8. Numéro de téléphone de l'hébergeur GitHub (données servies par GitHub) non repris faute de source officielle.
 
 ## Priorités
 
@@ -62,6 +63,14 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-12 23:05 UTC, Claude (Opus 5.5) : recherche sur le site
+- Demande du porteur du projet : services utiles en plus (réponse : Brevo, UptimeRobot, Cloudflare Web Analytics, Pagefind ; paiement plus tard, Lemon Squeezy écarté car fermé aux inscriptions depuis le 16 nov. 2026) ; « ok » pour commencer par Pagefind pendant qu'il crée les comptes Brevo et UptimeRobot.
+- Fait : `lib/recherche.mjs` (page `recherche/`, exemples tirés des données, états vide et sans index) ; pages sociétés et dirigeants marquées pour l'index (nom, identifiants, fonctions, déclarants ; tableaux exclus) ; lien « Rechercher » dans la navigation et la home ; `npm run recherche` (Pagefind 1.6.0 par npx) dans `pages.yml` ; styles ; mention dans la page Confidentialité.
+- Tests exécutés : `npm test` → 90 réussis, 0 échec ; index construit localement sur les données du 12 déc. (2 547 pages, langue fr, 5 158 fichiers au total) ; navigateur sans interface (Chrome, Playwright) : « Tesla » 4 résultats dont la société en tête, « TSLA » 1, « FR0000120073 » 1 (L'Air Liquide), « Icahn » 3, « zzqxw » 0 avec message ; captures bureau et mobile relues.
+- Déploiement constaté : à constater après fusion.
+- Coûts et quotas : aucun.
+- Prochaine priorité : lettre par e-mail dès que le compte Brevo existe ; formulaire 144.
 
 ### 2026-12-12 22:45 UTC, Claude (Opus 5.5) : bascule faite, site et formulaire en ligne
 - Le porteur du projet a installé l'application GitHub de Claude sur `actualitesfoff` et enregistré le secret `CLOUDFLARE_API_TOKEN` (23:23 heure de Bruxelles, « c fait »).

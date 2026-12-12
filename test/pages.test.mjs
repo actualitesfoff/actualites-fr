@@ -85,6 +85,13 @@ test('Lettre du matin arrêtée à 6 h (Paris) sur déclarations AMF réelles, j
   assert.equal(stats.lettres, 1);
   const airLiquide = files['societe/l-air-liquide/index.html'];
   assert.ok(airLiquide, 'page société Air Liquide');
+  // Recherche (Pagefind) : nom et identifiants indexés, tableaux exclus.
+  assert.match(airLiquide, /<div data-pagefind-body>/);
+  assert.match(airLiquide, /data-pagefind-meta="type:Société"/);
+  assert.match(airLiquide, /data-pagefind-meta="pays:France"/);
+  assert.match(airLiquide, /<h1><span data-pagefind-meta="title">L(?:&#39;|')AIR LIQUIDE<\/span> : qui achète, qui vend<\/h1>/);
+  assert.match(airLiquide, /<div data-pagefind-ignore>\s*<h2 class="h2">Achats et ventes déclarés<\/h2>/);
+  assert.match(files['dirigeant/benoit-potier/index.html'], /data-pagefind-meta="type:Dirigeant"[\s\S]*<span data-pagefind-meta="title">BENOIT POTIER<\/span>/);
   assert.match(airLiquide, /1 cession pour 13\s861\s445\s€/);
   assert.match(airLiquide, /href="\.\.\/\.\.\/dirigeant\/benoit-potier\/"/);
   assert.ok(files['dirigeant/benoit-potier/index.html'].includes('PRESIDENT DU CONSEIL D'));
