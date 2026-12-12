@@ -64,11 +64,11 @@ Journal (entrée la plus récente en premier).
 
 ## Journal
 
-### 2026-12-12 23:05 UTC, Claude (Opus 5.5) : recherche sur le site
+### 2026-12-12 22:55 UTC, Claude (Opus 5.5) : recherche sur le site
 - Demande du porteur du projet : services utiles en plus (réponse : Brevo, UptimeRobot, Cloudflare Web Analytics, Pagefind ; paiement plus tard, Lemon Squeezy écarté car fermé aux inscriptions depuis le 16 nov. 2026) ; « ok » pour commencer par Pagefind pendant qu'il crée les comptes Brevo et UptimeRobot.
 - Fait : `lib/recherche.mjs` (page `recherche/`, exemples tirés des données, états vide et sans index) ; pages sociétés et dirigeants marquées pour l'index (nom, identifiants, fonctions, déclarants ; tableaux exclus) ; lien « Rechercher » dans la navigation et la home ; `npm run recherche` (Pagefind 1.6.0 par npx) dans `pages.yml` ; styles ; mention dans la page Confidentialité.
 - Tests exécutés : `npm test` → 90 réussis, 0 échec ; index construit localement sur les données du 12 déc. (2 547 pages, langue fr, 5 158 fichiers au total) ; navigateur sans interface (Chrome, Playwright) : « Tesla » 4 résultats dont la société en tête, « TSLA » 1, « FR0000120073 » 1 (L'Air Liquide), « Icahn » 3, « zzqxw » 0 avec message ; captures bureau et mobile relues.
-- Déploiement constaté : à constater après fusion.
+- Déploiement constaté : PR #3 fusionnée (`45b8843`), site redéployé (run 49037125753, succès) ; en ligne à 23:00 UTC : `pagefind/pagefind-entry.json` (1.6.0, 2 547 pages, fr), `recherche/` en HTTP 200 ; dans le Chrome du porteur du projet, « Musk » donne 2 résultats (Musk Elon, Tesla). Le premier chargement attend une à deux secondes (module de recherche).
 - Coûts et quotas : aucun.
 - Prochaine priorité : lettre par e-mail dès que le compte Brevo existe ; formulaire 144.
 
