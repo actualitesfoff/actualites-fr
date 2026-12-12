@@ -1,0 +1,64 @@
+// Bascule du domaine : nouveau site d'abord, ancien site (fiches milliardaires) en relais pour ce qui manque ici,
+// plan du site, indexation. Réponses de l'ancien site imitées (fictives) : seule la logique est testée.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import worker, { ANCIEN } from '../site/_worker.js';
+import { page404, sitemaps } from '../lib/site.mjs';
+
+const assets = existants => ({ fetch: async req => {
+  const p = new URL(req.url).pathname;
+  return existants[p] ? new Response(existants[p], { status: 200 }) : new Response('introuvable', { status: 404 });
+} });
+const ancien = pages => async (url, init) => {
+  const p = url.slice(ANCIEN.length);
+  if (p === '/milliardaires/vieux/') return new Response('', { status: 301, headers: { location: ANCIEN + '/milliardaires/nouveau/', 'set-cookie': 'x=1' } });
+  return pages[p] ? new Response(init.method === 'HEAD' ? null : pages[p], { status: 200, headers: { 'content-type': 'text/html' } }) : new Response('non', { status: 404 });
+};
+const req = (p, method = 'GET') => new Request('https://actualites.fr' + p, { method });
+
+test('Bascule : le nouveau site d’abord, l’ancien pour ce qui manque, 404 sinon', async () => {
+  const env = { ASSETS: assets({ '/milliardaires/': 'nouvelle page' }) };
+  const rec = ancien({ '/milliardaires/elon-musk/': 'fiche', '/sitemap.xml': '<urlset/>' });
+  assert.equal(await (await worker.fetch(req('/milliardaires/'), env, null, rec)).text(), 'nouvelle page');
+  const fiche = await worker.fetch(req('/milliardaires/elon-musk/'), env, null, rec);
+  assert.equal(fiche.status, 200);
+  assert.equal(await fiche.text(), 'fiche');
+  const absente = await worker.fetch(req('/milliardaires/inconnu/'), env, null, rec);
+  assert.equal(absente.status, 404);
+  assert.equal(await absente.text(), 'introuvable', 'notre page 404, pas celle de l’ancien site');
+  const redir = await worker.fetch(req('/milliardaires/vieux/'), env, null, rec);
+  assert.equal(redir.status, 301);
+  assert.equal(redir.headers.get('location'), 'https://actualites.fr/milliardaires/nouveau/', 'redirection ramenée sur actualites.fr');
+  assert.equal(redir.headers.get('set-cookie'), null);
+  assert.equal(await (await worker.fetch(req('/sitemap-milliardaires.xml'), env, null, rec)).text(), '<urlset/>');
+  assert.equal((await worker.fetch(req('/milliardaires/elon-musk/', 'POST'), env, null, rec)).status, 405);
+  const tete = await worker.fetch(req('/milliardaires/elon-musk/', 'HEAD'), env, null, rec);
+  assert.equal(tete.status, 200);
+  const panne = await worker.fetch(req('/sitemap-milliardaires.xml'), env, null, async () => { throw new Error('réseau'); });
+  assert.equal(panne.status, 502);
+});
+
+test('Bascule : routes limitées à l’ancien site, nos pages exclues, indexation seulement sur actualites.fr', () => {
+  const routes = JSON.parse(readFileSync(new URL('../site/_routes.json', import.meta.url), 'utf8'));
+  assert.equal(routes.version, 1);
+  assert.ok(routes.include.length + routes.exclude.length <= 100);
+  assert.ok(routes.include.includes('/milliardaires/*'));
+  for (const p of ['/milliardaires/', '/milliardaires/index.json', '/assets/pages.css', '/assets/fonts/*']) assert.ok(routes.exclude.includes(p), p);
+  for (const p of ['/', '/recherche/*', '/societe/*', '/contact/*', '/intelligence/*']) assert.ok(!routes.include.includes(p), p);
+  assert.match(readFileSync(new URL('../site/robots.txt', import.meta.url), 'utf8'), /Allow: \/\n\nSitemap: https:\/\/actualites\.fr\/sitemap\.xml/);
+  assert.match(readFileSync(new URL('../scripts/build.mjs', import.meta.url), 'utf8'), /https:\/\/:project\.pages\.dev\/\*\\n  X-Robots-Tag: noindex/);
+});
+
+test('Bascule : page 404 à liens absolus, plan du site en deux parties', () => {
+  const p = page404();
+  assert.match(p, /<h1>Page introuvable<\/h1>/);
+  assert.match(p, /href="\/assets\/pages\.css"/);
+  assert.match(p, /href="\/recherche\/"/);
+  assert.ok(!p.includes('noindex'));
+  const s = sitemaps(['societe/tesla/index.html', 'lettre/2026-12-11/lettre.md', '404.html', 'elus/index.html'], '2026-12-13T08:00:00Z');
+  assert.match(s['sitemap.xml'], /<loc>https:\/\/actualites\.fr\/sitemap-site\.xml<\/loc>[\s\S]*<loc>https:\/\/actualites\.fr\/sitemap-milliardaires\.xml<\/loc>/);
+  const locs = [...s['sitemap-site.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.deepEqual(locs, ['https://actualites.fr/', 'https://actualites.fr/elus/', 'https://actualites.fr/radar/', 'https://actualites.fr/societe/tesla/']);
+  assert.match(s['sitemap-site.xml'], /<lastmod>2026-12-13<\/lastmod>/);
+});
