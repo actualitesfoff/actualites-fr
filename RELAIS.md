@@ -64,6 +64,12 @@ Journal (entrée la plus récente en premier).
 
 ## Journal
 
+### 2026-12-13 00:05 UTC, Claude (Opus 5.5) : fiches de l'ancien site aux couleurs du nouveau
+- Demandes du porteur du projet (00:48, heure de Bruxelles) : supprimer smtp2go et news.actualites.fr de la zone (« oui ») ; « tout mettre au style actuel pour avoir une cohérence » ; clé API Brevo enregistrée (secret `BREVO_API_KEY`, non vérifiable par Claude : chemin Actions refusé par le proxy).
+- Fait : `_worker.js` habille les pages HTML relues sur l'ancien site (en-tête et pied de page du nouveau site injectés au build, `assets/fiches.css` chargée après l'ancienne feuille : palette vert bouteille et or, sans mode sombre, polices du site) ; `entete()` extrait de `lib/gabarit.mjs`. Contenu des fiches inchangé, dépôt de l'ancien site non modifié. Zone DNS remise sans smtp2go ni news.actualites.fr.
+- Tests exécutés : `npm test` → 94 réussis, 0 échec ; rendu local (Chrome sans interface, fiche Stephen Schwarzman réelle + ancienne feuille réelle) relu en bureau et mobile.
+- Prochaine priorité : constater sur *.pages.dev, puis lettre par e-mail (Brevo).
+
 ### 2026-12-12 23:50 UTC, Claude (Opus 5.5) : bascule du domaine préparée
 - Demande du porteur du projet (00:30 heure de Bruxelles) : mettre le site en ligne sur actualites.fr dès maintenant ; expéditeur « Actualites.fr », matin@lettre.actualites.fr, premier envoi montré avant départ (« oui ok ») ; fichier DNS nettoyé à réimporter.
 - Constaté : les 297 fiches milliardaires de l'ancien site sont servies sous actualites.fr/milliardaires/<fiche>/ (et rubriques fortunes-invisibles, influence, observatoire, etc.) ; le même contenu répond sur https://actualites-milliardaires.pages.dev (HTTP 200 sur /milliardaires/stephen-schwarzman/).
