@@ -1,0 +1,162 @@
+/* Pages générées (sociétés, dirigeants, lettre, élus, milliardaires, pages institutionnelles) : même identité que la home.
+   Vert bouteille et or sur papier blanc, titres et montants en Bodoni Moda, texte et tableaux en Archivo
+   (polices hébergées dans assets/fonts, licence SIL OFL 1.1). */
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--vert:#0A3A2A;--vert-f:#062619;--or:#D4AF37;--or-f:#8A6914;--encre:#0F1B16;--gris:#4F5E57;--filet:#D9E2DC;--pale:#F1F5F2;--sur-vert:#C7D6CD;--vente:#9B1C31;--vente-f:#FBEAED;--achat:#0B7A4B;--achat-f:#E3F3EA;--didone:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--texte:Archivo,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--encre);font:16px/1.55 var(--texte);overflow-x:clip}
+a{color:var(--vert);text-underline-offset:3px}
+a:hover{color:var(--achat)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.muted{color:var(--gris)}
+.small{font-size:13px}
+.pg-head{background:var(--vert);border-bottom:1px solid rgba(212,175,55,.45)}
+.pg-head .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;padding-top:15px;padding-bottom:13px}
+.logo{font:700 25px/1 var(--didone);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--or)}
+.tag{font-size:14px;color:var(--sur-vert)}
+.pg-head nav{display:flex;gap:20px;overflow-x:auto;flex:1 1 100%}
+.pg-head nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:#fff}
+.pg-head nav a:hover{color:var(--or)}
+main.wrap{padding-top:28px;padding-bottom:48px}
+.crumbs{margin:0 0 10px}
+h1{font:600 34px/1.08 var(--didone);margin:0 0 12px;letter-spacing:-.015em;color:var(--vert)}
+.lead{font-size:17px;margin:0 0 20px;max-width:760px}
+.h2{font:600 25px/1.15 var(--didone);color:var(--vert);border-top:1px solid var(--or-f);padding-top:12px;margin:34px 0 12px}
+.kpis{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin:0 0 16px}
+.kpis div{border:1px solid var(--filet);border-top:3px solid var(--vert);border-radius:2px;padding:13px 15px}
+.kpis b{display:block;font:600 21px/1.2 var(--didone);color:var(--or-f);font-variant-numeric:lining-nums}
+.kpis span{font-size:13px;color:var(--gris)}
+.tbl{overflow-x:auto;border:1px solid var(--filet);border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:13px;font-weight:600;color:#fff;background:var(--vert);padding:9px 10px;white-space:nowrap}
+td{padding:10px;border-top:1px solid var(--filet);vertical-align:top}
+tbody tr:nth-child(even) td{background:#FAFCFB}
+.num{text-align:right}
+.amt{font-weight:700;white-space:nowrap;color:var(--encre)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.p-vente{background:var(--vente-f);color:var(--vente)}
+.p-achat{background:var(--achat-f);color:var(--achat)}
+.flag{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border:1px solid var(--filet);border-radius:2px;color:var(--gris);margin:6px 6px 0 0}
+.people{columns:2 260px;padding-left:18px}
+.people li{margin:0 0 6px;break-inside:avoid}
+.cta-box{background:var(--pale);border:1px solid var(--filet);border-left:4px solid var(--or);border-radius:2px;padding:16px 18px;margin:24px 0}
+.cta-box>strong{font:600 20px/1.2 var(--didone);color:var(--vert)}
+.warn{background:var(--vente-f);border:1px solid var(--vente);border-radius:2px;padding:10px 14px;color:#6E1323}
+ol.letter{padding-left:22px;margin:8px 0}
+ol.letter li{margin:0 0 14px}
+ol.letter li::marker{color:var(--or-f);font-weight:700}
+ol.letter p{margin:2px 0}
+.li-h{font-size:16px}
+.li-h .amt{font:600 19px/1.2 var(--didone);color:var(--or-f);font-variant-numeric:lining-nums tabular-nums}
+.nav-letters{margin-top:26px;font-weight:600}
+.pied{background:var(--vert-f);color:#9FB7AA;font-size:14px;margin-top:20px}
+.pied .wrap{padding-top:34px;padding-bottom:28px}
+.pied-grille{display:grid;gap:26px 32px;grid-template-columns:minmax(0,1fr)}
+.pied .logo{font:700 25px/1 var(--didone);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.pied .logo span{color:var(--or)}
+.pied-marque p{margin:12px 0 0;max-width:360px;line-height:1.5}
+.pied a{color:#E4ECE7;text-decoration:none}
+.pied a:hover{color:var(--or);text-decoration:underline}
+.pied h2{font:600 17px/1.2 var(--didone);color:var(--or);margin:2px 0 10px;letter-spacing:0}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied li{margin:0 0 7px}
+.pied-bas{border-top:1px solid rgba(212,175,55,.35);margin-top:28px;padding-top:16px;font-size:12.5px;line-height:1.55}
+.pied-bas p{margin:0 0 6px;max-width:920px}
+@media (min-width:640px){.pied-grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.pied-grille{grid-template-columns:1.5fr 1fr 1fr 1fr}}
+/* Pages institutionnelles */
+.prose{max-width:760px}
+.prose h2{font:600 22px/1.2 var(--didone);color:var(--vert);margin:28px 0 8px}
+.prose p,.prose li{line-height:1.62}
+.prose ul{padding-left:20px}
+.prose li{margin:0 0 6px}
+.h3{font:600 19px/1.25 var(--didone);color:var(--vert);margin:0 0 6px}
+.src-item{border-top:1px solid var(--filet);padding:16px 0 4px}
+.src-item p{margin:0 0 8px}
+code{font-size:.92em;background:var(--pale);padding:1px 5px;border-radius:2px}
+/* Élus et milliardaires */
+.suite-tbl{margin:10px 0 0}
+.suite-tbl>summary{cursor:pointer;font-weight:600;color:var(--vert);padding:10px 0;list-style-position:inside}
+.suite-tbl>summary:hover{color:var(--achat)}
+.suite-tbl[open]>summary{margin-bottom:8px}
+.tick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--vert);border:1px solid var(--vert);border-radius:2px;padding:0 5px;vertical-align:1px}
+.tick a{text-decoration:none}
+.note-legale{border-left:3px solid var(--or);background:var(--pale);padding:10px 14px;margin:0 0 8px;max-width:880px}
+.cols2{display:grid;gap:0 36px;grid-template-columns:minmax(0,1fr)}
+.cols2 .people{columns:1}
+@media (min-width:860px){.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}h1{font-size:44px}.pg-head nav{flex:0 1 auto;margin-left:auto}}
+/* Mobile : chaque ligne de tableau devient une fiche lisible sans défilement horizontal. */
+@media (max-width:640px){
+  .tbl{border:0;overflow:visible}
+  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl thead{display:none}
+  .tbl tr{border:1px solid var(--filet);border-top:3px solid var(--vert);border-radius:2px;margin:0 0 10px;padding:4px 0}
+  .tbl td{border:0;padding:5px 12px;text-align:left;background:none!important}
+  .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--gris)}
+}
+/* Bouton et lien d'appel */
+.bouton,.form-pro button{display:inline-block;background:var(--vert);color:#fff;font:600 16px/1 var(--texte);padding:14px 22px;border:0;border-radius:2px;text-decoration:none;cursor:pointer}
+.bouton:hover,.form-pro button:hover{background:#114B37;color:#fff}
+.form-pro button:disabled{opacity:.6;cursor:wait}
+.cta-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:0 0 8px}
+.pied-cta{display:inline-block;border:1px solid var(--or);color:#fff!important;padding:8px 14px;border-radius:2px;font-weight:600}
+.pied-cta:hover{background:var(--or);color:var(--vert-f)!important;text-decoration:none!important}
+/* Formulaire de contact */
+.contact-grille{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.form-pro fieldset{border:0;margin:0 0 18px;padding:0}
+.form-pro legend{font:600 19px/1.2 var(--didone);color:var(--vert);margin:0 0 10px;padding:0}
+.choix-grille{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.choix{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--filet);border-radius:2px;padding:11px 12px;cursor:pointer;background:#fff}
+.choix input{margin-top:3px;width:16px;height:16px;flex:none;accent-color:var(--vert)}
+.choix b{display:block;font-weight:600;font-size:15px}
+.choix small{display:block;color:var(--gris);font-size:13px;margin-top:2px}
+.choix:has(input:checked){border-color:var(--vert);box-shadow:inset 3px 0 0 var(--or);background:var(--pale)}
+.champs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.champ span{display:block;font-size:14px;font-weight:600;margin:0 0 5px}
+.champ em{font-style:normal;font-weight:500;color:var(--gris);font-size:12px;margin-left:6px}
+.champ input,.champ textarea{width:100%;font:16px/1.4 var(--texte);color:var(--encre);border:1px solid #B9C7BF;border-radius:2px;padding:11px 12px;background:#fff}
+.champ input:focus,.champ textarea:focus{outline:2px solid var(--or);outline-offset:1px;border-color:var(--vert)}
+.champ [aria-invalid="true"],.consentement [aria-invalid="true"]{border-color:var(--vente);outline:2px solid var(--vente-f)}
+.piege{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.consentement{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:18px 0;color:var(--gris)}
+.consentement input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:var(--vert)}
+.envoi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.envoi p{margin:0;max-width:440px}
+.retour{margin:16px 0 0;padding:12px 14px;border-radius:2px;font-weight:600}
+.retour.ok{background:var(--achat-f);color:var(--achat)}
+.retour.err{background:var(--vente-f);color:var(--vente)}
+.contact-aide{background:var(--pale);border-top:3px solid var(--or);padding:18px 20px;align-self:start}
+.contact-aide h2{font:600 20px/1.2 var(--didone);color:var(--vert);margin:0 0 10px}
+.contact-aide dt{font-weight:700;margin:12px 0 2px}
+.contact-aide dd{margin:0;font-size:14.5px}
+@media (min-width:700px){.choix-grille{grid-template-columns:repeat(2,minmax(0,1fr))}.champs{grid-template-columns:repeat(2,minmax(0,1fr))}.champ.large{grid-column:1/-1}}
+@media (min-width:980px){.contact-grille{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+/* Intelligence Pro */
+.cas,.offres{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.cas>div,.offres>div{border:1px solid var(--filet);border-top:3px solid var(--vert);border-radius:2px;padding:14px 16px}
+.cas h3,.offres h3{font:600 19px/1.2 var(--didone);color:var(--vert);margin:0 0 6px}
+.cas p,.offres p{margin:0 0 8px;font-size:15px}
+.offres .principale{border-top-color:var(--or)}
+.offres .prix{font:600 26px/1.1 var(--didone);color:var(--or-f)}
+.offres .prix span{font:500 14px var(--texte);color:var(--gris)}
+.fonctions{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.fn{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--filet)}
+.fn p{margin:2px 0 0;font-size:14.5px;color:var(--gris)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:2px;align-self:start;text-align:center}
+.b-disponible{background:var(--achat-f);color:var(--achat)}
+.b-preparation{background:#FBF3DC;color:#7A5A0B}
+.b-prevu{background:var(--pale);color:var(--gris)}
+.kpis-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+.etat{font-weight:700}
+.etat-ok{color:var(--achat)}
+.etat-erreur{color:var(--vente)}
+.etat-partiel,.etat-pause{color:#7A5A0B}
+.garde{padding-left:20px}
+.garde li{margin:0 0 8px}
+@media (min-width:760px){.cas,.offres{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis-6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.fn{grid-template-columns:minmax(0,1fr);gap:6px}}
