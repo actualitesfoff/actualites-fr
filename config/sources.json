@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-09",
+  "sources": [
+    {
+      "id": "gdelt",
+      "name": "GDELT Project, DOC API 2.0",
+      "status": "active",
+      "use": "Métadonnées de couverture médiatique mondiale (titres, liens, domaine, langue, pays de la source, date d'indexation) et volume d'articles.",
+      "license": "Usage illimité, y compris commercial, sans frais ; redistribution autorisée avec citation du GDELT Project et lien vers https://www.gdeltproject.org/.",
+      "termsUrl": "https://www.gdeltproject.org/about.html#termsofuse",
+      "limits": "Cadence locale : une requête toutes les 6 secondes. Les articles appartiennent à leurs éditeurs : seuls titres, liens et métadonnées sont repris, jamais le texte.",
+      "cost": "0 €"
+    },
+    {
+      "id": "sec",
+      "name": "SEC EDGAR, data.sec.gov (submissions)",
+      "status": "active_if_identified",
+      "use": "Documents réglementaires officiels des sociétés cotées aux États-Unis (8-K, 10-K, 10-Q, formulaires 4, etc.).",
+      "license": "Données publiques de l'administration fédérale américaine, accès gratuit.",
+      "termsUrl": "https://www.sec.gov/os/accessing-edgar-data",
+      "limits": "Déclaration obligatoire d'un User-Agent avec contact ; plafond SEC de 10 requêtes par seconde ; cadence locale de 4 requêtes par seconde au plus.",
+      "cost": "0 €"
+    },
+    {
+      "id": "sec-dirigeants",
+      "name": "SEC EDGAR, formulaires 4 (XML) et index quotidien par type de formulaire",
+      "status": "active_if_identified",
+      "use": "Transactions déclarées par les dirigeants, administrateurs et actionnaires de plus de 10 % : portefeuille suivi (tous codes, 400 jours) et ensemble du marché américain (achats P et ventes S, 21 jours) via le flux « Latest Filings » (owner=only, au fil de l'eau) et l'index quotidien https://www.sec.gov/Archives/edgar/daily-index/ (rattrapage, publié avec plusieurs jours de retard).",
+      "license": "Données publiques de l'administration fédérale américaine, accès gratuit.",
+      "termsUrl": "https://www.sec.gov/os/accessing-edgar-data",
+      "limits": "Même User-Agent identifié que data.sec.gov ; cadence locale de 4 requêtes par seconde sur www.sec.gov ; 300 documents au plus par exécution (variable INSIDER_MAX_DOCS) ; marché entier désactivable (INSIDER_MARKET=0). Un index non publié répond 403 AccessDenied : traité comme absent.",
+      "cost": "0 €"
+    },
+    {
+      "id": "amf",
+      "name": "AMF, base BDIF : déclarations des dirigeants (type DD)",
+      "status": "active",
+      "use": "Opérations des dirigeants et personnes liées sur les titres des sociétés cotées en France (article 19 du règlement abus de marché, article L. 621-18-2 du code monétaire et financier) : déclarant, fonction, nature, lieu, prix, volume, dates d'opération et de réception, commentaires.",
+      "license": "Informations publiées par l'AMF, autorité publique, dans le cadre de sa mission de publication. Conditions de réutilisation à confirmer (mentions légales du site de l'AMF). Les déclarations contiennent des données personnelles : réutilisation limitée à la fonction et aux opérations publiées.",
+      "termsUrl": "https://bdif.amf-france.org/fr",
+      "limits": "Liste : https://bdif.amf-france.org/back/api/v1/informations?TypesInformation=DD (100 par page) ; documents PDF convertis par pdftotext. Cadence locale d'une requête par seconde ; 60 déclarations au plus par exécution (AMF_MAX_DOCS) ; désactivable (AMF=0). Un tiers signale un blocage possible des adresses IP non françaises : à surveiller dans le statut de collecte.",
+      "cost": "0 €"
+    },
+    {
+      "id": "house",
+      "name": "Clerk of the House, rapports de transactions périodiques (STOCK Act)",
+      "status": "active",
+      "use": "Opérations sur titres déclarées par les membres de la Chambre des représentants des États-Unis, leur conjoint et leurs enfants à charge : titre, nature, date, fourchette de montant, date de dépôt. Index annuel https://disclosures-clerk.house.gov/public_disc/financial-pdfs/<année>FD.zip, puis un PDF par rapport.",
+      "license": "Documents publics. Usage limité par la loi (5 U.S.C. § 13107(c)) : interdit à des fins commerciales autres que la diffusion d'information au grand public par les médias, pour établir une solvabilité ou pour solliciter des fonds. Données réservées à la partie gratuite et éditoriale, jamais dans une offre payante ni un flux vendu.",
+      "termsUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "limits": "Index relu toutes les 6 heures ; rapports des 60 derniers jours, 25 au plus par passage (CONGRES_MAX_DOCS), une requête par seconde ; désactivable (CONGRES=0). Rapports déposés sur papier (images) signalés, jamais transcrits.",
+      "cost": "0 €"
+    },
+    {
+      "id": "senate",
+      "name": "Secrétariat du Sénat, site eFD : rapports de transactions périodiques (STOCK Act)",
+      "status": "active",
+      "use": "Opérations sur titres déclarées par les sénateurs américains, leur conjoint et leurs enfants à charge : titre, nature, date, fourchette de montant, date de réception. Liste https://efdsearch.senate.gov/search/report/data/ (rapports de type 11), puis une page HTML par rapport électronique.",
+      "license": "Documents publics. Accès après acceptation des conditions d'utilisation du site (prohibitions on obtaining and use of financial disclosure reports), acceptées au nom du projet par son porteur le 9 décembre 2026. Usage limité par la loi (5 U.S.C. § 13107(c)) : interdit à des fins commerciales autres que la diffusion d'information au grand public par les médias, pour établir une solvabilité ou pour solliciter des fonds. Données réservées à la partie gratuite et éditoriale.",
+      "termsUrl": "https://efdsearch.senate.gov/search/home/",
+      "limits": "Session ouverte à chaque passage (accord, puis recherche) ; rapports reçus depuis 60 jours, 20 au plus par passage (SENAT_MAX_DOCS), une requête toutes les 1,5 seconde ; désactivable (SENAT=0). Rapports papier signalés, jamais transcrits. L'État du sénateur n'est pas donné par la liste.",
+      "cost": "0 €"
+    },
+    {
+      "id": "gleif",
+      "name": "GLEIF, API LEI",
+      "status": "active",
+      "use": "Identité juridique des entités (LEI, raison sociale, pays, statut d'enregistrement).",
+      "license": "CC0 1.0 (domaine public).",
+      "termsUrl": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+      "limits": "Rafraîchissement hebdomadaire par entité ; cadence locale d'une requête par seconde.",
+      "cost": "0 €"
+    },
+    {
+      "id": "x",
+      "name": "X API v2, recherche récente",
+      "status": "disabled",
+      "use": "Déclarations publiques sur les entreprises en hausse ou pic de couverture, liens vers les publications originales.",
+      "license": "Conditions développeur X : droits d'affichage, de stockage, de suppression et de traitement IA à valider avant activation.",
+      "termsUrl": "https://developer.x.com/en/developer-terms",
+      "limits": "Inactif sans jeton X_BEARER_TOKEN et budget X_MONTHLY_BUDGET_USD positif. Plafond par exécution et grand livre mensuel des dépenses estimées.",
+      "cost": "Payant à l'usage ; prix unitaire à revalider dans la console X avant activation."
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<!-- Maquette v3 du 9 déc. 2026. Exemples statiques vérifiés sur les documents officiels : déclarations AMF (PDF BDIF
+     2026DD1165147, 2026DD1164867, 2026DD1164861, 2026DD1164982, 2026DD1164894, 2026DD1164571, 2026DD1164816, 2026DD1165177),
+     formulaires 4 SEC (Tower Semiconductor 0001976408-26-001040, Kimberly-Clark), formulaire 144 Airbnb. Les blocs vivants
+     lisent la branche « donnees » (status.json, dirigeants.json, journal.json) ; horloges des marchés : lib/marches.mjs. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actualites.fr · Actualités financières : qui achète, qui vend</title>
+<meta name="claude:search" content="Page d'accueil d'Actualites.fr, média d'actualités financières qui scanne chaque heure les déclarations des dirigeants à la SEC (Wall Street) et à l'AMF (Paris). On y voit l'état des marchés et des comptes à rebours, un radar des opérations déclarées sur 7 jours, le journal du dernier scan avec le verdict de chaque document, les plus grosses ventes et achats à Wall Street et à Paris, et l'offre pro. Bandeaux vert profond et or, chiffres en Didone, dans l'esprit d'une salle des marchés de banque privée.">
+<meta name="description" content="Actualités financières : chaque heure, les cessions, achats et intentions de vente déclarés par les dirigeants à Wall Street et à Paris, lus, vérifiés et reliés au document officiel.">
+<style>
+/* VOICE travail : banque privée et salle des marchés, chiffres qui comptent
+   IDEA le relevé d'un banquier privé : vert profond, or, papier blanc, montants gravés
+   PICTURE le radar des opérations déclarées sur 7 jours et le journal du dernier scan, en direct
+   COLOUR vert bouteille #0A3A2A dominant, or #D4AF37 (sur vert) et #8A6914 (sur blanc), bordeaux vente, émeraude achat
+   TYPE Bodoni Moda (titres et montants) + Archivo (texte et tableaux), polices hébergées sur le site
+   LAYOUT bureau : titre et appel à gauche, panneau du jour à droite ; téléphone : titre, panneau, sections empilées */
+@font-face{font-family:"Bodoni Moda";src:url(assets/fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--vert:#0A3A2A;--vert-f:#062619;--vert-c:#114B37;--or:#D4AF37;--or-f:#8A6914;--encre:#0F1B16;--gris:#4F5E57;--filet:#D9E2DC;--pale:#F1F5F2;--sur-vert:#C7D6CD;--vente:#9B1C31;--vente-f:#FBEAED;--achat:#0B7A4B;--achat-f:#E3F3EA;--didone:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--texte:Archivo,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--encre);font:16px/1.55 var(--texte);overflow-x:clip}
+a{color:var(--vert);text-underline-offset:3px}
+a:hover{color:var(--achat)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.muted{color:var(--gris)}
+.small{font-size:13px}
+.vert{background:var(--vert);color:var(--sur-vert)}
+.vert a{color:#fff}
+/* en-tête */
+header{background:var(--vert);border-bottom:1px solid rgba(212,175,55,.45)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;padding-top:16px;padding-bottom:14px}
+.logo{font:700 27px/1 var(--didone);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--or)}
+.tag{font-size:14px;color:var(--sur-vert)}
+nav{display:flex;gap:20px;overflow-x:auto;flex:1 1 100%;padding-bottom:2px}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:#fff}
+nav a:hover{color:var(--or)}
+/* bandeau des derniers dépôts */
+.tk{background:var(--vert-f);color:#E4ECE7;font-size:14px;font-variant-numeric:tabular-nums}
+.tk .wrap{display:flex;gap:32px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.tk span{flex:none}
+.tk b{color:var(--or);font-weight:600;margin-right:8px}
+.tk i{font-style:normal;font-size:12px;font-weight:600;color:var(--or);border:1px solid rgba(212,175,55,.6);border-radius:2px;padding:1px 5px;margin-right:8px}
+/* une */
+.hero{padding:36px 0 40px}
+h1{font:600 38px/1.06 var(--didone);margin:0 0 18px;letter-spacing:-.015em;color:#fff}
+.lead{font-size:17px;color:var(--sur-vert);margin:0 0 24px;max-width:600px}
+.lead strong{color:#fff;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+.btn{display:inline-block;padding:13px 20px;border-radius:3px;font-weight:600;text-decoration:none;font-size:15px}
+.btn-or{background:var(--or);color:var(--vert-f)!important}
+.btn-or:hover{background:#E2C25A}
+.btn-line{border:1px solid var(--or);color:#fff!important}
+.btn-line:hover{background:rgba(212,175,55,.12)}
+.note{color:#9FB7AA;margin:12px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:32px}
+.stats div{border-top:1px solid rgba(212,175,55,.55);padding-top:10px}
+.stats b{display:block;font:600 40px/1 var(--didone);color:var(--or);font-variant-numeric:lining-nums tabular-nums}
+.stats span{display:block;font-size:14px;color:var(--sur-vert);margin-top:6px}
+.stats .note{grid-column:1/-1;margin:0}
+.today{background:#fff;color:var(--encre);border-top:3px solid var(--or);border-radius:2px;padding:20px 22px 14px;margin-top:30px;box-shadow:0 18px 40px rgba(2,20,13,.35)}
+.today a{color:var(--vert);font-weight:600}
+.today h2{font:600 26px/1.1 var(--didone);margin:0 0 4px;color:var(--vert)}
+.today .src{margin:0 0 6px}
+.sig{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;border-top:1px solid var(--filet);padding:12px 0}
+.sig:first-of-type{border-top:0}
+.sig p{flex:1 1 100%;margin:4px 0 0;font-size:15px}
+.sig .amt{margin-left:auto;font:600 27px/1.1 var(--didone);color:var(--or-f);font-variant-numeric:lining-nums tabular-nums}
+.sig .flag{margin-top:6px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:2px;margin-right:6px;vertical-align:2px}
+.p-vente{background:var(--vente-f);color:var(--vente)}
+.p-achat{background:var(--achat-f);color:var(--achat)}
+.p-intention{border:1px solid var(--vente);color:var(--vente)}
+.flag{display:inline-block;font-size:12.5px;font-weight:500;padding:2px 8px;border:1px solid var(--filet);border-radius:2px;color:var(--gris);margin:8px 6px 0 0}
+.amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* bandeau d'état en direct */
+.live{background:var(--vert-f);color:#E4ECE7;font-size:14px;border-bottom:1px solid rgba(212,175,55,.25)}
+.live .wrap{display:flex;gap:10px 26px;overflow-x:auto;padding-top:9px;padding-bottom:9px;white-space:nowrap}
+.live span{flex:none}
+.live b{color:#fff;font-weight:600}
+.live .cd{color:var(--or);font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7E9488;margin-right:7px;vertical-align:1px}
+.dot.on{background:#3FD08F;box-shadow:0 0 0 0 rgba(63,208,143,.6);animation:pouls 2s infinite}
+.dot.err{background:#F08B9B}
+@keyframes pouls{70%{box-shadow:0 0 0 7px rgba(63,208,143,0)}100%{box-shadow:0 0 0 0 rgba(63,208,143,0)}}
+/* salle de scan */
+.scan{background:var(--vert-f)}
+.clocks{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:26px}
+.clock{border:1px solid rgba(212,175,55,.28);border-radius:2px;padding:14px 16px;background:rgba(255,255,255,.03)}
+.clock h3{font:600 14px/1.3 var(--texte);color:#E4ECE7;margin:0 0 6px}
+.clock .big{display:block;font:600 clamp(24px,3vw,34px)/1.05 var(--didone);color:var(--or);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.clock p{margin:6px 0 0;font-size:13px;color:#9FB7AA}
+.scan-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.radar-box{margin:0;border:1px solid rgba(212,175,55,.28);border-radius:2px;padding:14px;background:radial-gradient(circle at 50% 50%,#0D4A36 0,#062619 72%)}
+.radar-box svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.radar-box figcaption{font-size:13px;color:#9FB7AA;margin-top:8px}
+.radar-box figcaption b{color:#E4ECE7;font-weight:600}
+.sweep{transform-origin:200px 200px;animation:balayage 6s linear infinite}
+@keyframes balayage{to{transform:rotate(360deg)}}
+.journal{border:1px solid rgba(212,175,55,.28);border-radius:2px;padding:16px 18px;background:rgba(255,255,255,.03)}
+.journal h3{font:600 22px/1.2 var(--didone);color:#fff;margin:0 0 4px}
+.journal ol{list-style:none;margin:10px 0 0;padding:0;max-height:560px;overflow-y:auto}
+.journal li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid rgba(212,175,55,.18);color:#E4ECE7;font-size:14px}
+.journal li:first-child{border-top:0}
+.journal time{font-variant-numeric:tabular-nums;color:#9FB7AA;font-size:13px;padding-top:2px}
+.journal .who{min-width:0}
+.journal .who b{color:#fff;font-weight:600}
+.journal .who a{color:#E4ECE7}
+.journal .amt{color:var(--or);font:600 18px/1.2 var(--didone);font-variant-numeric:lining-nums tabular-nums}
+.verdict{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:2px;margin:4px 6px 0 0}
+.v-vente{background:#5A1220;color:#FFD9DF}
+.v-achat{background:#0B5A3A;color:#CDF5E2}
+.v-ecarte{background:#4A3B0E;color:#F5E3A8}
+.v-neutre,.v-autre{background:#21463A;color:#D5E2DA}
+.alerte{display:block;font-size:12.5px;color:#F5C98A;margin-top:3px}
+.srcb{display:inline-block;font-size:11.5px;font-weight:700;color:var(--or);border:1px solid rgba(212,175,55,.6);border-radius:2px;padding:0 5px;margin-right:6px}
+.j-new{animation:entree .5s ease-out both}
+@keyframes entree{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Wall Street et Paris */
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.two h3{font:600 23px/1.2 var(--didone);color:var(--vert);margin:0 0 6px}
+ol.rank{list-style:none;margin:0;padding:0;counter-reset:r}
+ol.rank li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--filet);counter-increment:r}
+ol.rank li::before{content:counter(r);font:600 18px/1.3 var(--didone);color:var(--or-f)}
+ol.rank li:first-child{border-top:0}
+ol.rank .amt{font:600 21px/1.2 var(--didone);color:var(--or-f);text-align:right;font-variant-numeric:lining-nums tabular-nums}
+ol.rank .meta{grid-column:2/-1;font-size:13.5px;color:var(--gris)}
+ol.rank .meta a{color:var(--gris)}
+.empty{color:var(--gris);font-size:14px;padding:10px 0}
+.groupes{margin-top:22px;border:1px solid var(--filet);border-left:4px solid var(--vente);border-radius:2px;padding:14px 18px;background:#fff}
+.groupes h3{font:600 19px/1.2 var(--didone);color:var(--vert);margin:0 0 6px}
+.groupes ul{margin:0;padding-left:18px}
+.groupes li{margin:4px 0}
+/* sections */
+section{padding:48px 0}
+ol.rank.fourchette .amt{font-size:17px;white-space:nowrap}
+ol.rank li>span:first-child b{margin-right:6px}
+ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
+.bandeau-chiffres{display:grid;gap:6px 32px;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--filet);border-bottom:1px solid var(--filet);padding:12px 0;margin:22px 0 0;font-size:15px}
+.bandeau-chiffres p{margin:0}
+.bandeau-chiffres b{font:600 20px/1 var(--didone);color:var(--or-f);font-variant-numeric:lining-nums}
+.suite{margin:18px 0 6px;font-weight:600}
+@media (min-width:860px){.bandeau-chiffres{grid-template-columns:auto minmax(0,1fr)}}
+.sec-h{border-top:1px solid var(--or-f);padding-top:14px;margin-bottom:22px;max-width:780px}
+.sec-h h2{font:600 32px/1.1 var(--didone);margin:0 0 6px;color:var(--vert);letter-spacing:-.01em}
+.sec-h p{margin:0}
+.pale{background:var(--pale)}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.card{border:1px solid var(--filet);border-top:3px solid var(--vert);border-radius:2px;padding:18px;background:#fff}
+.card h3{font:600 21px/1.2 var(--didone);margin:0 0 2px;color:var(--vert)}
+.card .amt{color:var(--or-f)}
+/* comparaison */
+.vs{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.raw{background:var(--pale);border:1px dashed #B9C6BE;border-radius:2px;padding:16px;font-size:14px;overflow-x:auto;font-variant-numeric:tabular-nums}
+.raw table{width:100%;border-collapse:collapse}
+.raw td{padding:7px 6px;border-top:1px solid var(--filet);white-space:nowrap;color:var(--gris)}
+.raw tr:first-child td{border-top:0}
+.ours{border:1px solid var(--vert);border-left:4px solid var(--or);border-radius:2px;padding:20px 22px}
+.ours h3{font:600 24px/1.18 var(--didone);margin:6px 0 8px;color:var(--vert)}
+.label{font-size:14px;font-weight:600}
+/* repères */
+.flags{display:grid;gap:18px 28px;grid-template-columns:minmax(0,1fr)}
+.flags div{border-top:1px solid var(--filet);padding-top:10px}
+.flags b{display:block;font:600 19px/1.25 var(--didone);color:var(--vert);margin-bottom:2px}
+/* offres */
+.offer{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.plan{border:1px solid rgba(212,175,55,.3);border-radius:2px;padding:22px;background:var(--vert-c)}
+.plan.main{border:1px solid var(--or);box-shadow:inset 0 3px 0 var(--or)}
+.plan h3{margin:0;font-size:17px;font-weight:600;color:var(--or)}
+.price{font:600 36px/1.1 var(--didone);color:#fff;margin:8px 0 2px;font-variant-numeric:lining-nums}
+.price span{font:500 16px var(--texte);color:var(--sur-vert)}
+.plan ul{padding-left:18px;margin:12px 0 18px;color:var(--sur-vert)}
+.plan li{margin:5px 0}
+.form{display:flex;flex-wrap:wrap;gap:8px}
+.form input{flex:1 1 220px;font:16px var(--texte);padding:12px 13px;border:1px solid #AFC0B6;border-radius:3px}
+.form button{font:600 16px var(--texte);padding:12px 18px;border:0;border-radius:3px;background:var(--vert);color:#fff;cursor:pointer}
+.form button:hover{background:var(--vert-c)}
+.pied{background:var(--vert-f);color:#9FB7AA;font-size:14px}
+.pied .wrap{padding-top:34px;padding-bottom:28px}
+.pied-grille{display:grid;gap:26px 32px;grid-template-columns:minmax(0,1fr)}
+.pied .logo{font:700 25px/1 var(--didone);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.pied .logo span{color:var(--or)}
+.pied-marque p{margin:12px 0 0;max-width:360px;line-height:1.5}
+.pied a{color:#E4ECE7;text-decoration:none}
+.pied a:hover{color:var(--or);text-decoration:underline}
+.pied h2{font:600 17px/1.2 var(--didone);color:var(--or);margin:2px 0 10px;letter-spacing:0}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied li{margin:0 0 7px}
+.pied-bas{border-top:1px solid rgba(212,175,55,.35);margin-top:28px;padding-top:16px;font-size:12.5px;line-height:1.55}
+.pied-bas p{margin:0 0 6px;max-width:920px}
+@media (min-width:640px){.pied-grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.pied-grille{grid-template-columns:1.5fr 1fr 1fr 1fr}}
+@media (min-width:760px){
+  .wrap{padding:0 32px}
+  nav{flex:0 1 auto;margin-left:auto}
+  h1{font-size:56px}
+  .hero{padding:56px 0 60px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"intro today" "stats today";grid-template-rows:auto 1fr;column-gap:56px;align-items:start}
+  .intro{grid-area:intro}
+  .stats{grid-area:stats;align-self:end;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .today{grid-area:today}
+  .today{margin-top:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vs{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}
+  .flags{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .offer{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .clocks{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+}
+@media (min-width:980px){.scan-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media (prefers-reduced-motion:reduce){.sweep,.dot.on,.j-new{animation:none}}
+@media (min-width:1060px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="https://actualites.fr/">Actualites<span>.fr</span></a>
+    <span class="tag">Actualités financières : qui achète, qui vend</span>
+    <nav aria-label="Rubriques">
+      <a href="#wallstreet">Wall Street</a>
+      <a href="#paris">Paris</a>
+      <a href="#elus">Élus américains</a>
+      <a href="#milliardaires">Milliardaires</a>
+      <a href="#scan">Scan en direct</a>
+      <a href="lettre/">Lettre du matin</a>
+      <a href="intelligence/">Intelligence Pro</a>
+    </nav>
+  </div>
+</header>
+
+<div class="live" aria-label="État en direct">
+  <div class="wrap">
+    <span id="lv-ws"><span class="dot"></span><b>Wall Street</b> séance 9 h 30 à 16 h (New York)</span>
+    <span id="lv-pa"><span class="dot"></span><b>Bourse de Paris</b> séance 9 h à 17 h 30</span>
+    <span id="lv-scan"><b>Scan</b> chaque heure : SEC et AMF</span>
+    <span id="lv-lettre"><b>Lettre du matin</b> chaque jour ouvré à 6 h</span>
+  </div>
+</div>
+
+<div class="tk" aria-label="Derniers dépôts lus">
+  <div class="wrap" id="ticker">
+    <span><b>9 déc.</b><i>SEC 4</i>Tower Semiconductor : le directeur des opérations cède 4,69 M$ en 8 ordres</span>
+    <span><b>1er déc.</b><i>SEC 144</i>Brian Chesky annonce une vente de 44,2 M$ d’actions Airbnb</span>
+    <span><b>9 déc.</b><i>AMF</i>Air Liquide : le président du conseil cède 13,86 M€</span>
+    <span><b>8-9 déc.</b><i>AMF</i>Dassault Systèmes : deux dirigeants cèdent 687 548 €</span>
+    <span><b>9 déc.</b><i>AMF</i>Unibail-Rodamco-Westfield : le directeur général finance cède 382 080 €</span>
+  </div>
+</div>
+
+<main>
+<div class="vert hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Votre client vient de vendre ses actions. Un concurrent l’appelle peut-être déjà.</h1>
+      <p class="lead"><strong>Pour les banquiers privés, CGP et family offices.</strong> Chaque heure, nous scannons les déclarations des dirigeants à Wall Street (SEC) et à Paris (AMF) : cessions, achats, intentions de vente. Pas une liste brute : le montant, la fonction, les ventes groupées, les ventes programmées et les déclarations tardives, avec le lien vers le document officiel.</p>
+      <div class="cta">
+        <a class="btn btn-or" href="#lettre">Recevoir la lettre du matin</a>
+        <a class="btn btn-line" href="#scan">Voir le scan en direct</a>
+      </div>
+      <p class="small note">Gratuit pour les lecteurs. Aucun conseil en investissement. Aucune coordonnée personnelle : uniquement les déclarations publiques et la fonction.</p>
+    </div>
+
+    <div class="stats" aria-label="Ce que la collecte a lu">
+      <div><b id="st-sec">478</b><span>formulaires SEC lus</span></div>
+      <div><b id="st-amf">100</b><span>déclarations AMF lues</span></div>
+      <div><b id="st-tard">10</b><span>opérations déclarées hors délai</span></div>
+      <div><b id="st-rem">8</b><span>remises d’actions écartées des achats</span></div>
+      <p class="small note" id="st-src">Lus sur les 30 derniers jours. Relevé publié le 9 déc. 2026 à 20:27.</p>
+    </div>
+
+    <div class="today" id="signaux">
+      <h2>Ce matin</h2>
+      <p class="src small muted" id="today-source">Sélection vérifiée sur les documents officiels (SEC et AMF, 1er au 9 déc. 2026)</p>
+      <div id="today-list">
+        <div class="sig">
+          <span class="pill p-vente">Vente</span><span class="amt">4,69 M$</span>
+          <p><strong>Tower Semiconductor</strong> · Rafy Mor, directeur des opérations, 36 250 actions en 8 ordres · Wall Street</p>
+          <span class="flag">Plusieurs ordres regroupés</span>
+        </div>
+        <div class="sig">
+          <span class="pill p-intention">Intention de vente</span><span class="amt">44,2 M$</span>
+          <p><strong>Airbnb</strong> · Brian Chesky, avis de vente de 242 310 actions (formulaire 144, 1er déc.) · Wall Street</p>
+          <span class="flag">Liquidité à venir</span>
+        </div>
+        <div class="sig">
+          <span class="pill p-vente">Vente</span><span class="amt">13 861 445 €</span>
+          <p><strong>Air Liquide</strong> · Benoît Potier, président du conseil d’administration, 71 284 actions au prix déclaré de 194,45 € · Paris</p>
+          <span class="flag">Sur le marché</span>
+        </div>
+        <div class="sig">
+          <span class="pill p-vente">Ventes</span><span class="amt">687 548 €</span>
+          <p><strong>Dassault Systèmes</strong> · le directeur financier et une directrice générale adjointe, le même jour · Paris</p>
+          <span class="flag">Ventes groupées</span><span class="flag">Liées à un plan d’actions de performance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="scan" class="vert scan">
+  <div class="wrap">
+    <div class="sec-h" style="border-top-color:var(--or)">
+      <h2 style="color:#fff">Le scan en direct</h2>
+      <p>Chaque heure, la collecte lit les nouveaux dépôts de la SEC et les déclarations de l’AMF, puis rend un verdict sur chaque document : vente, achat, remise écartée, achat automatique requalifié, déclaration hors délai. Ce que vous voyez ici est ce qu’elle a réellement lu.</p>
+    </div>
+    <div class="clocks" id="clocks">
+      <div class="clock"><h3><span class="dot" id="ck-ws-dot"></span>Wall Street</h3><span class="big" id="ck-ws">9 h 30 à 16 h</span><p id="ck-ws-sub">Séance de New York, soit 15 h 30 à 22 h à Paris.</p></div>
+      <div class="clock"><h3><span class="dot" id="ck-pa-dot"></span>Bourse de Paris</h3><span class="big" id="ck-pa">9 h à 17 h 30</span><p id="ck-pa-sub">Euronext Paris, séance continue.</p></div>
+      <div class="clock"><h3><span class="dot" id="ck-scan-dot"></span>Prochain scan</h3><span class="big" id="ck-scan">chaque heure</span><p id="ck-scan-sub">SEC (formulaires 4) et AMF (déclarations des dirigeants).</p></div>
+      <div class="clock"><h3><span class="dot on"></span>Lettre du matin</h3><span class="big" id="ck-lettre">6 h</span><p id="ck-lettre-sub">Chaque jour ouvré, déclarations publiées la veille.</p></div>
+    </div>
+    <div class="scan-grid">
+      <figure class="radar-box">
+        <svg id="radar" viewBox="0 0 400 400" role="img" aria-labelledby="radar-t">
+          <title id="radar-t">Radar des opérations déclarées sur 7 jours, Wall Street à droite, Paris à gauche</title>
+        </svg>
+        <figcaption id="radar-cap"><b>Radar des 7 derniers jours.</b> Chaque point est une vente (rose) ou un achat (vert) déclaré par un dirigeant : plus il est près du centre, plus il est récent ; sa taille suit le montant. Wall Street à droite, Paris à gauche.</figcaption>
+      </figure>
+      <div class="journal">
+        <h3>Journal du scan</h3>
+        <p class="small" style="color:#9FB7AA;margin:0" id="j-src">Exemples de lectures vérifiées (9 déc. 2026). Le journal du dernier passage s’affiche ici dès qu’il est publié.</p>
+        <ol id="journal">
+          <li><time>9 déc.</time><div class="who"><span class="srcb">SEC</span><b>Tower Semiconductor</b> · Rafy Mor<br><span class="verdict v-vente">Cession, 8 ordres regroupés</span></div><span class="amt">4,69 M$</span></li>
+          <li><time>9 déc.</time><div class="who"><span class="srcb">AMF</span><b>Air Liquide</b> · Benoît Potier<br><span class="verdict v-vente">Cession</span></div><span class="amt">13,86 M€</span></li>
+          <li><time>8 déc.</time><div class="who"><span class="srcb">AMF</span><b>Wendel</b> · Laurent Mignon<br><span class="verdict v-ecarte">Remise d’actions gratuites ou de performance : pas un achat</span></div><span class="amt"></span></li>
+          <li><time>7 déc.</time><div class="who"><span class="srcb">AMF</span><b>Elior Group</b> · Gilles Cojan<br><span class="verdict v-neutre">Aller-retour du même jour : solde nul, neutralisé</span><span class="alerte">déclarée 55 jours ouvrés après l’opération (délai légal : 3)</span></div><span class="amt"></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wallstreet">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Wall Street : les dirigeants qui vendent, ceux qui achètent</h2>
+      <p class="muted" id="us-src">Formulaires 4 déposés à la SEC sur les 7 derniers jours, montants tels que déclarés, en dollars. Achats automatiques (ESPP, dividendes) et remises d’actions écartés.</p>
+    </div>
+    <div class="two">
+      <div><h3>Ventes</h3><ol class="rank" id="us-ventes">
+        <li><span><b>Kimberly-Clark</b></span><span class="amt">5,24 M$</span><span class="meta">un administrateur cède toute sa ligne directe</span></li>
+        <li><span><b>Tower Semiconductor</b></span><span class="amt">4,69 M$</span><span class="meta">Rafy Mor, directeur des opérations, 8 ordres, déposé le 9 déc.</span></li>
+      </ol></div>
+      <div><h3>Achats</h3><ol class="rank" id="us-achats"><li class="empty">Les achats de la semaine s’affichent ici au chargement des données.</li></ol></div>
+    </div>
+    <div class="groupes" id="us-groupes" hidden><h3>Ventes groupées</h3><ul></ul></div>
+  </div>
+</section>
+
+<section id="paris" class="pale">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Paris : cessions et achats des dirigeants</h2>
+      <p class="muted" id="fr-src">Déclarations publiées par l’AMF sur les 7 derniers jours, montants tels que déclarés. Remises d’actions de performance et allers-retours écartés.</p>
+    </div>
+    <div class="two">
+      <div><h3>Cessions</h3><ol class="rank" id="fr-ventes">
+        <li><span><b>Air Liquide</b></span><span class="amt">13 861 445 €</span><span class="meta">président du conseil d’administration</span></li>
+        <li><span><b>Dassault Systèmes</b></span><span class="amt">687 548 €</span><span class="meta">deux dirigeants, liées à un plan</span></li>
+        <li><span><b>Unibail-Rodamco-Westfield</b></span><span class="amt">382 080 €</span><span class="meta">directeur général finance</span></li>
+      </ol></div>
+      <div><h3>Achats et souscriptions</h3><ol class="rank" id="fr-achats">
+        <li><span><b>Eramet</b></span><span class="amt">585 816 €</span><span class="meta">Jérôme Duval, administrateur, souscription</span></li>
+        <li><span><b>Freelance.com</b></span><span class="amt">368 369 €</span><span class="meta">un administrateur (personne morale) achète sur le marché</span></li>
+      </ol></div>
+    </div>
+  </div>
+</section>
+
+<section id="elus">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Élus américains : ce qu’ils achètent, ce qu’ils vendent</h2>
+      <p class="muted" id="el-src">Rapports déposés par les membres de la Chambre des représentants et du Sénat (STOCK Act), montants par fourchette légale. Exemples lus le 9 déc. 2026 ; les derniers rapports s’affichent au chargement.</p>
+    </div>
+    <div class="two">
+      <div><h3>Achats</h3><ol class="rank fourchette" id="el-achats">
+        <li><span><b>NVDA</b> NVIDIA Corporation</span><span class="amt">1 001 à 15 000 $</span><span class="meta">Maria Elvira Salazar (Floride), opération du 30 nov., déclarée le 8 déc.</span></li>
+        <li><span><b>META</b> Meta Platforms</span><span class="amt">1 001 à 15 000 $</span><span class="meta">Maria Elvira Salazar (Floride), opération du 30 nov., déclarée le 8 déc.</span></li>
+        <li><span><b>Bons du Trésor américain (échéance 25/2/2027)</b></span><span class="amt">250 001 à 500 000 $</span><span class="meta">Steve Cohen (Tennessee), opération du 25 nov., déclarée le 8 déc.</span></li>
+      </ol></div>
+      <div><h3>Ventes</h3><ol class="rank fourchette" id="el-ventes">
+        <li><span><b>CVX</b> Chevron</span><span class="amt">15 001 à 50 000 $</span><span class="meta">Carol Devine Miller (Virginie-Occidentale), par le conjoint, opération du 2 nov., déclarée le 7 déc.</span></li>
+        <li><span><b>TBLA</b> Taboola.com</span><span class="amt">1 001 à 15 000 $</span><span class="meta">Daniel Goldman (New York), opération du 16 nov., déclarée le 7 déc.</span></li>
+      </ol></div>
+    </div>
+    <div class="bandeau-chiffres" id="el-chiffres">
+      <p><b id="el-n">555</b> opérations lues sur 90 jours, dont <b id="el-tard">5</b> rapports déposés plus de 45 jours après l’opération.</p>
+      <p id="el-titres"><span class="muted">Les plus échangés :</span> NVDA (3 élus acheteurs, 6 vendeurs), MSFT (4 et 4), PG (3 et 4)</p>
+    </div>
+    <p class="suite"><a href="elus/">Toutes les opérations des élus, rapport par rapport</a></p>
+    <p class="small muted">Information du public uniquement : la loi américaine (5 U.S.C. § 13107(c)) interdit l’usage commercial de ces rapports. Aucune étiquette partisane.</p>
+  </div>
+</section>
+
+<section id="milliardaires" class="pale">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Milliardaires : ce qu’ils déclarent</h2>
+      <p class="muted" id="mi-src">Ventes, achats et donations déclarés par les 200 premières fortunes du classement Forbes, et ce que vendent les dirigeants de leurs groupes. Uniquement des documents officiels.</p>
+    </div>
+    <div class="two">
+      <div><h3>Leurs dernières déclarations</h3><ol class="rank" id="mi-decl">
+        <li><span><b>Sergey Brin</b> <small class="muted">n° 3 Forbes</small></span><span class="amt">116 440 titres</span><span class="meta">Donation d’actions Alphabet, opération du 30 nov., déposée le 2 déc.</span></li>
+        <li><span><b>Stephen Schwarzman</b> <small class="muted">n° 52 Forbes</small></span><span class="amt">843,5 M$</span><span class="meta">Fonds Blackstone (déclaration conjointe, détention indirecte) : vente d’actions Medline, 23 nov.</span></li>
+        <li><span><b>Warren Buffett</b> <small class="muted">n° 9 Forbes</small></span><span class="amt">9 225 000 titres</span><span class="meta">Donation d’actions Berkshire Hathaway, 16 nov.</span></li>
+      </ol></div>
+      <div><h3>Leurs groupes : cessions des dirigeants sur 90 jours</h3><ol class="rank" id="mi-groupes">
+        <li><span><b>NVIDIA</b></span><span class="amt">319,1 M$</span><span class="meta">4 cessions déclarées, aucun achat</span></li>
+        <li><span><b>Dell Technologies</b></span><span class="amt">146,6 M$</span><span class="meta">12 cessions déclarées, aucun achat</span></li>
+        <li><span><b>Walmart</b></span><span class="amt">33,3 M$</span><span class="meta">10 cessions déclarées, aucun achat</span></li>
+      </ol></div>
+    </div>
+    <p class="suite"><a href="milliardaires/">Les 200 fortunes, leurs groupes et leurs déclarations</a></p>
+  </div>
+</section>
+
+<section id="preuve">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>La même déclaration, deux façons de la lire</h2>
+      <p class="muted">Les listes brutes recopient le mot « Acquisition ». Nous lisons la déclaration jusqu’au bout.</p>
+    </div>
+    <div class="vs">
+      <div class="raw">
+        <p class="label muted" style="margin:0 0 8px">Ailleurs, la liste brute</p>
+        <table>
+          <tr><td>Wendel</td><td>Acquisition</td><td>13 816</td><td>90,00€</td><td>1 243 440€</td></tr>
+          <tr><td>Elior Group</td><td>Acquisition</td><td>500 000</td><td>1,94€</td><td>968 000€</td></tr>
+        </table>
+      </div>
+      <div class="ours">
+        <span class="label" style="color:var(--or-f)">Sur Actualites.fr</span>
+        <h3>Wendel : le président du directoire n’a pas acheté d’actions</h3>
+        <p style="margin:0 0 6px">Les 13 816 actions déclarées par Laurent Mignon sont des actions de performance attribuées en décembre 2022 et définitivement acquises le 6 décembre 2026, hors marché. Ce n’est pas son argent investi en bourse : nous ne le comptons pas comme un achat.</p>
+        <span class="flag">Remise d’actions de performance</span><span class="flag">Hors marché</span><span class="flag">Pas un signal d’achat</span>
+        <h3 style="margin-top:18px">Elior Group : un aller-retour, déclaré 55 jours ouvrés après l’opération</h3>
+        <p style="margin:0 0 6px">La même déclaration contient une cession et une acquisition de 500 000 actions, le même jour et au même prix (21 septembre 2026). Solde nul. Reçue par l’AMF le 7 décembre, pour un délai légal de 3 jours ouvrés.</p>
+        <span class="flag">Aller-retour</span><span class="flag">Déclaration tardive</span>
+        <p class="small muted" style="margin:10px 0 0">Source : déclarations des dirigeants publiées par l’AMF (BDIF 2026DD1164894 et 2026DD1164571).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode" class="pale">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Ce que nous calculons pour vous</h2>
+      <p class="muted">Des repères vérifiables, tirés des déclarations elles-mêmes. Pas de prédiction, pas de note opaque.</p>
+    </div>
+    <div class="flags">
+      <div><b>Ventes ou achats groupés</b><span class="muted">Plusieurs dirigeants d’une même société dans la même direction, sur quelques jours.</span></div>
+      <div><b>Fonction du déclarant</b><span class="muted">Président, directeur général, directeur financier, administrateur, actionnaire de plus de 10 %.</span></div>
+      <div><b>Liquidité à venir</b><span class="muted">Avis d’intention de vente (formulaire 144) et ventes prévues dans un plan programmé (plan 10b5-1).</span></div>
+      <div><b>Toute la ligne cédée</b><span class="muted">Détention après l’opération, telle que déclarée : vente partielle ou sortie complète.</span></div>
+      <div><b>Déclaration tardive</b><span class="muted">Délai légal : 3 jours ouvrés en Europe (règlement abus de marché, article 19), 2 jours ouvrés aux États-Unis (formulaire 4).</span></div>
+      <div><b>Habitude ou exception</b><span class="muted">Le déclarant vend-il chaque année à la même période, ou est-ce une première ?</span></div>
+      <div><b>Remise, pas achat</b><span class="muted">Actions gratuites ou de performance, aller-retour du même jour : signalés comme tels, jamais comptés comme des achats.</span></div>
+      <div><b>Plusieurs ordres, une opération</b><span class="muted">Les ventes d’un même dépôt sont regroupées : total, prix moyen pondéré, prix extrêmes.</span></div>
+      <div><b>Sur le marché ou non</b><span class="muted">Lieu de la transaction déclaré : marché réglementé, hors plateforme, fonds d’actionnariat salarié.</span></div>
+    </div>
+    <p class="small muted" style="margin:22px 0 0">Sources : déclarations des dirigeants publiées par l’AMF (France), dépôts SEC EDGAR (États-Unis), rapports des élus du Congrès des États-Unis (Chambre des représentants et Sénat). Chaque signal renvoie au document officiel. Erreur ou correction : nous l’indiquons publiquement (<a href="corrections/">corrections</a>, <a href="methode/">méthode</a>). Exemples vérifiés sur les déclarations officielles le 9 décembre 2026.</p>
+  </div>
+</section>
+
+<section id="offre" class="vert">
+  <div class="wrap">
+    <div class="sec-h" style="border-top-color:var(--or)">
+      <h2 style="color:#fff">Un client qui encaisse ne vous attend pas</h2>
+      <p>Les grandes plateformes de prospection patrimoniale sont en anglais et vendues sur devis. Nous couvrons les dirigeants qui comptent pour vous, en français, à prix affiché.</p>
+    </div>
+    <div class="offer">
+      <div class="plan">
+        <h3>Lecteur</h3>
+        <p class="price">Gratuit</p>
+        <ul>
+          <li>La lettre du matin : Wall Street et Paris</li>
+          <li>Pages société et dirigeant</li>
+          <li>30 jours d’historique</li>
+        </ul>
+      </div>
+      <div class="plan main">
+        <h3>Pro</h3>
+        <p class="price">149 € HT<span> par mois</span></p>
+        <ul>
+          <li>Alertes sur vos listes : clients, prospects, indices (CAC 40, SBF 120, BEL 20, S&amp;P 500)</li>
+          <li>Signaux de liquidité filtrés : cessions, intentions de vente, ventes programmées</li>
+          <li>Dossier par dirigeant : historique de ses opérations, sociétés, fortune estimée quand une estimation publique existe</li>
+          <li>Export CSV, historique complet</li>
+        </ul>
+        <a class="btn btn-or" href="contact/?objet=pro">Demander une démonstration</a>
+        <p class="small" style="margin:10px 0 0"><a href="intelligence/" style="color:#E4ECE7">Ce qui fonctionne aujourd’hui, ce qui arrive</a></p>
+      </div>
+      <div class="plan">
+        <h3>Cabinet</h3>
+        <p class="price">Sur devis</p>
+        <ul>
+          <li>Plusieurs utilisateurs, listes partagées</li>
+          <li>Couverture sur mesure (Luxembourg, Suisse)</li>
+          <li>Études et veilles dédiées, dès 299 €</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lettre">
+  <div class="wrap" style="max-width:720px">
+    <div class="sec-h">
+      <h2>La lettre du matin</h2>
+      <p class="muted">Les déclarations de la veille, lues pour vous, avant l’ouverture.</p>
+    </div>
+    <form class="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Inscriptions bientôt ouvertes';">
+      <input type="email" required placeholder="vous@cabinet.fr" aria-label="Adresse e-mail">
+      <button type="submit">Je m’inscris</button>
+    </form>
+    <p class="small muted">Inscriptions en cours d’ouverture. Désinscription en un clic. En attendant, <a href="lettre/">lisez la dernière lettre et l’archive</a>, ou parcourez les <a href="societes/">sociétés</a> et les <a href="dirigeants/">dirigeants</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><strong>Actualites.fr</strong> · Actualités financières : qui achète, qui vend</p>
+    <p style="margin:0">Informations tirées de déclarations réglementaires publiques (SEC, AMF). Elles ne constituent ni un conseil en investissement ni une recommandation. Horaires des marchés : calendriers officiels NYSE et Euronext. Les données des élus américains sont publiées à titre d’information du public uniquement.</p>
+  </div>
+</footer>
+
+<script type="module" src="assets/salle.mjs"></script>
+</body>
+</html>
