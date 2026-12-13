@@ -64,6 +64,13 @@ Journal (entrée la plus récente en premier).
 
 ## Journal
 
+### 2026-12-13 11:25 UTC, Claude (Opus 5.5) : vérification de la bascule, zone non activée
+- Registre (RDAP AFNIC) : `cloe` et `rocky` depuis 00:29:20 UTC. Résolveurs publics (Google, Cloudflare) : encore `randall` et `sharon` (ancien compte) ; actualites.fr sert l'ancien site (titre « Global Billionaire Intelligence », constaté aussi dans le navigateur du porteur du projet à Bruxelles), www → racine en 301. Domaines Pages `actualites.fr` et `www.actualites.fr` : `pending` (run Pages de 10:40 UTC).
+- Cause probable : zone du nouveau compte jamais activée (« Finish setup » ; le choix de l'offre Free avait renvoyé l'erreur « billing profile », qui renvoie vers le support Cloudflare). Tant que la zone de l'ancien compte est active, les serveurs Cloudflare répondent avec elle. Risque à surveiller : si l'ancienne zone passe « Moved » avant l'activation de la nouvelle, le domaine ne serait plus servi ; parade : remettre `randall`/`sharon` chez le registraire.
+- Navigateur du porteur du projet connecté au compte Cloudflare de Recherche.fr à 11:23 UTC : aucune action faite (hors périmètre).
+- Collecte planifiée : 00:19, 02:58, 05:04, 07:14, 09:10, 10:40 UTC, toutes réussies ; site reconstruit après chacune. Dimanche : pas de lettre (jours ouvrés).
+- Prochaine priorité : activer la zone (connexion au compte du site, fin de configuration, support Cloudflare si l'erreur persiste).
+
 ### 2026-12-13 00:45 UTC, Claude (Opus 5.5) : portrait d'Elon Musk remplacé
 - Demande du porteur du projet (01:35, heure de Bruxelles), image choisie par lui : https://www.wikiberal.org/wiki/Fichier:Elon_Musk_en_2022.jpg (photo U.S. Air Force, Justin R. Pacheco, 7 avril 2022, domaine public selon la page du fichier, DVIDS 7132409).
 - Fait : `config/portraits.json` et `portrait()` dans `site/_worker.js` : la photo principale de la fiche relue est remplacée (galerie et dépôt des fiches inchangés). Image appelée depuis wikiberal.org (200 avec un référent extérieur, 153 Kio).
