@@ -96,10 +96,31 @@ export async function recevoir(request, env, { maintenant = Date.now() } = {}) {
   return reponse({ ok: true, reference: id.slice(0, 8).toUpperCase() }, 201, origin);
 }
 
+// Avis des lecteurs sur les fiches milliardaires de l'ancien site (formulaire « Cette fiche vous a-t-elle été
+// utile ? »), relayés par _worker.js du site. Ni nom, ni adresse, ni empreinte : fiche, oui ou non, sujet choisi.
+// Plafond par fiche et par jour contre le remplissage abusif (l'adresse IP du lecteur n'arrive pas jusqu'ici).
+export const AVIS = { parFicheParJour: 200, sujetMax: 80 };
+export async function recevoirAvis(request, env, { maintenant = Date.now() } = {}) {
+  const origin = origineAutorisee(request, env);
+  if (!origin) return reponse({ ok: false, erreur: 'origine' }, 403, null);
+  const e = await lireCorps(request);
+  if (!e || typeof e !== 'object') return reponse({ ok: false, erreur: 'format' }, 400, origin);
+  if (clean(e.website)) return reponse({ ok: true }, 201, origin);
+  const fiche = clean(e.fiche), vote = clean(e.vote), sujet = clean(e.topic).slice(0, AVIS.sujetMax) || null;
+  if (!/^[a-z0-9][a-z0-9-]{0,119}$/.test(fiche) || !['yes', 'no'].includes(vote)) return reponse({ ok: false, erreur: 'invalide' }, 422, origin);
+  const jour = new Date(maintenant).toISOString().slice(0, 10);
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM avis WHERE fiche = ? AND recu_le >= ?').bind(fiche, jour).first();
+  if ((n?.n || 0) >= AVIS.parFicheParJour) return reponse({ ok: false, erreur: 'limite' }, 429, origin);
+  await env.DB.prepare('INSERT INTO avis (id, recu_le, fiche, vote, sujet) VALUES (?, ?, ?, ?, ?)')
+    .bind(crypto.randomUUID(), new Date(maintenant).toISOString(), fiche, vote, sujet).run();
+  return reponse({ ok: true }, 201, origin);
+}
+
 export async function purger(env, { maintenant = Date.now() } = {}) {
   const avant = new Date(maintenant - LIMITES.conservationJours * 86_400_000).toISOString();
   const hier = new Date(maintenant - 2 * 86_400_000).toISOString().slice(0, 10);
   await env.DB.prepare('DELETE FROM messages WHERE recu_le < ?').bind(avant).run();
+  await env.DB.prepare('DELETE FROM avis WHERE recu_le < ?').bind(avant).run();
   await env.DB.prepare('DELETE FROM limites WHERE jour < ?').bind(hier).run();
 }
 
@@ -120,6 +141,7 @@ export default {
       return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin' } });
     }
     if (url.pathname === '/contact' && request.method === 'POST') return recevoir(request, env);
+    if (url.pathname === '/avis' && request.method === 'POST') return recevoirAvis(request, env);
     if (url.pathname === '/messages' && request.method === 'GET') return lister(request, env);
     if (url.pathname === '/sante') return reponse({ ok: true }, 200, null);
     return reponse({ ok: false, erreur: 'introuvable' }, 404, null);

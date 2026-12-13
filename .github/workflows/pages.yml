@@ -83,6 +83,24 @@ jobs:
             echo "Projet Pages créé."
           fi
           echo "SITE=https://$sub" >> "$GITHUB_ENV"
+      - name: Domaines actualites.fr (rattachement si absent, jamais bloquant)
+        if: steps.cf.outputs.ready == 'true'
+        run: |
+          # Cloudflare n'accepte le rattachement qu'une fois la zone actualites.fr active dans ce compte
+          # (serveurs de noms changés chez le registraire) : en attendant, un simple avertissement.
+          api="$CF_API/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJET/domains"
+          auth=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          presents=$(curl -sS "${auth[@]}" "$api" | jq -r '.result[]? | "\(.name) \(.status)"' || true)
+          echo "${presents:-aucun domaine rattaché}"
+          for nom in actualites.fr www.actualites.fr; do
+            if grep -q "^$nom " <<< "$presents"; then continue; fi
+            rep=$(curl -sS "${auth[@]}" -H 'Content-Type: application/json' -X POST "$api" -d "{\"name\":\"$nom\"}" || true)
+            if jq -e '.success' <<< "$rep" > /dev/null 2>&1; then
+              echo "::notice::$nom rattaché ($(jq -r '.result.status' <<< "$rep"))."
+            else
+              echo "::warning::$nom non rattaché pour l'instant : $(jq -r '[.errors[]?.message] | join(" ; ")' <<< "$rep" 2>/dev/null || echo "$rep")"
+            fi
+          done
       - name: Déploiement
         if: steps.cf.outputs.ready == 'true'
         run: |

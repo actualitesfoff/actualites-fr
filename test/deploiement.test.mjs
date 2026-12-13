@@ -44,6 +44,7 @@ function imitation() {
   const etat = {
     pages: null, sousDomaine: null, pris: ['actualites-fr'], d1: null, sql: [], worker: null,
     secrets: [], televersements: [], appels: [], sousDomaineActive: false, crons: null,
+    domaines: [], zoneActive: false,
   };
   const json = (res, code, corps) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(corps)); };
   const ok = (res, result) => json(res, 200, { success: true, errors: [], result });
@@ -57,6 +58,13 @@ function imitation() {
       etat.appels.push(`${req.method} ${p}`);
       if (req.headers.authorization !== 'Bearer jeton-test') return ko(res, 403, 'jeton');
       if (req.method === 'GET' && p === '/pages/projects/actualites-fr') return etat.pages ? ok(res, { name: 'actualites-fr', subdomain: etat.pages }) : ko(res, 404, 'projet absent');
+      if (req.method === 'GET' && p === '/pages/projects/actualites-fr/domains') return ok(res, etat.domaines.map(name => ({ name, status: 'active' })));
+      if (req.method === 'POST' && p === '/pages/projects/actualites-fr/domains') {
+        if (!etat.zoneActive) return ko(res, 400, 'zone non active');
+        const { name } = JSON.parse(corps);
+        etat.domaines.push(name);
+        return ok(res, { name, status: 'initializing' });
+      }
       if (req.method === 'POST' && p === '/pages/projects') {
         const b = JSON.parse(corps);
         etat.pagesCree = b;
@@ -205,5 +213,24 @@ test('Site : projet Cloudflare Pages créé une fois, adresse réelle reprise en
     const deux = await executer(SITE, [etape], env);
     assert.equal(deux.vars.SITE, 'https://actualites-fr-3xk.pages.dev');
     assert.equal(etat.appels.filter(a => a === 'POST /pages/projects').length, 1);
+  } finally { serveur.close(); }
+});
+
+test('Site : domaines actualites.fr rattachés une fois la zone active, sans jamais bloquer le déploiement', { skip }, async () => {
+  const { etat, serveur, api } = await imitation();
+  const env = { CF_API: api, CLOUDFLARE_ACCOUNT_ID: COMPTE, CLOUDFLARE_API_TOKEN: 'jeton-test', PROJET: 'actualites-fr' };
+  const etape = 'Domaines actualites.fr (rattachement si absent, jamais bloquant)';
+  const posts = () => etat.appels.filter(a => a === 'POST /pages/projects/actualites-fr/domains').length;
+  try {
+    const attente = await executer(SITE, [etape], env);
+    assert.match(attente.journal, /::warning::actualites\.fr non rattaché pour l'instant : zone non active/);
+    assert.deepEqual(etat.domaines, []);
+    etat.zoneActive = true;
+    const active = await executer(SITE, [etape], env);
+    assert.match(active.journal, /::notice::www\.actualites\.fr rattaché \(initializing\)/);
+    assert.deepEqual(etat.domaines, ['actualites.fr', 'www.actualites.fr']);
+    const avant = posts();
+    await executer(SITE, [etape], env);
+    assert.equal(posts(), avant, 'aucun nouveau rattachement quand les deux domaines sont présents');
   } finally { serveur.close(); }
 });

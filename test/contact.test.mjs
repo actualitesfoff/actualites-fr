@@ -87,3 +87,22 @@ test('Lecture protégée par jeton, purge des messages anciens', { skip: noSqlit
   await purger(env(db), { maintenant: Date.now() + (LIMITES.conservationJours + 1) * 86_400_000 });
   assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM messages').get().n, 0);
 });
+
+test('Avis des fiches : oui ou non, sujet facultatif, pot de miel, origine, plafond par fiche', { skip: noSqlite }, async () => {
+  const { recevoirAvis, AVIS } = await import('../worker/contact/index.mjs');
+  const db = d1();
+  const e = env(db);
+  const avis = (champs, origin = 'https://actualites.fr') => new Request('https://contact.example.workers.dev/avis', {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Origin: origin }, body: new URLSearchParams(champs),
+  });
+  assert.equal((await recevoirAvis(avis({ fiche: 'elon-musk', vote: 'yes', topic: 'entreprises', website: '' }), e)).status, 201);
+  assert.equal((await recevoirAvis(avis({ fiche: 'elon-musk', vote: 'peut-etre' }), e)).status, 422);
+  assert.equal((await recevoirAvis(avis({ fiche: '../x', vote: 'no' }), e)).status, 422);
+  assert.equal((await recevoirAvis(avis({ fiche: 'elon-musk', vote: 'no' }, 'https://exemple.invalid'), e)).status, 403);
+  assert.equal((await recevoirAvis(avis({ fiche: 'elon-musk', vote: 'no', website: 'http://spam' }), e)).status, 201, 'robot : réponse neutre');
+  const lignes = db.raw.prepare('SELECT fiche, vote, sujet FROM avis').all();
+  assert.deepEqual(lignes.map(l => ({ ...l })), [{ fiche: 'elon-musk', vote: 'yes', sujet: 'entreprises' }]);
+  const T0 = Date.parse('2026-12-13T10:00:00Z');
+  for (let i = 0; i < AVIS.parFicheParJour; i++) db.raw.prepare('INSERT INTO avis (id, recu_le, fiche, vote) VALUES (?, ?, ?, ?)').run('p' + i, '2026-12-13T09:00:00Z', 'pleine', 'yes');
+  assert.equal((await recevoirAvis(avis({ fiche: 'pleine', vote: 'yes' }), e, { maintenant: T0 })).status, 429);
+});
