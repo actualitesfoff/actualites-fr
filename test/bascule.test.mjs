@@ -85,3 +85,18 @@ test('Bascule : pages de l’ancien site habillées aux couleurs du nouveau', as
   assert.equal(await (await worker.fetch(new Request('https://actualites.fr/assets/site.css'), env, null, rec, g)).text(), 'body{}');
   assert.match(readFileSync(new URL('../site/assets/fiches.css', import.meta.url), 'utf8'), /--wine:var\(--vert\)[\s\S]*\.pg-head nav a\{/);
 });
+
+test('Bascule : avis des fiches relayés au Worker du formulaire, sans adresse configurée refusés proprement', async () => {
+  const { default: worker, relayerAvis } = await import('../site/_worker.js');
+  const vus = [];
+  const rec = async (url, init) => { vus.push({ url, body: init.body, origin: init.headers.origin }); return new Response('{"ok":true}', { status: 201, headers: { 'content-type': 'application/json' } }); };
+  const g = { entete: '', pied: '', bandeau: '', avis: 'https://actualites-contact.exemple.workers.dev/avis' };
+  const post = new Request('https://actualites.fr/api/feedback/', { method: 'POST', headers: { origin: 'https://actualites.fr', 'content-type': 'application/x-www-form-urlencoded' }, body: 'fiche=elon-musk&vote=yes' });
+  const r = await worker.fetch(post, { ASSETS: { fetch: async () => new Response('', { status: 404 }) } }, null, rec, g);
+  assert.equal(r.status, 201);
+  assert.deepEqual(vus, [{ url: g.avis, body: 'fiche=elon-musk&vote=yes', origin: 'https://actualites.fr' }]);
+  assert.equal((await relayerAvis(new Request('https://actualites.fr/api/feedback/', { method: 'POST', body: 'x' }), { avis: '' }, rec)).status, 503);
+  assert.equal((await worker.fetch(new Request('https://actualites.fr/autre/', { method: 'POST' }), {}, null, rec, g)).status, 405);
+  const { habiller } = await import('../site/_worker.js');
+  assert.match(habiller('<head></head><header class="top">x</header>', { entete: '<header class="pg-head"></header>', pied: '', bandeau: '<div class="fiche-date">Forbes</div>' }), /<header class="pg-head"><\/header><div class="fiche-date">Forbes<\/div>/);
+});

@@ -3,7 +3,7 @@
 Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État courant, Décisions en attente, Priorités,
 Journal (entrée la plus récente en premier).
 
-## État courant (12 décembre 2026, Claude)
+## État courant (13 décembre 2026, Claude)
 
 | Élément | État vérifié |
 |---|---|
@@ -63,6 +63,17 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-13 00:20 UTC, Claude (Opus 5.5) : avis des fiches réparés, date des fortunes affichée, domaine préparé
+- Demandes du porteur du projet (13 déc., 01:00 heure de Bruxelles) : site à laisser tourner une semaine puis point ; bug « Enregistrement impossible. Réessayez. » sur « Cette fiche vous a-t-elle été utile ? » ; Elon Musk à 839 Md$ alors que les indices temps réel (Bloomberg, Forbes) donnent environ 870 à 900 Md$.
+- Cause du bug : le bouton des fiches de l'ancien site poste vers `/api/feedback/`, servi par l'ancien compte Cloudflare ; sur le nouveau site, cette adresse n'existe pas. Fait : `_worker.js` relaie `POST /api/feedback/` vers le Worker du formulaire (`/avis`), table D1 `avis` (fiche, vote, sujet, date, sans IP), plafond 200 avis par fiche et par jour, purge à 12 mois.
+- Fortunes : chiffres Forbes World's Billionaires 2026 arrêtés au 1er mars 2026 (`data/LISEZMOI.md`), pas un suivi quotidien. Fait : bandeau daté injecté sous l'en-tête de chaque fiche relue. Indices temps réel non repris : propriétaires (Bloomberg, Forbes), aucun droit de reprise.
+- Mesure de fréquentation : Cloudflare Web Analytics activé sur le projet Pages (13 déc. vers 00:05 UTC, sans cookie) ; pied de page et page confidentialité corrigés (ils disaient « ne mesure pas l'audience »).
+- Domaine : zone actualites.fr du nouveau compte nettoyée (13 enregistrements : CNAME `@` et `www` vers `actualites-fr.pages.dev` proxifiés, 2 CNAME Brevo, 5 MX Google, 4 TXT). Rattachement au projet Pages refusé tant que la zone n'est pas active ; `pages.yml` tente désormais le rattachement de `actualites.fr` et `www.actualites.fr` à chaque déploiement, sans jamais bloquer. **Blocage** : la zone est « Finish setup » ; le choix de l'offre Free renvoie « For security reasons, there is a problem with your billing profile » (cfl.re/3VUQyyL) : au porteur du projet de régler ce point dans son compte, puis de changer les serveurs de noms chez le registraire.
+- Collecte du dépôt officiel : aucune exécution planifiée constatée entre 22:35 et 00:07 UTC (seulement celle lancée à la main) ; à surveiller.
+- Tests exécutés : `npm test` → 97 réussis, 0 échec.
+- Coûts : 0 €.
+- Prochaine priorité : constater relais des avis et balise Web Analytics après déploiement ; collecte planifiée ; lettre par e-mail.
 
 ### 2026-12-13 00:05 UTC, Claude (Opus 5.5) : fiches de l'ancien site aux couleurs du nouveau
 - Demandes du porteur du projet (00:48, heure de Bruxelles) : supprimer smtp2go et news.actualites.fr de la zone (« oui ») ; « tout mettre au style actuel pour avoir une cohérence » ; clé API Brevo enregistrée (secret `BREVO_API_KEY`, non vérifiable par Claude : chemin Actions refusé par le proxy).

@@ -21,3 +21,12 @@ CREATE TABLE IF NOT EXISTS limites (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (cle, jour)
 );
+-- Avis des lecteurs sur les fiches milliardaires (oui ou non, sujet facultatif), sans donnée personnelle.
+CREATE TABLE IF NOT EXISTS avis (
+  id TEXT PRIMARY KEY,
+  recu_le TEXT NOT NULL,
+  fiche TEXT NOT NULL,
+  vote TEXT NOT NULL,
+  sujet TEXT
+);
+CREATE INDEX IF NOT EXISTS avis_fiche ON avis (fiche, recu_le);

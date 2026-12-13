@@ -6,7 +6,7 @@ export const ANCIEN = 'https://actualites-milliardaires.pages.dev';
 // Chemins publiés ici sous un autre nom que sur l'ancien site.
 export const CORRESPONDANCES = { '/sitemap-milliardaires.xml': '/sitemap.xml' };
 // En-tête et pied de page du nouveau site, injectés au build (scripts/build.mjs) ; vides ici, la page reste intacte.
-export const GABARIT = { entete: '', pied: '' };
+export const GABARIT = { entete: '', pied: '', bandeau: '', avis: '' };
 
 // Habille une page de l'ancien site aux couleurs du nouveau : même en-tête, même pied de page, feuille de style
 // d'harmonisation chargée après l'ancienne (qui garde la mise en page des fiches). Si un repère manque, rien n'est
@@ -15,7 +15,7 @@ export function habiller(html, gabarit = GABARIT) {
   if (!gabarit.entete) return html;
   return html
     .replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/fiches.css">\n</head>')
-    .replace(/<header class="top">[\s\S]*?<\/header>/, gabarit.entete)
+    .replace(/<header class="top">[\s\S]*?<\/header>/, gabarit.entete + (gabarit.bandeau || ''))
     .replace(/<footer class="band">[\s\S]*?<\/footer>/, gabarit.pied);
 }
 
@@ -42,12 +42,27 @@ export async function relire(url, request, chemin = url.pathname, recuperer = fe
   return new Response(request.method === 'HEAD' ? null : r.body, { status: r.status, statusText: r.statusText, headers: h });
 }
 
+export async function relayerAvis(request, gabarit = GABARIT, recuperer = fetch) {
+  if (!gabarit.avis) return new Response('Avis indisponible', { status: 503 });
+  try {
+    const r = await recuperer(gabarit.avis, {
+      method: 'POST', body: await request.text(),
+      headers: { 'content-type': request.headers.get('content-type') || 'application/x-www-form-urlencoded', origin: request.headers.get('origin') || new URL(request.url).origin },
+    });
+    return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'application/json' } });
+  } catch {
+    return new Response('Avis indisponible', { status: 502 });
+  }
+}
+
 export default {
   async fetch(request, env, _ctx, recuperer = fetch, gabarit = GABARIT) {
-    if (request.method !== 'GET' && request.method !== 'HEAD') {
+    const url = new URL(request.url);
+    if (request.method !== 'GET' && request.method !== 'HEAD' && !(request.method === 'POST' && url.pathname === '/api/feedback/')) {
       return new Response('Méthode non permise', { status: 405, headers: { allow: 'GET, HEAD' } });
     }
-    const url = new URL(request.url);
+    // Avis « Cette fiche vous a-t-elle été utile ? » des fiches de l'ancien site : relayés au Worker du formulaire.
+    if (request.method === 'POST') return relayerAvis(request, gabarit, recuperer);
     const autre = CORRESPONDANCES[url.pathname];
     if (autre) return (await relire(url, request, autre, recuperer, gabarit)) || new Response('Indisponible', { status: 502 });
     // Le nouveau site d'abord ; l'ancien seulement pour ce qui n'existe pas ici.
