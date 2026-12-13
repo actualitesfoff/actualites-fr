@@ -64,6 +64,13 @@ Journal (entrée la plus récente en premier).
 
 ## Journal
 
+### 2026-12-13 12:05 UTC, Claude (Opus 5.5) : titre de la home, domaine d'envoi Brevo authentifié
+- Titre de la home jugé peu clair par le porteur du projet (« je comprends pas bien ») : remplacé par « Quand un dirigeant vend ses actions, il a soudain de l'argent à placer. Sachez-le avant les autres banquiers. » (PR #15), constaté en ligne sur actualites.fr.
+- Accord du porteur du projet (« ok », 12:58 heure de Bruxelles) : ajout dans la zone actualites.fr du compte historique (garderi@gmail.com), en « DNS only », de TXT `lettre` = `brevo-code:3649aefa82fe1d56edf00321ea280b7b`, CNAME `brevo1._domainkey.lettre` → `b1.lettre-actualites-fr.dkim.brevo.com`, CNAME `brevo2._domainkey.lettre` → `b2.lettre-actualites-fr.dkim.brevo.com`. Rien d'autre modifié dans la zone. Résolution publique constatée (1.1.1.1).
+- Brevo : « Vérifier les enregistrements » (code, DKIM 1 et 2, DMARC conformes), puis domaine `lettre.actualites.fr` authentifié ; expéditeur « Actualites.fr » <matin@lettre.actualites.fr> ajouté, statut « Vérifié » (l'expéditeur « Actualites.fr » <contact@actualites.fr> existait déjà, toujours vérifié). Sous-domaine de marque Brevo : ignoré pour le moment.
+- Ancien dépôt : archivage impossible depuis le navigateur (session GitHub sans droit d'administration sur recherchefr/actualitesfr, page des réglages en 404) ; reste au porteur du projet.
+- Reste avant le premier envoi : vérification du téléphone dans Brevo par le porteur du projet ; inscription (formulaire → double confirmation Brevo, liste n° 3) ; envoi quotidien ; premier envoi montré au porteur du projet avant départ.
+
 ### 2026-12-13 11:50 UTC, Claude (Opus 5.5) : actualites.fr sert le nouveau site
 - Serveurs de noms remis à `randall`/`sharon` par le porteur du projet (RDAP AFNIC : changé le 13 déc. à 11:41:46 UTC).
 - Worker `actualites-domaine` mis à jour dans l'éditeur du compte Cloudflare historique (compte garderi@gmail.com, `57982379d568c75ccd1411cb9efe366e`), à la demande du porteur du projet : code de `worker/domaine/index.js` en version compacte (mêmes tests passés sur la version collée), 1 256 caractères, 0 erreur dans l'éditeur, version `4c2925f3` active (précédente : `1c08386c`, code dans `precedent.js`). Rien d'autre touché dans ce compte. L'aperçu de l'éditeur ne fonctionne pas sur cette zone (154 routes, limite 50) : sans effet sur le déploiement.
