@@ -24,7 +24,7 @@ Conséquence : une offre « alertes sur les transactions d'initiés » à 29 €
 
 ## 3. Décision proposée (à valider par le porteur du projet)
 
-- **Persona payant** : banquier privé, CGP, family office (francophones). Promesse « aspirine » : « Votre client vient de vendre ses actions. Un concurrent l'appelle peut-être déjà. »
+- **Persona payant** : banquier privé, CGP, family office (francophones). Promesse « aspirine » : « Quand un dirigeant vend ses actions, il a soudain de l’argent à placer. Sachez-le avant les autres banquiers. » (titre de la home depuis le 13 déc. 2026 ; l’ancien, « Votre client vient de vendre… », jugé peu clair par le porteur du projet)
 - **Audience gratuite** : investisseurs particuliers et journalistes, via la lettre du matin, les pages société et dirigeant, X.
 - **Offre** : Lecteur gratuit ; Pro 149 € HT/mois (alertes sur listes, signaux de liquidité, dossiers dirigeants, export) avec essai 30 jours ; Cabinet sur devis (études dès 299 €).
 - **Conséquence sur les priorités** : pour ce persona, les déclarations AMF et FSMA deviennent aussi importantes que la SEC. Cela revient sur la décision « marché français secondaire » : à confirmer par le porteur du projet.
