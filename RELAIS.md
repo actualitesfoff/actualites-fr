@@ -64,6 +64,13 @@ Journal (entrée la plus récente en premier).
 
 ## Journal
 
+### 2026-12-13 11:50 UTC, Claude (Opus 5.5) : domaine gardé sur l'ancien compte Cloudflare
+- Constat (11:30 UTC, compte du site reconnecté) : le choix de l'offre Free pour la zone actualites.fr renvoie toujours « No access. For security reasons, there is a problem with your billing profile » ; e-mail du compte vérifié, aucun moyen de paiement (non requis pour Free). Hypothèse du porteur du projet : trop de comptes Cloudflare créés.
+- Décision du porteur du projet (12:33, heure de Bruxelles) : « mettre actualites.fr sur l'ancien ». Demandé au porteur du projet : remettre `randall`/`sharon` chez le registraire, reconnecter Chrome au compte historique.
+- Fait : `worker/domaine/index.js` (relais de actualites.fr vers actualites-fr.pages.dev : www et http en 301, avis des fiches transmis avec leur origine, autres POST refusés, `X-Robots-Tag` des *.pages.dev retiré, `Location` réécrit), `precedent.js` (code en production lu sur le compte historique le 13 déc., pour revenir en arrière), `test/domaine.test.mjs`. AGENTS.md mis à jour. Origine https://actualites.fr acceptée par le Worker du formulaire (constaté : 422 sur vote invalide, pas 403).
+- Tests exécutés : `npm test` → 101 réussis, 0 échec.
+- Non fait : déploiement du Worker (éditeur du compte historique, après connexion du porteur du projet).
+
 ### 2026-12-13 11:25 UTC, Claude (Opus 5.5) : vérification de la bascule, zone non activée
 - Registre (RDAP AFNIC) : `cloe` et `rocky` depuis 00:29:20 UTC. Résolveurs publics (Google, Cloudflare) : encore `randall` et `sharon` (ancien compte) ; actualites.fr sert l'ancien site (titre « Global Billionaire Intelligence », constaté aussi dans le navigateur du porteur du projet à Bruxelles), www → racine en 301. Domaines Pages `actualites.fr` et `www.actualites.fr` : `pending` (run Pages de 10:40 UTC).
 - Cause probable : zone du nouveau compte jamais activée (« Finish setup » ; le choix de l'offre Free avait renvoyé l'erreur « billing profile », qui renvoie vers le support Cloudflare). Tant que la zone de l'ancien compte est active, les serveurs Cloudflare répondent avec elle. Risque à surveiller : si l'ancienne zone passe « Moved » avant l'activation de la nouvelle, le domaine ne serait plus servi ; parade : remettre `randall`/`sharon` chez le registraire.
