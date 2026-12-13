@@ -30,12 +30,13 @@ writeFileSync(path.join(OUT, '_headers'), 'https://:project.pages.dev/*\n  X-Rob
 // En-tête et pied de page posés par _worker.js sur les pages de l'ancien site (liens absolus, toutes profondeurs).
 const worker = path.join(OUT, '_worker.js');
 const source = readFileSync(worker, 'utf8');
-const ligne = "export const GABARIT = { entete: '', pied: '', bandeau: '', avis: '' };";
+const portraits = Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL('../config/portraits.json', import.meta.url), 'utf8'))).filter(([k]) => !k.startsWith('_')));
+const ligne = "export const GABARIT = { entete: '', pied: '', bandeau: '', avis: '', portraits: {} };";
 if (!source.includes(ligne)) throw new Error('_worker.js : gabarit introuvable');
 // Bandeau de date des fortunes (les fiches affichent le classement Forbes 2026) et adresse du relais des avis.
 const bandeau = '<div class="fiche-date"><div class="wrap">Fortunes : estimations Forbes (World’s Billionaires 2026) arrêtées au 1er mars 2026, en dollars. Elles ne suivent pas les cours au jour le jour : une fortune adossée à des actions cotées peut avoir varié depuis.</div></div>';
 const avis = process.env.CONTACT_ENDPOINT ? process.env.CONTACT_ENDPOINT.replace(/\/contact$/, '/avis') : '';
-writeFileSync(worker, source.replace(ligne, `export const GABARIT = ${JSON.stringify({ entete: entete('/'), pied: footer('/'), bandeau, avis })};`));
+writeFileSync(worker, source.replace(ligne, `export const GABARIT = ${JSON.stringify({ entete: entete('/'), pied: footer('/'), bandeau, avis, portraits })};`));
 
 // Pied de page commun injecté dans la home : un seul texte fait foi.
 const home = path.join(OUT, 'index.html');

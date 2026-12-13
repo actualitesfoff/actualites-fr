@@ -100,3 +100,14 @@ test('Bascule : avis des fiches relayés au Worker du formulaire, sans adresse c
   const { habiller } = await import('../site/_worker.js');
   assert.match(habiller('<head></head><header class="top">x</header>', { entete: '<header class="pg-head"></header>', pied: '', bandeau: '<div class="fiche-date">Forbes</div>' }), /<header class="pg-head"><\/header><div class="fiche-date">Forbes<\/div>/);
 });
+
+test('Portrait : la photo principale d’une fiche relue est remplacée par celle de config/portraits.json', async () => {
+  const { habiller } = await import('../site/_worker.js');
+  const p = JSON.parse(readFileSync(new URL('../config/portraits.json', import.meta.url), 'utf8'))['elon-musk'];
+  const html = '<html><head></head><body><header class="top">x</header><img src="https://upload.wikimedia.org/a.jpg" data-portrait-fallbacks="[&quot;b&quot;]" fetchpriority="high" width="2126" height="2834" alt="Portrait de Elon Musk"><img src="https://upload.wikimedia.org/a.jpg" alt="galerie"><footer class="band">y</footer></body></html>';
+  const g = { entete: '<header>N</header>', pied: '<footer>P</footer>', portraits: { 'elon-musk': p } };
+  const out = habiller(html, g, '/milliardaires/elon-musk/');
+  assert.match(out, /<img title="Photo U\.S\. Air Force[^"]*" src="https:\/\/www\.wikiberal\.org\/images\/7\/71\/Elon_Musk_en_2022\.jpg" data-portrait-fallbacks="\[\]" fetchpriority="high" width="471" height="700"/);
+  assert.match(out, /<img src="https:\/\/upload\.wikimedia\.org\/a\.jpg" alt="galerie">/, 'galerie inchangée');
+  assert.equal(habiller(html, g, '/milliardaires/jeff-bezos/').includes('wikiberal'), false, 'autres fiches inchangées');
+});

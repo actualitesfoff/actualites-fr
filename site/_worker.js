@@ -6,17 +6,30 @@ export const ANCIEN = 'https://actualites-milliardaires.pages.dev';
 // Chemins publiés ici sous un autre nom que sur l'ancien site.
 export const CORRESPONDANCES = { '/sitemap-milliardaires.xml': '/sitemap.xml' };
 // En-tête et pied de page du nouveau site, injectés au build (scripts/build.mjs) ; vides ici, la page reste intacte.
-export const GABARIT = { entete: '', pied: '', bandeau: '', avis: '' };
+export const GABARIT = { entete: '', pied: '', bandeau: '', avis: '', portraits: {} };
 
 // Habille une page de l'ancien site aux couleurs du nouveau : même en-tête, même pied de page, feuille de style
 // d'harmonisation chargée après l'ancienne (qui garde la mise en page des fiches). Si un repère manque, rien n'est
 // remplacé à cet endroit.
-export function habiller(html, gabarit = GABARIT) {
+export function habiller(html, gabarit = GABARIT, chemin = '') {
   if (!gabarit.entete) return html;
-  return html
+  const fiche = /^\/milliardaires\/([a-z0-9-]+)\/$/.exec(chemin)?.[1];
+  const p = fiche && gabarit.portraits?.[fiche];
+  return (p ? portrait(html, p) : html)
     .replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/fiches.css">\n</head>')
     .replace(/<header class="top">[\s\S]*?<\/header>/, gabarit.entete + (gabarit.bandeau || ''))
     .replace(/<footer class="band">[\s\S]*?<\/footer>/, gabarit.pied);
+}
+
+// Remplace la photo principale d'une fiche (la seule chargée en priorité) par celle de config/portraits.json.
+export function portrait(html, p) {
+  const attr = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return html.replace(/<img\b[^>]*\bfetchpriority="high"[^>]*>/, tag => tag
+    .replace(/\bsrc="[^"]*"/, `src="${attr(p.src)}"`)
+    .replace(/\bdata-portrait-fallbacks="[^"]*"/, 'data-portrait-fallbacks="[]"')
+    .replace(/\bwidth="\d+"/, `width="${Number(p.largeur)}"`)
+    .replace(/\bheight="\d+"/, `height="${Number(p.hauteur)}"`)
+    .replace(/^<img\b/, `<img title="${attr(p.credit)}"`));
 }
 
 export async function relire(url, request, chemin = url.pathname, recuperer = fetch, gabarit = GABARIT) {
@@ -37,7 +50,7 @@ export async function relire(url, request, chemin = url.pathname, recuperer = fe
   if (request.method !== 'HEAD' && r.status === 200 && /text\/html/i.test(h.get('content-type') || '') && gabarit.entete) {
     h.delete('content-length');
     h.delete('etag');
-    return new Response(habiller(await r.text(), gabarit), { status: 200, headers: h });
+    return new Response(habiller(await r.text(), gabarit, chemin), { status: 200, headers: h });
   }
   return new Response(request.method === 'HEAD' ? null : r.body, { status: r.status, statusText: r.statusText, headers: h });
 }
