@@ -64,6 +64,12 @@ Journal (entrée la plus récente en premier).
 
 ## Journal
 
+### 2026-12-13 00:45 UTC, Claude (Opus 5.5) : portrait d'Elon Musk remplacé
+- Demande du porteur du projet (01:35, heure de Bruxelles), image choisie par lui : https://www.wikiberal.org/wiki/Fichier:Elon_Musk_en_2022.jpg (photo U.S. Air Force, Justin R. Pacheco, 7 avril 2022, domaine public selon la page du fichier, DVIDS 7132409).
+- Fait : `config/portraits.json` et `portrait()` dans `site/_worker.js` : la photo principale de la fiche relue est remplacée (galerie et dépôt des fiches inchangés). Image appelée depuis wikiberal.org (200 avec un référent extérieur, 153 Kio).
+- Tests exécutés : `npm test` → 98 réussis, 0 échec.
+- Domaine : serveurs de noms cloe/rocky inscrits à l'AFNIC le 13 déc. à 00:29:20 UTC (RDAP) ; règle de redirection www → actualites.fr déployée (301, paramètres conservés) ; zone encore « Finish setup » à 00:31 UTC.
+
 ### 2026-12-13 00:10 UTC, Claude (Opus 5.5) : avis des fiches réparés, date des fortunes affichée, domaine préparé
 - Demandes du porteur du projet (13 déc., 01:00 heure de Bruxelles) : site à laisser tourner une semaine puis point ; bug « Enregistrement impossible. Réessayez. » sur « Cette fiche vous a-t-elle été utile ? » ; Elon Musk à 839 Md$ alors que les indices temps réel (Bloomberg, Forbes) donnent environ 870 à 900 Md$.
 - Cause du bug : le bouton des fiches de l'ancien site poste vers `/api/feedback/`, servi par l'ancien compte Cloudflare ; sur le nouveau site, cette adresse n'existe pas. Fait : `_worker.js` relaie `POST /api/feedback/` vers le Worker du formulaire (`/avis`), table D1 `avis` (fiche, vote, sujet, date, sans IP), plafond 200 avis par fiche et par jour, purge à 12 mois.
