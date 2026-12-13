@@ -90,9 +90,11 @@ Apache-2.0) pour envoyer le site sur Cloudflare Pages, `pagefind` 1.6.0 (MIT) po
 - Prévisualisation : Cloudflare Pages, projet `actualites-fr` (adresse prévue https://actualites-fr.pages.dev, l'adresse
   réelle est affichée par le workflow), sur le compte Cloudflare du site `02e01f5b7cc77c08edc2e377d371e50d`, offre
   gratuite ; robots exclus (`robots.txt` et en-tête `X-Robots-Tag`). Un seul secret : `CLOUDFLARE_API_TOKEN` (Account :
-  Cloudflare Pages, Workers Scripts, D1, en édition). Le domaine actualites.fr sert encore l'ancien site, depuis
-  l'ancien compte Cloudflare partagé (68 Workers d'autres projets) : n'y jamais toucher ; bascule uniquement sur
-  validation du porteur du projet.
+  Cloudflare Pages, Workers Scripts, D1, en édition). Le domaine actualites.fr reste sur l'ancien compte Cloudflare
+  partagé (68 Workers d'autres projets ; décision du porteur du projet du 13 déc. 2026, le nouveau compte ayant été
+  bloqué par Cloudflare) : le Worker `actualites-domaine` de ce compte relaie le nouveau site (code dans
+  `worker/domaine/`, copie de la version précédente dans `precedent.js`). Dans ce compte, ne rien toucher d'autre que
+  ce Worker, et seulement sur demande du porteur du projet.
 - Ancien dépôt `recherchefr/actualitesfr` : gelé après la bascule (collecte et site désactivés), consultable.
 - Cycles d'une semaine, une livraison visible par cycle.
 
