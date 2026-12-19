@@ -1,0 +1,1499 @@
+{
+ "lastAttempt": "2026-12-19T13:49:35.147Z",
+ "ok": true,
+ "sources": {
+  "gdelt": {
+   "status": "pause",
+   "ok": 0,
+   "errors": 0,
+   "skipped": 0,
+   "lastError": "http_429: HTTP 429",
+   "lastAttempt": "2026-12-19T13:49:35.147Z",
+   "lastSuccess": "2026-12-19T11:44:17.285Z",
+   "pausedUntil": "2026-12-19T14:44:17.285Z"
+  },
+  "sec": {
+   "status": "ok",
+   "ok": 14,
+   "errors": 0,
+   "skipped": 0,
+   "lastError": null,
+   "lastAttempt": "2026-12-19T13:49:35.147Z",
+   "lastSuccess": "2026-12-19T13:49:35.147Z"
+  },
+  "gleif": {
+   "status": "inactif",
+   "ok": 0,
+   "errors": 0,
+   "skipped": 0,
+   "lastError": null,
+   "lastAttempt": "2026-12-19T13:49:35.147Z",
+   "lastSuccess": "2026-12-16T17:46:15.847Z"
+  },
+  "amf": {
+   "status": "ok",
+   "ok": 1,
+   "errors": 0,
+   "skipped": 0,
+   "lastError": null,
+   "lastAttempt": "2026-12-19T13:49:35.147Z",
+   "lastSuccess": "2026-12-19T13:49:35.147Z"
+  },
+  "house": {
+   "status": "inactif",
+   "ok": 0,
+   "errors": 0,
+   "skipped": 0,
+   "lastError": null,
+   "lastAttempt": "2026-12-19T13:49:35.147Z",
+   "lastSuccess": "2026-12-19T08:51:01.686Z"
+  },
+  "senate": {
+   "status": "erreur",
+   "ok": 0,
+   "errors": 1,
+   "skipped": 0,
+   "lastError": "http_403: HTTP 403",
+   "lastAttempt": "2026-12-19T13:49:35.147Z",
+   "lastSuccess": "2026-12-19T12:57:31.815Z"
+  },
+  "x": {
+   "status": "desactive",
+   "ok": 0,
+   "errors": 0,
+   "skipped": 0,
+   "lastError": null,
+   "lastAttempt": "2026-12-19T13:49:35.147Z",
+   "lastSuccess": null
+  }
+ },
+ "xLedger": null,
+ "recentRuns": [
+  {
+   "at": "2026-12-18T14:56:55.645Z",
+   "ok": true,
+   "durationMs": 38607,
+   "requests": 28,
+   "bytes": 2355637,
+   "sources": {
+    "gdelt": {
+     "status": "erreur",
+     "ok": 0,
+     "errors": 1,
+     "skipped": 0,
+     "pausedUntil": "2026-12-18T17:56:55.645Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 22,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 10,
+    "social": 0,
+    "insiders": 10
+   },
+   "issues": [
+    "GDELT : trop de requêtes (429), pause jusqu’à 2026-12-18T17:56:55.645Z"
+   ]
+  },
+  {
+   "at": "2026-12-18T15:48:43.236Z",
+   "ok": true,
+   "durationMs": 15878,
+   "requests": 30,
+   "bytes": 2366225,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-18T17:56:55.645Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 26,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 10,
+    "social": 0,
+    "insiders": 2
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-18T16:49:11.205Z",
+   "ok": true,
+   "durationMs": 14545,
+   "requests": 46,
+   "bytes": 2461447,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-18T17:56:55.645Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 42,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 10,
+    "social": 0,
+    "insiders": 8
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-18T17:45:39.116Z",
+   "ok": true,
+   "durationMs": 22107,
+   "requests": 41,
+   "bytes": 2504909,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-18T17:56:55.645Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 24,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 14,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 10,
+    "social": 0,
+    "insiders": 24
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-18T18:59:48.734Z",
+   "ok": true,
+   "durationMs": 120923,
+   "requests": 48,
+   "bytes": 2323520,
+   "sources": {
+    "gdelt": {
+     "status": "partiel",
+     "ok": 1,
+     "errors": 3,
+     "skipped": 0
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 36,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "erreur",
+     "ok": 0,
+     "errors": 1,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 10,
+    "social": 0,
+    "insiders": 5
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-18T19:53:51.024Z",
+   "ok": true,
+   "durationMs": 85473,
+   "requests": 39,
+   "bytes": 2449128,
+   "sources": {
+    "gdelt": {
+     "status": "partiel",
+     "ok": 2,
+     "errors": 1,
+     "skipped": 0,
+     "pausedUntil": "2026-12-18T22:53:51.024Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 29,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 10,
+    "social": 0,
+    "insiders": 4
+   },
+   "issues": [
+    "GDELT : trop de requêtes (429), pause jusqu’à 2026-12-18T22:53:51.024Z"
+   ]
+  },
+  {
+   "at": "2026-12-18T20:48:47.392Z",
+   "ok": true,
+   "durationMs": 15229,
+   "requests": 48,
+   "bytes": 2486361,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-18T22:53:51.024Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 44,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 10,
+    "social": 0,
+    "insiders": 14
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-18T21:46:35.300Z",
+   "ok": true,
+   "durationMs": 99050,
+   "requests": 266,
+   "bytes": 4301903,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-18T22:53:51.024Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 261,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "erreur",
+     "ok": 0,
+     "errors": 1,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 10,
+    "social": 0,
+    "insiders": 211
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-18T22:45:21.790Z",
+   "ok": true,
+   "durationMs": 41928,
+   "requests": 132,
+   "bytes": 3454894,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-18T22:53:51.024Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 128,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 12,
+    "social": 0,
+    "insiders": 100
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-18T23:42:54.877Z",
+   "ok": true,
+   "durationMs": 62197,
+   "requests": 88,
+   "bytes": 3172435,
+   "sources": {
+    "gdelt": {
+     "status": "erreur",
+     "ok": 0,
+     "errors": 1,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T02:42:54.877Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 82,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 10,
+    "social": 0,
+    "insiders": 74
+   },
+   "issues": [
+    "GDELT : trop de requêtes (429), pause jusqu’à 2026-12-19T02:42:54.877Z"
+   ]
+  },
+  {
+   "at": "2026-12-19T01:13:48.616Z",
+   "ok": true,
+   "durationMs": 17275,
+   "requests": 56,
+   "bytes": 2957910,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T02:42:54.877Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 52,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 10,
+    "social": 0,
+    "insiders": 30
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-19T02:00:29.934Z",
+   "ok": true,
+   "durationMs": 13166,
+   "requests": 35,
+   "bytes": 2626725,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T02:42:54.877Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 28,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "ok",
+     "ok": 3,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 13,
+    "social": 0,
+    "insiders": 26
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-19T02:54:14.496Z",
+   "ok": true,
+   "durationMs": 102456,
+   "requests": 35,
+   "bytes": 2407476,
+   "sources": {
+    "gdelt": {
+     "status": "partiel",
+     "ok": 1,
+     "errors": 2,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T05:54:14.496Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 25,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 4,
+    "filings": 12,
+    "social": 0,
+    "insiders": 10
+   },
+   "issues": [
+    "GDELT : trop de requêtes (429), pause jusqu’à 2026-12-19T05:54:14.496Z"
+   ]
+  },
+  {
+   "at": "2026-12-19T03:52:59.095Z",
+   "ok": true,
+   "durationMs": 7458,
+   "requests": 19,
+   "bytes": 3289268,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T05:54:14.496Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 15,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 11,
+    "social": 0,
+    "insiders": 0
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-19T04:51:08.250Z",
+   "ok": true,
+   "durationMs": 11475,
+   "requests": 34,
+   "bytes": 3377389,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T05:54:14.496Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 30,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 11,
+    "social": 0,
+    "insiders": 49
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-19T05:47:35.357Z",
+   "ok": true,
+   "durationMs": 13333,
+   "requests": 18,
+   "bytes": 2288756,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T05:54:14.496Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 14,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 11,
+    "social": 0,
+    "insiders": 0
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-19T07:00:10.672Z",
+   "ok": true,
+   "durationMs": 82027,
+   "requests": 24,
+   "bytes": 2285630,
+   "sources": {
+    "gdelt": {
+     "status": "erreur",
+     "ok": 0,
+     "errors": 3,
+     "skipped": 0
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 14,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 11,
+    "social": 0,
+    "insiders": 0
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-19T07:55:09.128Z",
+   "ok": true,
+   "durationMs": 63002,
+   "requests": 22,
+   "bytes": 2285632,
+   "sources": {
+    "gdelt": {
+     "status": "partiel",
+     "ok": 1,
+     "errors": 1,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T10:55:09.128Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 14,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 11,
+    "social": 0,
+    "insiders": 0
+   },
+   "issues": [
+    "GDELT : trop de requêtes (429), pause jusqu’à 2026-12-19T10:55:09.128Z"
+   ]
+  },
+  {
+   "at": "2026-12-19T08:51:01.686Z",
+   "ok": true,
+   "durationMs": 7735,
+   "requests": 19,
+   "bytes": 2354050,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T10:55:09.128Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 14,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 11,
+    "social": 0,
+    "insiders": 0
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-19T09:47:53.881Z",
+   "ok": true,
+   "durationMs": 14811,
+   "requests": 18,
+   "bytes": 2285625,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T10:55:09.128Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 14,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 11,
+    "social": 0,
+    "insiders": 0
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-19T10:44:05.089Z",
+   "ok": true,
+   "durationMs": 8870,
+   "requests": 18,
+   "bytes": 2285630,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T10:55:09.128Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 14,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 11,
+    "social": 0,
+    "insiders": 0
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-19T11:44:17.285Z",
+   "ok": true,
+   "durationMs": 74394,
+   "requests": 22,
+   "bytes": 2291571,
+   "sources": {
+    "gdelt": {
+     "status": "partiel",
+     "ok": 1,
+     "errors": 1,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T14:44:17.285Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 14,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 12,
+    "filings": 11,
+    "social": 0,
+    "insiders": 0
+   },
+   "issues": [
+    "GDELT : trop de requêtes (429), pause jusqu’à 2026-12-19T14:44:17.285Z"
+   ]
+  },
+  {
+   "at": "2026-12-19T12:57:31.815Z",
+   "ok": true,
+   "durationMs": 7578,
+   "requests": 18,
+   "bytes": 2285625,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T14:44:17.285Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 14,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "ok",
+     "ok": 2,
+     "errors": 0,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 11,
+    "social": 0,
+    "insiders": 0
+   },
+   "issues": []
+  },
+  {
+   "at": "2026-12-19T13:49:35.147Z",
+   "ok": true,
+   "durationMs": 4360,
+   "requests": 16,
+   "bytes": 2269604,
+   "sources": {
+    "gdelt": {
+     "status": "pause",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0,
+     "pausedUntil": "2026-12-19T14:44:17.285Z"
+    },
+    "sec": {
+     "status": "ok",
+     "ok": 14,
+     "errors": 0,
+     "skipped": 0
+    },
+    "gleif": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "amf": {
+     "status": "ok",
+     "ok": 1,
+     "errors": 0,
+     "skipped": 0
+    },
+    "house": {
+     "status": "inactif",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    },
+    "senate": {
+     "status": "erreur",
+     "ok": 0,
+     "errors": 1,
+     "skipped": 0
+    },
+    "x": {
+     "status": "desactive",
+     "ok": 0,
+     "errors": 0,
+     "skipped": 0
+    }
+   },
+   "added": {
+    "media": 0,
+    "filings": 11,
+    "social": 0,
+    "insiders": 0
+   },
+   "issues": []
+  }
+ ]
+}
