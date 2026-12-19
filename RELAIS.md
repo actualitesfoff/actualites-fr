@@ -64,6 +64,15 @@ Journal (entrée la plus récente en premier).
 
 ## Journal
 
+### 2026-12-19, Codex : P0–P2 SEO, correctif local non déployé
+- Dépôt cible : actualitesfoff/actualites-fr uniquement. Création de la branche distante codex/seo-p0-p2-20261219 refusée (GitHub API 403, Resource not accessible by integration). Aucun commit distant, PR, CI ni déploiement.
+- Correctif local : canonical/OG URL, sitemap sans dates artificielles ni fiches noindex, GTM K8LLL94N après acceptation explicite, confidentialité, liens SEC par identifiant vérifié, liens milliardaires/sociétés, références méthodologiques, JSON-LD WebPage et étude des déclarations à sources disponibles.
+- Tests locaux : node --test test/site.test.mjs test/seo.test.mjs → 14 réussis, 0 échec ; npm run build → succès sans données de production. Copie partielle du dépôt ; suite CI complète, GA4 et comportement réel du consentement non vérifiés.
+- OpenSEO projet 418efbb4-a12f-4274-90df-2c2c1decd602 : audit 581ff44b-2c1b-49a1-a897-59c82f4578e4, 50 pages, 4343 non explorées (plafond). 16 méta-descriptions dupliquées, dont les sous-annuaires alphabétiques, et /explorer/ peu fourni ; ces URL ne correspondent pas toutes au générateur récupéré. Réconcilier la version distante active et la production avant application.
+- Search Console connectée à OpenSEO ; soumission du sitemap bloquée par authentification Google dans le navigateur. GA4 non connecté ; vérifier le conteneur publié et absence de doublons, y compris les pages historiques. Radar SEO quotidien créé. Aucune dépense supplémentaire engagée.
+- 20 décembre : compte actualitesfoff connecté ; branche distante codex/seo-p0-p2-20261219 créée. Les 11 SHA des fichiers préexistants correspondent aux sources du patch. Le porteur du projet confirme la soumission du sitemap (statut Google à vérifier).
+- Reprise : rétablir les droits Contents/Pull requests, récupérer le dernier main et le build de production, revoir/appliquer le patch, corriger les URL de l'audit, ouvrir PR, CI complète, fusion seulement si verte, contrôler le Worker/robots/sitemap et soumettre le sitemap. Aucun ancien dépôt touché.
+
 ### 2026-12-13 12:05 UTC, Claude (Opus 5.5) : titre de la home, domaine d'envoi Brevo authentifié
 - Titre de la home jugé peu clair par le porteur du projet (« je comprends pas bien ») : remplacé par « Quand un dirigeant vend ses actions, il a soudain de l'argent à placer. Sachez-le avant les autres banquiers. » (PR #15), constaté en ligne sur actualites.fr.
 - Accord du porteur du projet (« ok », 12:58 heure de Bruxelles) : ajout dans la zone actualites.fr du compte historique (garderi@gmail.com), en « DNS only », de TXT `lettre` = `brevo-code:3649aefa82fe1d56edf00321ea280b7b`, CNAME `brevo1._domainkey.lettre` → `b1.lettre-actualites-fr.dkim.brevo.com`, CNAME `brevo2._domainkey.lettre` → `b2.lettre-actualites-fr.dkim.brevo.com`. Rien d'autre modifié dans la zone. Résolution publique constatée (1.1.1.1).
