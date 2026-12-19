@@ -64,6 +64,13 @@ Journal (entrée la plus récente en premier).
 
 ## Journal
 
+### 2026-12-20, Codex : accès GitHub rétabli, PR #18
+- Branche codex/seo-p0-p2-20261219 et PR #18 ouvertes ; aucun changement sur main.
+- CI #35 : 104 tests réussis, un ancien test échoue sur noindex de la page 404. Assertions de test/bascule.test.mjs mises en accord avec la correction (noindex sur 404, aucune date lastmod artificielle).
+- CI #36, commit b59317a : 105 tests réussis, 0 échec ; npm run build réussi sans données de production. https://github.com/actualitesfoff/actualites-fr/actions/runs/50552749274
+- Fusion suspendue : /explorer/ et sous-annuaires alphabetiques existent sur actualites.fr mais ne sont pas produits par le main récupéré (9acd078). Consultation des déploiements du compte Cloudflare Pages 02e01f5b7cc77c08edc2e377d371e50d refusée (403) ; le connecteur est sur le compte historique. Réconcilier la version servie et sa provenance avant fusion. GTM/GA4 en production non vérifiés.
+- Soumission sitemap confirmée par le porteur, statut Google non vérifié. Aucun ancien dépôt modifié, aucun coût engagé.
+
 ### 2026-12-19, Codex : P0–P2 SEO, correctif local non déployé
 - Dépôt cible : actualitesfoff/actualites-fr uniquement. Création de la branche distante codex/seo-p0-p2-20261219 refusée (GitHub API 403, Resource not accessible by integration). Aucun commit distant, PR, CI ni déploiement.
 - Correctif local : canonical/OG URL, sitemap sans dates artificielles ni fiches noindex, GTM K8LLL94N après acceptation explicite, confidentialité, liens SEC par identifiant vérifié, liens milliardaires/sociétés, références méthodologiques, JSON-LD WebPage et étude des déclarations à sources disponibles.
