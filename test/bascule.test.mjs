@@ -55,12 +55,13 @@ test('Bascule : page 404 à liens absolus, plan du site en deux parties', () => 
   assert.match(p, /<h1>Page introuvable<\/h1>/);
   assert.match(p, /href="\/assets\/pages\.css"/);
   assert.match(p, /href="\/recherche\/"/);
-  assert.ok(!p.includes('noindex'));
+  assert.match(p, /<meta name="robots" content="noindex, follow">/);
   const s = sitemaps(['societe/tesla/index.html', 'lettre/2026-12-11/lettre.md', '404.html', 'elus/index.html'], '2026-12-13T08:00:00Z');
   assert.match(s['sitemap.xml'], /<loc>https:\/\/actualites\.fr\/sitemap-site\.xml<\/loc>[\s\S]*<loc>https:\/\/actualites\.fr\/sitemap-milliardaires\.xml<\/loc>/);
   const locs = [...s['sitemap-site.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.deepEqual(locs, ['https://actualites.fr/', 'https://actualites.fr/elus/', 'https://actualites.fr/radar/', 'https://actualites.fr/societe/tesla/']);
-  assert.match(s['sitemap-site.xml'], /<lastmod>2026-12-13<\/lastmod>/);
+  // La date de compilation ne prouve pas une modification réelle des pages.
+  assert.doesNotMatch(s['sitemap-site.xml'], /<lastmod>/);
 });
 
 test('Bascule : pages de l’ancien site habillées aux couleurs du nouveau', async () => {
