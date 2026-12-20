@@ -16,7 +16,7 @@ export function habiller(html, gabarit = GABARIT, chemin = '') {
   const fiche = /^\/milliardaires\/([a-z0-9-]+)\/$/.exec(chemin)?.[1];
   const p = fiche && gabarit.portraits?.[fiche];
   return (p ? portrait(html, p) : html)
-    .replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/fiches.css">\n</head>')
+    .replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/fiches.css">\n' + (!/googletagmanager\.com|consentement\.js/i.test(html) ? '<script defer src="/assets/consentement.js"></script>\n' : '') + '</head>')
     .replace(/<header class="top">[\s\S]*?<\/header>/, gabarit.entete + (gabarit.bandeau || ''))
     .replace(/<footer class="band">[\s\S]*?<\/footer>/, gabarit.pied);
 }

@@ -2,5 +2,5 @@
   "version": 1,
   "description": "Chemins de l'ancien site (fiches milliardaires et rubriques associées) relus par _worker.js ; le reste est statique.",
   "include": ["/milliardaires/*", "/data/*", "/entreprises/*", "/etudes/*", "/fortunes-invisibles/*", "/influence/*", "/ma-veille/*", "/methodologie/*", "/next-billionaires/*", "/observatoire/*", "/pendant-que-vous-lisez/*", "/photos-a-verifier/*", "/risques/*", "/assets/*", "/sitemap-milliardaires.xml", "/api/feedback/"],
-  "exclude": ["/milliardaires/", "/milliardaires/index.html", "/milliardaires/index.json", "/assets/pages.css", "/assets/fiches.css", "/assets/salle.mjs", "/assets/marches.mjs", "/assets/fonts/*"]
+  "exclude": ["/milliardaires/", "/milliardaires/index.html", "/milliardaires/index.json", "/assets/pages.css", "/assets/fiches.css", "/assets/salle.mjs", "/assets/marches.mjs", "/assets/consentement.js", "/assets/fonts/*"]
 }
