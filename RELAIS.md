@@ -82,7 +82,7 @@ Journal (entrée la plus récente en premier).
 
 ## État courant (20 décembre 2026, Codex)
 
-PR #29 fusionnée, main 57bc939, CI 126/126, déploiement 50614696531 vérifié. Lot suivant sur codex/registres-sec-fsma, voir journal. Contrôler la CI, la publication et la prochaine collecte avant de déclarer la Belgique active.
+PR #30 déployée. Registres SEC en ligne, collecte belge à confirmer après correction de la lecture du tableau. Voir journal.
 
 ### Situation antérieure (13 décembre 2026, Claude)
 
@@ -144,6 +144,11 @@ PR #29 fusionnée, main 57bc939, CI 126/126, déploiement 50614696531 vérifié.
 ```
 
 ## Journal
+
+### 2026-12-21, Codex : en-tête FSMA
+- PR #30 fusionnée 042a60c. 131 tests réussis, déploiement 50652971510 réussi. Registre SEC public vérifié : 71 avis 144, 3 dépôts 13D, 14 dépôts 13G, 16 dépôts 13F. Couverture partielle.
+- public/status.json indique « Ligne FSMA incomplète » malgré la réussite globale de la collecte. La ligne de tri th du site officiel porte la même classe que les cellules td. Restriction aux cellules de données et test de régression. Prochaine collecte à contrôler avant de confirmer la disponibilité des fiches belges.
+- Copie locale partielle, npm test : ℹ tests 41 / ℹ pass 41 / ℹ fail 0. npm run build : Site construit dans dist/.
 
 ### 2026-12-20, Codex : registres SEC et FSMA
 - Correction des catégories 144 et 13F y compris sur les anciens dépôts à la prochaine collecte. Pages /declarations-sec/ et familles 144, 13D, 13G, 13F sur données disponibles. Index quotidiens déjà téléchargés, pas de requête SEC ajoutée. Pas de calcul de positions ni de montant envisagé. Lien par CIK unique, guide 144, llms et sitemap.
