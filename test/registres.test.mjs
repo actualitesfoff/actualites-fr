@@ -21,6 +21,13 @@ const detail = field('date-time','18/12/2026')+field('issuer','WINAMP GROUP')+fi
   field('transaction-type','Vente / Cession')+field('transaction-date','<time datetime="2026-12-11T19:46:00Z">11/12/2026</time>')+
   field('transaction-currency','EUR')+field('transaction-quantity','11.252','11252')+field('price','0,19','0.192')+field('amount','2.164,88','2164.880');
 const [item] = parseFsmaList(tr);
+test('FSMA : ignorer la ligne de tri sans masquer les erreurs des lignes de données',()=>{
+  // En-tête réduit du registre FSMA consulté le 21 décembre 2026.
+  const header = '<tr><th id="view-field-ct-date-time-table-column" class="views-field views-field-field-ct-date-time" scope="col"><a href="?order=field_ct_date_time">Date de publication</a></th></tr>';
+  assert.deepEqual(parseFsmaList(header+tr),[item]);
+  assert.throws(()=>parseFsmaList(header),/absente ou vide/);
+  assert.throws(()=>parseFsmaList(header+tr.replace('/fr/node/','/invalide/')),/incomplète/);
+});
 test('SEC : formulaires et amendements distincts des ventes exécutées',()=>{
   assert.equal(formCategory('144/A'),'intention');
   assert.match(filingTitle(rows[0]),/envisagée/);
