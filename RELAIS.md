@@ -4,6 +4,14 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Cycle maillage et annuaires (20 décembre 2026, Codex)
+- PR #22 fusionnée e8f97b3, CI 114 tests réussis, déploiement 50608656018 réussi, baromètre hebdomadaire vérifié sur le domaine public avec données réelles.
+- Nouveau lot : annuaires alphabétiques statiques des sociétés et déclarants, liens réciproques depuis les fiches documentées, liens entre déclarants d'une même société sans inférence de relation personnelle, homonymes distincts. Groupes de moins de cinq fiches noindex, aucun annuaire vide généré.
+- Audit automatique de la joignabilité des fiches indexables depuis les deux annuaires, blocage du build en cas de fiche orpheline. L'audit ne couvre pas les pages historiques du Worker ni les liens externes ; contrôle de production et sitemap complet restent à poursuivre.
+- Flux Atom des opérations exceptionnelles annoncé dans le head et le pied de page, liens vers baromètres dans le pied de page.
+- Tests locaux sur copie partielle : npm test 25 réussis, 0 échec ; npm run build réussi sans données, 0/0 fiches, 0 orpheline (non représentatif de la production). Aucun coût supplémentaire, aucune collecte relancée. CI et déploiement à confirmer.
+- Le registre P0–P4 et GEO ci-dessous reste actif. Priorités suivantes : contrôle indexabilité Worker historique, GA4/GTM et Search Console, enrichissement études/chronologies et calendrier blackout sourcé.
+
 ## Cycle baromètre hebdomadaire (20 décembre 2026, Codex)
 - PR #21 fusionnée au commit 8d66f55 ; CI 112/112 et déploiement 50561686360 réussis, llms.txt vérifié publiquement.
 - Search Console (OpenSEO gratuit) : le 20 décembre à 07:54 UTC Google a exploré l'accueil HTTPS, indexé avec sa canonique. Six rubriques inspectées (sociétés, dirigeants, analyses, baromètre, milliardaires, élus) toujours inconnues de Google. Rapport 20/11–17/12 : 4 clics et 52 impressions accueil HTTPS, 37 impressions HTTP, aucune autre page remontée dans ce rapport. Ne pas confondre avec l'index exhaustif.
