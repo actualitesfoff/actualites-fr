@@ -80,7 +80,11 @@ Journal (entrée la plus récente en premier).
 - Rubrique /analyses/, six pages Article, canoniques, sitemap généré, liens contextuels sur fiches et accès pied de page. Les textes sources non validés restent hors de main.
 - Tests locaux sur copie partielle : `npm test` : 15 tests, 15 réussis, 0 échec ; `npm run build` : succès, sans données collectées (0 sociétés, 0 déclarants). CI complète et production à confirmer avant déclaration de mise en ligne. Aucun nouveau service ni coût demandé.
 
-## État courant (13 décembre 2026, Claude)
+## État courant (20 décembre 2026, Codex)
+
+PR #29 fusionnée, main 57bc939, CI 126/126, déploiement 50614696531 vérifié. Lot suivant sur codex/registres-sec-fsma, voir journal. Contrôler la CI, la publication et la prochaine collecte avant de déclarer la Belgique active.
+
+### Situation antérieure (13 décembre 2026, Claude)
 
 | Élément | État vérifié |
 |---|---|
@@ -140,6 +144,11 @@ Journal (entrée la plus récente en premier).
 ```
 
 ## Journal
+
+### 2026-12-20, Codex : registres SEC et FSMA
+- Correction des catégories 144 et 13F y compris sur les anciens dépôts à la prochaine collecte. Pages /declarations-sec/ et familles 144, 13D, 13G, 13F sur données disponibles. Index quotidiens déjà téléchargés, pas de requête SEC ajoutée. Pas de calcul de positions ni de montant envisagé. Lien par CIK unique, guide 144, llms et sitemap.
+- /declarations-fsma/ hors sitemap tant que vide. Collecte limitée à dix fiches par six heures, couverture partielle, état séparé. Voir docs/registres-reglementaires.md. Aucune modification du Worker ni de donnees à la main.
+- Sorties locales sur copie partielle : npm test « ℹ tests 40 / ℹ pass 40 / ℹ fail 0 ». npm run build sans données « Site construit dans dist/ ». Cinq tests ajoutés. CI et production à vérifier. Restent notamment les contrôles du Worker historique, GA4, GSC, le suivi des corrections et la lecture intégrale des documents SEC.
 
 ### 2026-12-20, Codex : accès GitHub rétabli, PR #18
 - Branche codex/seo-p0-p2-20261219 et PR #18 ouvertes ; aucun changement sur main.

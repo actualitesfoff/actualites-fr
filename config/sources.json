@@ -43,6 +43,16 @@
       "cost": "0 €"
     },
     {
+      "id": "fsma",
+      "name": "FSMA, transactions de dirigeants en Belgique",
+      "status": "active",
+      "use": "Sélection des déclarations publiées, sans noms des déclarants, avec lien vers la fiche originale.",
+      "license": "FSMA, CC BY 4.0. Sélection et mise en forme par Actualites.fr. Consultation gratuite.",
+      "termsUrl": "https://www.fsma.be/fr/propos-de-ce-site",
+      "limits": "Première page toutes les six heures au plus, dix fiches par passage, une requête par seconde hors reprises. FSMA=0 pour désactiver.",
+      "cost": "0 €"
+    },
+    {
       "id": "house",
       "name": "Clerk of the House, rapports de transactions périodiques (STOCK Act)",
       "status": "active",
