@@ -23,11 +23,17 @@
   container.innerHTML = '<button type="button" data-pref>Préférences de mesure</button><div data-panel hidden><p>Autoriser Google Analytics pour mesurer la fréquentation ? Le site reste accessible si vous refusez. <a href="/confidentialite/">Confidentialité</a></p><button type="button" data-yes>Accepter la mesure</button> <button type="button" data-no>Refuser la mesure</button></div>';
   for (const b of container.querySelectorAll('button')) b.style.cssText = 'padding:8px 12px;color:#17231e;background:white;border:1px solid #64756a;border-radius:4px;font:inherit;cursor:pointer;margin:4px';
   const panel = container.querySelector('[data-panel]');
+  // Le choix doit être visible même sur les longues fiches historiques.
+  panel.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;max-width:560px;max-height:calc(100vh - 24px);overflow:auto;margin:auto;z-index:2147483640;padding:16px;background:#fff;color:#17231e;border:1px solid #64756a;border-radius:8px;box-shadow:0 4px 24px #0003;font:14px/1.5 system-ui;';
+  const pref = container.querySelector('[data-pref]');
+  panel.id = 'ac-consent-panel';
+  pref.setAttribute('aria-controls', panel.id);
+  const show = visible => { panel.hidden = !visible; pref.setAttribute('aria-expanded', String(visible)); };
   const set = next => {
     const revoke = choice === 'yes' && next === 'no';
     choice = next;
     try { localStorage.setItem(key, JSON.stringify({choice, at:Date.now()})); } catch {}
-    panel.hidden = true;
+    show(false);
     if (next === 'yes') load();
     if (revoke) {
       window.dataLayer?.push(['consent','update',{analytics_storage:'denied'}]);
@@ -38,10 +44,10 @@
       location.reload();
     }
   };
-  container.querySelector('[data-pref]').onclick = () => { panel.hidden = !panel.hidden; };
+  pref.onclick = () => show(panel.hidden);
   container.querySelector('[data-yes]').onclick = () => set('yes');
   container.querySelector('[data-no]').onclick = () => set('no');
   document.body.append(container);
-  panel.hidden = choice === 'yes' || choice === 'no';
+  show(choice !== 'yes' && choice !== 'no');
   if (choice === 'yes') load();
 })();
