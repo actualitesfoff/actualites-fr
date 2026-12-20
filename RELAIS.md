@@ -4,6 +4,13 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Cycle baromètre hebdomadaire (20 décembre 2026, Codex)
+- PR #21 fusionnée au commit 8d66f55 ; CI 112/112 et déploiement 50561686360 réussis, llms.txt vérifié publiquement.
+- Search Console (OpenSEO gratuit) : le 20 décembre à 07:54 UTC Google a exploré l'accueil HTTPS, indexé avec sa canonique. Six rubriques inspectées (sociétés, dirigeants, analyses, baromètre, milliardaires, élus) toujours inconnues de Google. Rapport 20/11–17/12 : 4 clics et 52 impressions accueil HTTPS, 37 impressions HTTP, aucune autre page remontée dans ce rapport. Ne pas confondre avec l'index exhaustif.
+- Nouveau lot : baromètre hebdomadaire SEC/AMF sur douze semaines civiles, comptages documentés par source, classement des dix sociétés les plus représentées dans la dernière semaine observée par source, liens vers fiches, baromètre mensuel et flux ; maillage depuis les annuaires et analyses et llms.txt. Aucune extrapolation ni somme monétaire. Page sans données noindex.
+- Tests locaux sur copie partielle : npm test 23 réussis, 0 échec ; npm run build réussi sans données ; après précision de la semaine civile en cours 2 tests ciblés réussis. CI et production à confirmer. Aucun coût supplémentaire, aucune collecte relancée.
+- À poursuivre : registre P0–P4 et GEO ci-dessous, en particulier inspection GSC après exploration, diffusion sans prospection non autorisée, qualification des données de marché et calendrier blackout vérifié.
+
 ## GEO et registre des travaux restant à livrer (20 décembre 2026)
 - Lot P0–P4 #20 fusionné 22f1535 ; 109/109 tests CI, build et déploiement 50560187925 réussis. Baromètre public contrôlé (19 lignes de tableau, canonique correcte). GA4 connectée mais aucune page vue dans le rapport arrêté au 19 décembre.
 - Nouveau lot : llms.txt et llms-full.txt en Markdown (proposition de format, pas garantie de citation), résumés factuels de 30 jours sur fiches indexables, montants bruts connus par devise, sans inférence de fortune/salaire/intentions. Dataset sur baromètre SEC/AMF et page publique élus (conditions de réutilisation via Sources, aucune licence ouverte non attestée), trimestre agrégé, Atom opérations exceptionnelles (cessions > 5 M EUR par dépôt, retard AMF signalé > 30 jours ouvrés, achats convergents d'au moins deux déclarants identifiés). Aucun export élus payant, ni diffusion à des médias sans accord. Robots existant Allow: / conservé.
