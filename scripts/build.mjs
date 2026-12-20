@@ -71,6 +71,7 @@ const { files, stats } = buildSite({
   billionaires: await loadBillionaires(path.join(ROOT, 'data/forbes2026-top200.psv')),
   forbes: loadForbes(readFileSync(path.join(ROOT, 'data/forbes2026-top200.psv'), 'utf8'), readFileSync(path.join(ROOT, 'data/milliardaires-groupes.psv'), 'utf8')),
   linksConfig: json(path.join(ROOT, 'config/milliardaires.json')),
+  calendarConfig: json(path.join(ROOT, 'config/calendrier-financier.json')),
   sources: json(path.join(ROOT, 'config/sources.json')),
 });
 for (const [rel, content] of Object.entries(files)) {
@@ -82,5 +83,6 @@ for (const [rel, content] of Object.entries(files)) {
 console.log(`Pages générées : ${stats.societes} sociétés, ${stats.dirigeants} déclarants, ${stats.lettres} lettres, ${stats.elus} opérations d’élus, ${stats.milliardaires} déclarations de milliardaires (données du ${nowIso}).`);
 console.log('Maillage : '+stats.maillage.atteignables+'/'+stats.maillage.indexables+' fiches indexables atteignables depuis les annuaires ; '+stats.maillage.orphelines.length+' orphelines.');
 console.log('Site construit dans ' + path.relative(ROOT, OUT) + '/');
+
 
 
