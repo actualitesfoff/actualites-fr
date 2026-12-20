@@ -4,6 +4,12 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Cycle études originales (20 décembre 2026, Codex)
+- PR #23 fusionnée e341dce, CI 116/116, déploiement 50609137116 réussi ; build réel : 1517 sociétés, 2826 déclarants ; audit 4343/4343 fiches indexables atteignables, 0 orpheline. Domaine public et Worker historique à contrôler séparément.
+- Nouveau lot : deux études statistiques originales sur 180 jours civils : mentions 10b5-1 détectées dans les lignes SEC classées cession (note, document, non détectée), intervalles AMF du lundi au vendredi entre opération et réception (0–3, 4–10, 11–30, >30, inconnu). Calcul des pourcentages avec dénominateurs explicites, dates et sources contrôlées, doublons exclus. Aucune conclusion juridique ni performance ; jours fériés non déduits, collecte partielle. CSV agrégés, tableaux avec indicateurs visuels, Dataset et liens depuis les guides, baromètres et llms.txt. Aucune ligne admissible = noindex, aucun CSV.
+- Tests locaux sur copie partielle : npm test 27 réussis, 0 échec ; npm run build réussi sans données. Deux tests ciblés réussis après correction grammaticale. CI complète et production à confirmer. Aucun service supplémentaire.
+- Reste : étude descriptive achats convergents et concentration, chronologies, couverture Form 144/13D/G/13F/FSMA, calendrier blackout sourcé, plus le registre P0–P4 et GEO ci-dessous.
+
 ## Cycle maillage et annuaires (20 décembre 2026, Codex)
 - PR #22 fusionnée e8f97b3, CI 114 tests réussis, déploiement 50608656018 réussi, baromètre hebdomadaire vérifié sur le domaine public avec données réelles.
 - Nouveau lot : annuaires alphabétiques statiques des sociétés et déclarants, liens réciproques depuis les fiches documentées, liens entre déclarants d'une même société sans inférence de relation personnelle, homonymes distincts. Groupes de moins de cinq fiches noindex, aucun annuaire vide généré.
