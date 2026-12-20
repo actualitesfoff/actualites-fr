@@ -4,6 +4,14 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Cycle P0–P4 (20 décembre 2026, Codex)
+- Diagnostic gratuit via OpenSEO, projet 418efbb4-a12f-4274-90df-2c2c1decd602. Search Console : du 20/11 au 17/12, 4 clics et 52 impressions sur HTTPS accueil ; HTTP 0 clic, 37 impressions. Inspection : accueil envoyé et indexé, canonique Google HTTPS correcte ; sociétés, dirigeants, analyses, observatoire et explorer inconnus de Google. Cela ne prouve pas l'absence de toute autre URL indexée.
+- GA4 : propriété Actualites.fr connectée, un flux web G-CCZTNC5RMN, trois événements clés ; contrôle de la réception des événements réels et de GTM toujours nécessaire.
+- PR #19 : fusion b312fd7, CI 106/106, déploiement 50559091192 réussi, six articles publics contrôlés.
+- Nouveau lot : navigation vers annuaires, analyses et baromètre ; canoniques des pages générées, BreadcrumbList, Organization/Person seulement lorsque identifiants et rôle le permettent ; contrôle cohérence sitemap/noindex au build ; baromètre mensuel des lignes documentées, CSV agrégé, flux Atom des analyses. Aucun résultat de performance financière, aucune donnée payante ni dépense supplémentaire.
+- Tests locaux sur copie partielle : npm test 18 réussis, 0 échec ; npm run build réussi sans état de collecte. CI complète et production à confirmer. 
+- Restent : indexation Google des pages profondes, Worker historique et méta-descriptions, Core Web Vitals, qualification des sources et licence des photos, études sectorielles (données de secteurs vérifiées requises), diffusion externe et monétisation. Ne créer aucun compte ni envoyer de messages sans accord.
+
 ## État complémentaire (20 décembre 2026, Codex)
 
 - Six guides documentaires préparés sur la branche `codex/publication-analyses-20261220` : SEC 10b5-1/Form 144, MAR/AMF, apport-cession, STOCK Act, achats groupés et délais réglementaires. Sources primaires et académiques liées, citations reformulées, aucune affiliation fictive ; aucune étude de rendement prétendument réalisée.
