@@ -3,6 +3,13 @@
 Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État courant, Décisions en attente, Priorités,
 Journal (entrée la plus récente en premier).
 
+
+## État complémentaire (20 décembre 2026, Codex)
+
+- Six guides documentaires préparés sur la branche `codex/publication-analyses-20261220` : SEC 10b5-1/Form 144, MAR/AMF, apport-cession, STOCK Act, achats groupés et délais réglementaires. Sources primaires et académiques liées, citations reformulées, aucune affiliation fictive ; aucune étude de rendement prétendument réalisée.
+- Rubrique /analyses/, six pages Article, canoniques, sitemap généré, liens contextuels sur fiches et accès pied de page. Les textes sources non validés restent hors de main.
+- Tests locaux sur copie partielle : `npm test` : 15 tests, 15 réussis, 0 échec ; `npm run build` : succès, sans données collectées (0 sociétés, 0 déclarants). CI complète et production à confirmer avant déclaration de mise en ligne. Aucun nouveau service ni coût demandé.
+
 ## État courant (13 décembre 2026, Claude)
 
 | Élément | État vérifié |
