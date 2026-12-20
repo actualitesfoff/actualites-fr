@@ -80,5 +80,7 @@ for (const [rel, content] of Object.entries(files)) {
   writeFileSync(file, content);
 }
 console.log(`Pages générées : ${stats.societes} sociétés, ${stats.dirigeants} déclarants, ${stats.lettres} lettres, ${stats.elus} opérations d’élus, ${stats.milliardaires} déclarations de milliardaires (données du ${nowIso}).`);
+console.log('Maillage : '+stats.maillage.atteignables+'/'+stats.maillage.indexables+' fiches indexables atteignables depuis les annuaires ; '+stats.maillage.orphelines.length+' orphelines.');
 console.log('Site construit dans ' + path.relative(ROOT, OUT) + '/');
+
 
