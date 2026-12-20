@@ -34,7 +34,7 @@ test('Consentement : aucun appel Google avant acceptation, ni après refus initi
   const {runInNewContext} = await import('node:vm');
   const js = readFileSync(new URL('../site/assets/consentement.js',import.meta.url),'utf8');
   function simulate(saved, hostname='actualites.fr') {
-    const buttons = Object.fromEntries(['[data-pref]','[data-yes]','[data-no]','[data-panel]'].map(k=>[k,{style:{}}]));
+    const buttons = Object.fromEntries(['[data-pref]','[data-yes]','[data-no]','[data-panel]'].map(k=>[k,{style:{},setAttribute(n,v){this[n]=v}}]));
     const container = {style:{},setAttribute(){},querySelector:k=>buttons[k],querySelectorAll:()=>[buttons['[data-yes]'],buttons['[data-no]']]};
     const scripts = [];
     const storage = {};
@@ -46,7 +46,13 @@ test('Consentement : aucun appel Google avant acceptation, ni après refus initi
     return {buttons,scripts,storage,loaded};
   }
   const fresh = simulate(null); assert.equal(fresh.scripts.length,0);
+  assert.equal(fresh.buttons['[data-panel]'].hidden,false);
+  assert.match(fresh.buttons['[data-panel]'].style.cssText,/position:fixed/);
+  assert.equal(fresh.buttons['[data-pref]']['aria-expanded'],'true');
   fresh.buttons['[data-no]'].onclick(); assert.equal(fresh.scripts.length,0);
+  assert.equal(fresh.buttons['[data-panel]'].hidden,true);
+  assert.equal(fresh.buttons['[data-pref]']['aria-expanded'],'false');
+  fresh.buttons['[data-pref]'].onclick(); assert.equal(fresh.buttons['[data-panel]'].hidden,false);
   fresh.buttons['[data-yes]'].onclick(); fresh.buttons['[data-yes]'].onclick();
   assert.equal(fresh.scripts.length,1); assert.match(fresh.scripts[0].src,/GTM-K8LLL94N/);
   assert.equal(simulate(JSON.stringify({choice:'no',at:Date.now()})).scripts.length,0);

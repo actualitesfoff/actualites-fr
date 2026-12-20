@@ -4,6 +4,12 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Suivi indexation et mesure (20 décembre 2026, Codex)
+- PR #25 fusionnée 813adcb ; CI 120 tests, déploiement 50610268745 réussi.
+- OpenSEO / Search Console : accueil indexé, canonique correcte ; 9 autres URL inspectées encore inconnues de Google. Cela ne démontre pas un blocage global. GA4 propriété 571069193, flux G-CCZTNC5RMN créé le 19 décembre à 22:50 UTC ; rapport 13–19 décembre sans ligne. Réception effective et configuration interne GTM encore à confirmer.
+- Test navigateur sur /milliardaires/stephen-schwarzman/ : canonique correcte, meta robots index,follow ; aucun script Google avant acceptation ; exactement un script GTM-K8LLL94N après. Le panneau se situait à 9039 px du haut pour une fenêtre de 936 px. Correction : panneau fixe visible dès l'arrivée, boutons de choix équivalents, préférences accessibles en pied de page, aria-controls et aria-expanded ; pas de second traceur. Tests locaux sur copie partielle : 29 réussis, build sans données réussi. CI complète et production à confirmer.
+- Worker du domaine non redéployé : version effectivement active non vérifiée. Erreur JavaScript observée sur la fiche historique (addEventListener sur null) à investiguer. Ne pas modifier les anciens dépôts. Aucun coût supplémentaire.
+
 ## Cycle achats convergents et concentration (20 décembre 2026, Codex)
 - PR #24 fusionnée 4e94c68, CI 118/118, déploiement 50609742475 réussi. Pages publiques contrôlées : SEC 3261/5249 lignes de cession (62,1 %) avec mention 10b5-1 détectée ; AMF 29/255 lignes (11,4 %) à intervalle supérieur à trois jours du lundi au vendredi (hors jours fériés non retranchés, aucune infraction déduite).
 - Nouveau lot : deux études sur douze semaines civiles, convergence de déclarants distincts et documents officiels distincts par société-semaine-source (identifiant SEC, nom circonscrit à l'émetteur AMF, exclusion dépôts conjoints/plan automatique/proches signalés) ; concentration des lignes par société, sens et source, parts top 1/5/10. Pas de somme de devises, ni rendement, ni inférence de coordination. Exemples documentés avec liens vers les pièces et fiches sociétés ; CSV agrégés, Dataset, indicateurs, méthode, maillage et llms.txt.
