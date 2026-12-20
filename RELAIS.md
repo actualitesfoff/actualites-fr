@@ -4,6 +4,12 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Calendrier financier documenté (20 décembre 2026, Codex)
+- PR #28 fusionnée 0f656ee, CI 124/124, déploiement 50614408158 réussi. Production /relations-fortunes/ : canonique correcte, 37 lignes et 37 liens vers le registre SEC.
+- Premier registre éditorial de dates annoncées : LVMH (janvier 2027, jour inconnu) et TotalEnergies (10 février, 23 avril, 23 juillet, 28 octobre 2027). Agendas et ISIN vérifiés sur les sites des émetteurs le 20 décembre ; sources URL dans config/calendrier-financier.json. Pas de nouvelle collecte automatique ni service externe. J−30 indicatif seulement pour dates annuelles/semestrielles exactes : 11 janvier et 23 juin 2027 pour TotalEnergies. Guide AMF et règlement UE 2024/2809 cités ; pas de réouverture présumée, aucune décision d'investissement. Dates périmées écartées, source de plus de 30 jours à revérifier, calcul désactivé et page noindex si toutes périmées. Rattachement des fiches AMF par ISIN unique, liens depuis annuaires/analyses et llms si fraîcheur suffisante.
+- Tests locaux sur copie partielle : 35/35, build réussi, deux repères vérifiés. CI complète et production à confirmer. Actualisation éditoriale manuelle à organiser, aucun coût.
+- Reste : étendre les calendriers aux sociétés sous MAR sur sources émetteurs, traitement des dates de publication effective et politiques internes seulement documentées ; Worker historique, GA4, indexation, couverture 144/13D/G/13F/FSMA, diffusion ; registre P0–P4/GEO conservé.
+
 ## Registre des relations financières SEC (20 décembre 2026, Codex)
 - PR #27 fusionnée 454a46d, CI 122/122, déploiement 50613949457 réussi. Vérifications publiques : Renault (11 documents AMF), Quitterie de Pelleport (fonction déclarée, deux documents, historique et liens PDF).
 - Nouveau lot : registre /relations-fortunes/ et maillage des fiches existantes par couples CIK déclarant/émetteur du référentiel relevé le 9 décembre. 37 couples et 32 CIK distincts calculés sur la copie locale du référentiel. Rôle et date historiques, lien registre SEC ; aucune déduction de détention ou de mandat actuel. Collisions d'identifiants, dates incohérentes et fiches noindex exclues des liens ; règles familiales AMF séparées. Liens depuis les trois annuaires, llms.txt et llms-full.txt ; sitemap automatique. Aucun ancien dépôt touché.

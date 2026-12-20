@@ -1,0 +1,7 @@
+{
+  "verifieLe": "2026-12-20",
+  "emetteurs": [
+    {"nom":"LVMH","isin":"FR0000121014","identite":"https://www.lvmh.com/fr/actionnaires/questions-frequentes/","source":"https://www.lvmh.com/en/financial-calendar/","evenements":[{"date":"2027-01","type":"annuel","libelle":"Résultats annuels 2026"}]},
+    {"nom":"TotalEnergies","isin":"FR0000120271","identite":"https://totalenergies.com/fr/investisseurs/action-dividende/laction-totalenergies/actions-totalenergies-cotees-sur-le-nyse","source":"https://totalenergies.com/fr/actualites/agenda","evenements":[{"date":"2027-02-10","type":"annuel","libelle":"Résultats annuels 2026 et T4"},{"date":"2027-04-23","type":"trimestre","libelle":"Résultats T1 2027"},{"date":"2027-07-23","type":"semestriel","libelle":"Résultats S1 2027 et T2"},{"date":"2027-10-28","type":"trimestre","libelle":"Résultats T3 2027"}]}
+  ]
+}

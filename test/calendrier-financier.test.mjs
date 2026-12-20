@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {calendarEvents,addFinancialCalendar} from '../lib/calendrier-financier.mjs';
+const c={nom:'Exemple fictif',isin:'FR0000120271',source:'https://totalenergies.com/fr/actualites/agenda',identite:'https://totalenergies.com/fr/investisseurs/',evenements:[{date:'2027-02-10',type:'annuel',libelle:'Fixture annuelle'},{date:'2027-01',type:'annuel'},{date:'2027-04-23',type:'trimestre'},{date:'2027-02-30',type:'semestriel'},{date:'2026-12-19',type:'annuel'}]};
+const config={verifieLe:'2026-12-20',emetteurs:[c]};
+test('Calendrier : J−30 exact, mois et trimestre sans estimation, date invalide exclue, source ancienne neutralisée',()=>{const r=calendarEvents(config,'2026-12-20');assert.equal(r.length,3);assert.equal(r[0].window,null);assert.equal(r[1].window,'2027-01-11');assert.equal(r[2].window,null);assert.equal(calendarEvents(config,'2027-01-21').find(e=>e.exact).window,null);assert.deepEqual(calendarEvents(config,'2026-12-19'),[]);});
+test('Maillage par ISIN et AMF seulement, pas nom ni société américaine',()=>{const f={'societe/a/index.html':'<main></main>','societe/b/index.html':'<main></main>'};const dir={companies:new Map([['a',{slug:'a',source:'amf',ids:{isin:c.isin}}],['b',{slug:'b',source:'sec',ids:{isin:c.isin}}]])};addFinancialCalendar(f,dir,config,'2026-12-20');assert.match(f['societe/a/index.html'],/Prochains résultats/);assert.doesNotMatch(f['societe/b/index.html'],/Prochains résultats/);assert.match(f['calendrier-financier/index.html'],/Aucune réouverture/);});
