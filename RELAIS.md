@@ -4,6 +4,12 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Historiques des entités (20 décembre 2026, Codex)
+- PR #26 fusionnée abef2d0, CI 120/120, déploiement 50613539835 réussi. En production, panneau de consentement fixe intégralement visible (789–924 px dans une fenêtre de 936 px), retrait du consentement : zéro script GTM après rechargement. Réception GA4 encore à contrôler.
+- Nouveau lot : historique mensuel des lignes de déclarations par société et déclarant, documents distincts et exemple officiel par période, dates valides et identifiants dédoublonnés, pas de mois artificiel ni de somme de devises. Fonctions documentées par société avec source par libellé et période d'opérations, pas un mandat actuel ; rapprochement par clés existantes et non par nom. Pas de nouvelle URL, pas de lien ajouté vers une fiche noindex, anciens dépôts préservés.
+- Tests locaux sur copie partielle : 31/31, build sans données réussi ; 2 tests ciblés après renforcement du filtrage de l'identité. CI complète et production à confirmer. Aucun service supplémentaire.
+- Reste : contrôle du Worker historique (erreur JS et indexabilité), GA4 effectif, enrichissement identités sur pièces, couverture 144/13D/G/13F/FSMA, calendrier blackout sourcé, diffusion éditoriale ; registre P0–P4 et GEO conservé.
+
 ## Suivi indexation et mesure (20 décembre 2026, Codex)
 - PR #25 fusionnée 813adcb ; CI 120 tests, déploiement 50610268745 réussi.
 - OpenSEO / Search Console : accueil indexé, canonique correcte ; 9 autres URL inspectées encore inconnues de Google. Cela ne démontre pas un blocage global. GA4 propriété 571069193, flux G-CCZTNC5RMN créé le 19 décembre à 22:50 UTC ; rapport 13–19 décembre sans ligne. Réception effective et configuration interne GTM encore à confirmer.
