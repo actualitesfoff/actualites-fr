@@ -4,6 +4,12 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Cycle achats convergents et concentration (20 décembre 2026, Codex)
+- PR #24 fusionnée 4e94c68, CI 118/118, déploiement 50609742475 réussi. Pages publiques contrôlées : SEC 3261/5249 lignes de cession (62,1 %) avec mention 10b5-1 détectée ; AMF 29/255 lignes (11,4 %) à intervalle supérieur à trois jours du lundi au vendredi (hors jours fériés non retranchés, aucune infraction déduite).
+- Nouveau lot : deux études sur douze semaines civiles, convergence de déclarants distincts et documents officiels distincts par société-semaine-source (identifiant SEC, nom circonscrit à l'émetteur AMF, exclusion dépôts conjoints/plan automatique/proches signalés) ; concentration des lignes par société, sens et source, parts top 1/5/10. Pas de somme de devises, ni rendement, ni inférence de coordination. Exemples documentés avec liens vers les pièces et fiches sociétés ; CSV agrégés, Dataset, indicateurs, méthode, maillage et llms.txt.
+- Tests locaux sur copie partielle : npm test 29 réussis, build réussi sans données ; après précision de l'association de deux documents distincts à deux déclarants, 4 tests ciblés réussis. CI et production à confirmer. Aucun service supplémentaire.
+- Reste : contrôle indexabilité Worker historique, GA4/GTM, chronologies et enrichissement des identités, couverture 144/13D/G/13F/FSMA, calendrier blackout sourcé, diffusion éditoriale et registre P0–P4/GEO ci-dessous.
+
 ## Cycle études originales (20 décembre 2026, Codex)
 - PR #23 fusionnée e341dce, CI 116/116, déploiement 50609137116 réussi ; build réel : 1517 sociétés, 2826 déclarants ; audit 4343/4343 fiches indexables atteignables, 0 orpheline. Domaine public et Worker historique à contrôler séparément.
 - Nouveau lot : deux études statistiques originales sur 180 jours civils : mentions 10b5-1 détectées dans les lignes SEC classées cession (note, document, non détectée), intervalles AMF du lundi au vendredi entre opération et réception (0–3, 4–10, 11–30, >30, inconnu). Calcul des pourcentages avec dénominateurs explicites, dates et sources contrôlées, doublons exclus. Aucune conclusion juridique ni performance ; jours fériés non déduits, collecte partielle. CSV agrégés, tableaux avec indicateurs visuels, Dataset et liens depuis les guides, baromètres et llms.txt. Aucune ligne admissible = noindex, aucun CSV.
