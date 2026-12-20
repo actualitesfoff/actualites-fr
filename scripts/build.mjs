@@ -42,7 +42,7 @@ writeFileSync(worker, source.replace(ligne, `export const GABARIT = ${JSON.strin
 const home = path.join(OUT, 'index.html');
 const html = readFileSync(home, 'utf8');
 if (!/<footer[\s\S]*?<\/footer>/.test(html)) throw new Error('pied de page de la home introuvable');
-writeFileSync(home, html.replace(/<footer[\s\S]*?<\/footer>/, footer('')));
+writeFileSync(home, html.replace('</nav>', '<a href="societes/">Sociétés</a><a href="dirigeants/">Déclarants</a><a href="analyses/">Analyses</a><a href="barometre-declarations/">Études</a></nav>').replace(/<footer[\s\S]*?<\/footer>/, footer('')));
 
 let state = {};
 let status = null;
@@ -81,3 +81,4 @@ for (const [rel, content] of Object.entries(files)) {
 }
 console.log(`Pages générées : ${stats.societes} sociétés, ${stats.dirigeants} déclarants, ${stats.lettres} lettres, ${stats.elus} opérations d’élus, ${stats.milliardaires} déclarations de milliardaires (données du ${nowIso}).`);
 console.log('Site construit dans ' + path.relative(ROOT, OUT) + '/');
+
