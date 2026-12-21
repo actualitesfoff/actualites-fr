@@ -1,0 +1,70 @@
+name: Suivi SEO Actualites.fr
+on:
+  schedule:
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+    inputs:
+      submit_missing:
+        description: "Soumettre uniquement si l’index principal est absent de Search Console"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/suivi-seo.yml'
+      - 'lib/suivi-seo.mjs'
+      - 'scripts/suivi-seo.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: suivi-seo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/suivi-seo.mjs public
+      - if: github.event_name != 'pull_request' && (vars.GSC_PROVIDER == '' || vars.GSC_SERVICE_ACCOUNT == '')
+        run: |
+          echo "::warning::Lecture Google non vérifiée. Configuration GSC absente ou incomplète."
+          if [ "${{ inputs.submit_missing }}" = "true" ]; then exit 1; fi
+
+  google:
+    needs: public
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.GSC_PROVIDER != '' && vars.GSC_SERVICE_ACCOUNT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ vars.GSC_PROVIDER }}
+          service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          create_credentials_file: false
+          export_environment_variables: false
+          token_format: access_token
+          access_token_lifetime: 600s
+          access_token_scopes: ${{ github.event_name == 'workflow_dispatch' && inputs.submit_missing && 'https://www.googleapis.com/auth/webmasters' || 'https://www.googleapis.com/auth/webmasters.readonly' }}
+      - name: Lire les sitemaps et contrôler la dernière lecture
+        env:
+          GSC_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.submit_missing && 'submit' || 'google' }}
+        run: node scripts/suivi-seo.mjs "$MODE"
