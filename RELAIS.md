@@ -4,6 +4,14 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Cycle découverte SEO et Radar (21 décembre 2026, Codex)
+- Branche codex/seo-decouverte-radar-20261221, base main ; donnees est automatisée, inchangée. Aucun déploiement ni fusion autorisés.
+- OpenSEO gratuit : 10 URL réinspectées, accueil indexé (exploration 20 décembre 07:54 UTC, canonique Google et déclarée conformes), 9 URL inconnues. Les dix contenus sont consultables publiquement ; la cause précise de non-indexation n'est pas établie. Robots et sitemap publics non récupérables par l'outil web ; sources dépôt : robots autorise / et déclare sitemap.xml + sitemap-site.xml, génération sitemap filtrant les noindex, contrôle des canoniques des pages générées. HTTP racine aboutit à HTTPS lors de la consultation, code de redirection non mesuré. Worker actif non vérifié.
+- CI et workflow Pages du commit 7d1d809c264d8fe9279c8aef2c61b18a5b3753a7 terminés avec succès selon GitHub Actions. Aucun changement de production.
+- Radar : retrait de la mention préproduction, titre et description conformes à la veille réellement fournie ; liens HTML accessibles sans JS vers sociétés, déclarants, lettre, analyses, méthode, sources. Accueil : retrait des quatre valeurs statiques du 9 décembre ; les valeurs restent alimentées par la collecte côté navigateur, tiret si indisponible. Aucun chiffre nouveau.
+- Tests locaux ciblés sur copie des fichiers : node --test test/seo-decouverte-radar.test.mjs : tests 3, pass 3, fail 0, skipped 0. Clone complet bloqué par certificat SSL ; suite complète et build à confirmer via CI de la PR. Aucun coût supplémentaire.
+- Suite : vérifier en-têtes HTTP et sitemaps publics, état de lecture des sitemaps dans GSC, demander inspection des URL canoniques après validation et publication, contrôler Worker actif. Les constats précédents et P0–P4/GEO restent ouverts.
+
 ## Calendrier financier documenté (20 décembre 2026, Codex)
 - PR #28 fusionnée 0f656ee, CI 124/124, déploiement 50614408158 réussi. Production /relations-fortunes/ : canonique correcte, 37 lignes et 37 liens vers le registre SEC.
 - Premier registre éditorial de dates annoncées : LVMH (janvier 2027, jour inconnu) et TotalEnergies (10 février, 23 avril, 23 juillet, 28 octobre 2027). Agendas et ISIN vérifiés sur les sites des émetteurs le 20 décembre ; sources URL dans config/calendrier-financier.json. Pas de nouvelle collecte automatique ni service externe. J−30 indicatif seulement pour dates annuelles/semestrielles exactes : 11 janvier et 23 juin 2027 pour TotalEnergies. Guide AMF et règlement UE 2024/2809 cités ; pas de réouverture présumée, aucune décision d'investissement. Dates périmées écartées, source de plus de 30 jours à revérifier, calcul désactivé et page noindex si toutes périmées. Rattachement des fiches AMF par ISIN unique, liens depuis annuaires/analyses et llms si fraîcheur suffisante.
