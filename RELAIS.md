@@ -82,7 +82,7 @@ Journal (entrée la plus récente en premier).
 
 ## État courant (20 décembre 2026, Codex)
 
-PR #30 déployée. Registres SEC en ligne, collecte belge à confirmer après correction de la lecture du tableau. Voir journal.
+PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 décembre 23:49 UTC. Suivi de la découverte par Google dans le journal.
 
 ### Situation antérieure (13 décembre 2026, Claude)
 
@@ -144,6 +144,12 @@ PR #30 déployée. Registres SEC en ligne, collecte belge à confirmer après co
 ```
 
 ## Journal
+
+### 2026-12-21, Codex : découverte des fiches et anciennes adresses
+- PR #31 fusionnée 4b280fa, CI 132/132. État de collecte du 20 décembre 23:49 UTC : FSMA 11 réponses réussies, AMF 1, zéro erreur pour ces deux sources.
+- Search Console 13 au 20 décembre, données provisoires incluses : 56 impressions, 4 clics vers l’accueil. 9 URL internes inspectées inconnues de Google. Cloudflare 20 décembre UTC : réponses 200 sur les sitemaps. Agent contenant Googlebot (identité non vérifiée) : 27 réponses 200, 9 redirections 301, 13 réponses 404. La lecture des sitemaps par Google reste à vérifier dans GSC.
+- Ajout des liens HTML sur l’accueil depuis les opérations sourcées et fiches indexables, 4 couples au plus par source, annuaires et flux via redirections exactes, déclaration directe du sitemap-site dans robots. Ne pas rediriger en masse les anciens articles. Aucun changement sur le Worker actif, différent de la copie du dépôt.
+- npm test sur copie partielle : ℹ tests 44 / ℹ pass 44 / ℹ fail 0. npm run build : Site construit dans dist/. Tester après publication /rss, /feed, robots et les liens publics. Contrôler les pages dans GSC après une nouvelle exploration.
 
 ### 2026-12-21, Codex : en-tête FSMA
 - PR #30 fusionnée 042a60c. 131 tests réussis, déploiement 50652971510 réussi. Registre SEC public vérifié : 71 avis 144, 3 dépôts 13D, 14 dépôts 13G, 16 dépôts 13F. Couverture partielle.

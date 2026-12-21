@@ -63,7 +63,7 @@ if (DATA) {
     nowIso = status?.lastAttempt || nowIso;
   }
 }
-const { files, stats } = buildSite({
+const { files, stats, discoveryHtml } = buildSite({
   state, letters, nowIso, status,
   // Adresse du Worker du formulaire de contact (variable du dépôt CONTACT_ENDPOINT, voir .github/workflows/contact.yml).
   contactEndpoint: process.env.CONTACT_ENDPOINT || null,
@@ -74,6 +74,11 @@ const { files, stats } = buildSite({
   calendarConfig: json(path.join(ROOT, 'config/calendrier-financier.json')),
   sources: json(path.join(ROOT, 'config/sources.json')),
 });
+const anchor = '<section id="preuve">';
+const renderedHome = readFileSync(home, 'utf8');
+if (!renderedHome.includes(anchor)) throw new Error('Emplacement des dossiers absent');
+writeFileSync(home, renderedHome.replace(anchor, () => discoveryHtml + anchor)
+  .replace('</head>', '<link rel="alternate" type="application/atom+xml" title="Analyses Actualites.fr" href="/analyses.xml">\\n</head>'));
 for (const [rel, content] of Object.entries(files)) {
   const file = path.join(OUT, rel);
   if (!file.startsWith(OUT + path.sep)) throw new Error('chemin refusé : ' + rel);
