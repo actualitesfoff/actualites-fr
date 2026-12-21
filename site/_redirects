@@ -1,0 +1,8 @@
+/feed https://actualites.fr/analyses.xml 301
+/feed/ https://actualites.fr/analyses.xml 301
+/rss https://actualites.fr/analyses.xml 301
+/rss/ https://actualites.fr/analyses.xml 301
+/societe https://actualites.fr/societes/ 301
+/societe/ https://actualites.fr/societes/ 301
+/dirigeant https://actualites.fr/dirigeants/ 301
+/dirigeant/ https://actualites.fr/dirigeants/ 301

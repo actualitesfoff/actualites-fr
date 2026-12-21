@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://actualites.fr/sitemap.xml
+Sitemap: https://actualites.fr/sitemap-site.xml
