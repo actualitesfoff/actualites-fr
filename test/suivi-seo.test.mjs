@@ -24,7 +24,8 @@ function mock({submitted=true, pending=false,broken=false,missing=false,invalid=
       if(url.includes('?sitemapIndex=')) return Response.json({sitemap:plans.slice(missing?1:0).map(ok)});
       return Response.json({sitemap:submitted?[{...ok(index),isPending:pending}]:[]});
     }
-    assert.equal(options.headers,undefined);
+    assert.equal(options.headers.authorization,undefined);
+    assert.match(options.headers['user-agent'],/^Actualites\.fr/);
     if(url.endsWith('robots.txt')) return new Response(robots);
     if(url===index) return new Response(map(plans,'sitemap','sitemapindex'));
     if(plans.includes(url)) return new Response(map(pages));
