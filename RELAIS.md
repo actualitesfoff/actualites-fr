@@ -80,7 +80,9 @@ Journal (entrée la plus récente en premier).
 - Rubrique /analyses/, six pages Article, canoniques, sitemap généré, liens contextuels sur fiches et accès pied de page. Les textes sources non validés restent hors de main.
 - Tests locaux sur copie partielle : `npm test` : 15 tests, 15 réussis, 0 échec ; `npm run build` : succès, sans données collectées (0 sociétés, 0 déclarants). CI complète et production à confirmer avant déclaration de mise en ligne. Aucun nouveau service ni coût demandé.
 
-## État courant (20 décembre 2026, Codex)
+## État courant (21 décembre 2026, Codex)
+
+En revue sur codex/historiques-montants-justificatifs : montants mensuels et justificatifs sur les fiches. Aucun déploiement.
 
 PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 décembre 23:49 UTC. Suivi de la découverte par Google dans le journal.
 
@@ -144,6 +146,11 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 ```
 
 ## Journal
+
+### 2026-12-21, Codex : montants mensuels et justificatifs
+- Branche codex/historiques-montants-justificatifs, base 7d1d809. Fiches indexables sociétés et déclarants. Liens mensuels par clé interne, cinq fiches au plus par période et tous les documents distincts. Achats et cessions par devise, sans compensation. Les lignes exclues du calcul monétaire restent dénombrées.
+- Tests locaux sur copie partielle : ℹ tests 52 / ℹ pass 52 / ℹ fail 0. npm run build : Site construit dans dist/ (sans données). Trois fichiers XML SEC conformes aux SHA-256 du dépôt. Contrôle indépendant Python Decimal du Form 4 Snowflake : 30351309.77 USD, même somme dans le test Node. Fixtures uniquement.
+- Production non modifiée. Coût supplémentaire nul. Avant publication, valider la CI et vérifier le rendu sur les données de collecte. Le suivi Search Console reste séparé dans la PR #34.
 
 ### 2026-12-21, Codex : découverte des fiches et anciennes adresses
 - PR #31 fusionnée 4b280fa, CI 132/132. État de collecte du 20 décembre 23:49 UTC : FSMA 11 réponses réussies, AMF 1, zéro erreur pour ces deux sources.
