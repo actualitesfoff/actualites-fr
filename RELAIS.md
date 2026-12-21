@@ -80,9 +80,9 @@ Journal (entrée la plus récente en premier).
 - Rubrique /analyses/, six pages Article, canoniques, sitemap généré, liens contextuels sur fiches et accès pied de page. Les textes sources non validés restent hors de main.
 - Tests locaux sur copie partielle : `npm test` : 15 tests, 15 réussis, 0 échec ; `npm run build` : succès, sans données collectées (0 sociétés, 0 déclarants). CI complète et production à confirmer avant déclaration de mise en ligne. Aucun nouveau service ni coût demandé.
 
-## État courant (20 décembre 2026, Codex)
+## État courant (21 décembre 2026, Codex)
 
-PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 décembre 23:49 UTC. Suivi de la découverte par Google dans le journal.
+PR #32 déployée. Suivi technique SEO proposé sur branche codex/suivi-seo-gsc. Validation de production requise avant fusion. Connexion Google de GitHub non vérifiée.
 
 ### Situation antérieure (13 décembre 2026, Claude)
 
@@ -144,6 +144,12 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 ```
 
 ## Journal
+
+### 2026-12-21, Codex : suivi des plans et de Search Console
+- PR #32 fusionnée 7d1d809, CI 135/135, déploiement 50700354819 réussi. Contrôle public : huit lignes sur l’accueil, flux /feed et /rss vers /analyses.xml, trois plans dans l’index, 4 443 entrées dans le plan principal au contrôle précédent.
+- PR #34 : 139 tests réussis. Contrôle public GitHub refusé sur /sitemap.xml (403, défi Cloudflare). Événement botFight sur ce chemin le 21 décembre vers 10 h 30 UTC. Ne pas en déduire un blocage de Googlebot. Lecture Google indépendante, soumission conditionnée à un contrôle public réussi. Aucun changement de protection.
+- Radar SEO Actualites.fr existant mis à jour sans modifier la cadence. OpenSEO connecté à GSC et GA4. Aucune autorisation Google transférée à GitHub. Voir docs/suivi-seo.md.
+- Copie locale partielle : npm test « ℹ tests 48 / ℹ pass 48 / ℹ fail 0 », npm run build « Site construit dans dist/ ». Réponses API simulées. Contrôler CI et test public sur PR. Pas de soumission réelle, pas de changement de production.
 
 ### 2026-12-21, Codex : découverte des fiches et anciennes adresses
 - PR #31 fusionnée 4b280fa, CI 132/132. État de collecte du 20 décembre 23:49 UTC : FSMA 11 réponses réussies, AMF 1, zéro erreur pour ces deux sources.

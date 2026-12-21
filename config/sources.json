@@ -83,6 +83,16 @@
       "cost": "0 €"
     },
     {
+      "id": "gsc-sitemaps",
+      "name": "Google Search Console, suivi technique des plans XML",
+      "status": "disabled",
+      "use": "Suivi technique facultatif si GSC_PROVIDER et GSC_SERVICE_ACCOUNT sont renseignés. Aucune donnée éditoriale.",
+      "license": "Conditions des API Google. Métadonnées de lecture uniquement.",
+      "termsUrl": "https://developers.google.com/terms",
+      "limits": "Lecture quotidienne sur main. Soumission manuelle uniquement si index absent.",
+      "cost": "0 €"
+    },
+    {
       "id": "x",
       "name": "X API v2, recherche récente",
       "status": "disabled",
