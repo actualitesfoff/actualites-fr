@@ -4,6 +4,8 @@ Le contrôle public lit robots.txt, l’index et trois plans XML, puis six pages
 
 Dans une PR touchant le contrôle, seul ce test public fonctionne, sans identité Google. Après fusion, exécution prévue à 05:37 UTC et lancement manuel possible sur main. Le suivi OpenSEO des impressions, des clics et des inspections reste indépendant.
 
+La lecture Google fonctionne indépendamment du contrôle public. Si Cloudflare impose un défi à GitHub, le contrôle public échoue et toute soumission exige toujours une nouvelle vérification publique réussie. Un refus de GitHub ne prouve pas un blocage de Googlebot.
+
 ## Google facultatif, sans fichier de clé
 
 En l’absence des variables ci-dessous, le travail Google est ignoré et un avertissement est émis. Un lancement demandant une soumission échoue si elles manquent. La connexion OpenSEO ne donne aucun jeton à GitHub.

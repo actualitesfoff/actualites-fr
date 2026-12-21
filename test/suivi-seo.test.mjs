@@ -66,3 +66,9 @@ test('Soumission explicite : un seul PUT, uniquement pour un index absent et pub
   }
   await assert.rejects(checkGoogle({token:'',fetcher}),/absent/);
 });
+test('Défi Cloudflare : le diagnostic identifie le refus et aucune soumission ne part',async()=>{
+  const {fetcher,calls}=mock({submitted:false});
+  const challenged=(url,options)=>url===index ? new Response('',{status:403,headers:{'cf-mitigated':'challenge'}}) : fetcher(url,options);
+  await assert.rejects(checkGoogle({token:'test',fetcher:challenged,submit:true}),/403.*défi Cloudflare/);
+  assert.ok(calls.every(([,method])=>method==='GET'));
+});

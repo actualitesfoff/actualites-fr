@@ -147,6 +147,7 @@ PR #32 déployée. Suivi technique SEO proposé sur branche codex/suivi-seo-gsc.
 
 ### 2026-12-21, Codex : suivi des plans et de Search Console
 - PR #32 fusionnée 7d1d809, CI 135/135, déploiement 50700354819 réussi. Contrôle public : huit lignes sur l’accueil, flux /feed et /rss vers /analyses.xml, trois plans dans l’index, 4 443 entrées dans le plan principal au contrôle précédent.
+- PR #34 : 139 tests réussis. Contrôle public GitHub refusé sur /sitemap.xml (403, défi Cloudflare). Événement botFight sur ce chemin le 21 décembre vers 10 h 30 UTC. Ne pas en déduire un blocage de Googlebot. Lecture Google indépendante, soumission conditionnée à un contrôle public réussi. Aucun changement de protection.
 - Radar SEO Actualites.fr existant mis à jour sans modifier la cadence. OpenSEO connecté à GSC et GA4. Aucune autorisation Google transférée à GitHub. Voir docs/suivi-seo.md.
 - Copie locale partielle : npm test « ℹ tests 48 / ℹ pass 48 / ℹ fail 0 », npm run build « Site construit dans dist/ ». Réponses API simulées. Contrôler CI et test public sur PR. Pas de soumission réelle, pas de changement de production.
 

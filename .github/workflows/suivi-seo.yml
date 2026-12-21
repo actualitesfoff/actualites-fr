@@ -39,7 +39,6 @@ jobs:
           if [ "${{ inputs.submit_missing }}" = "true" ]; then exit 1; fi
 
   google:
-    needs: public
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.GSC_PROVIDER != '' && vars.GSC_SERVICE_ACCOUNT != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
