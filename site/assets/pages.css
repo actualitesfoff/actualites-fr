@@ -178,3 +178,25 @@ code{font-size:.92em;background:var(--pale);padding:1px 5px;border-radius:2px}
 .resultats mark{background:#F6EDC8;color:var(--encre);padding:0 1px}
 .badge.type-societe{background:var(--pale);color:var(--vert);border:1px solid var(--filet)}
 .badge.type-dirigeant{background:#FBF5E2;color:var(--or-f);border:1px solid #EADFB5}
+/* Page « Mes sociétés » */
+.suivi-propositions{list-style:none;margin:0 0 10px;padding:0;max-width:760px}
+.suivi-propositions button{width:100%;text-align:left;font:16px/1.4 var(--texte);color:var(--encre);background:#fff;border:1px solid var(--filet);border-top:0;padding:12px 14px;cursor:pointer}
+.suivi-propositions li:first-child button{border-top:1px solid var(--filet)}
+.suivi-propositions button:hover{background:var(--pale)}
+.suivi-cartes{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.suivi-carte{border:1px solid var(--filet);border-top:3px solid var(--vert);border-radius:2px;padding:14px 16px}
+.suivi-titre{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.suivi-carte h3{font:600 20px/1.2 var(--didone);margin:0;overflow-wrap:anywhere}
+.suivi-totaux{font-weight:600;margin:8px 0}
+.suivi-totaux .small,.suivi-totaux .muted{font-weight:400}
+.suivi-totaux .achat{color:var(--achat)}
+.suivi-totaux .vente{color:var(--vente)}
+.suivi-carte ul{list-style:none;margin:0;padding:0;font-size:15px}
+.suivi-carte li{border-top:1px solid var(--filet);padding:9px 0;overflow-wrap:anywhere}
+.suivi-note{display:block}
+.suivi-lien{flex:none;background:none;border:0;padding:8px 0;margin-right:18px;font:600 14px/1.4 var(--texte);color:var(--vert);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.suivi-titre .suivi-lien{margin-right:0}
+.suivi-usage{border:0;margin:24px 0 0;padding:0}
+.suivi-usage legend{font:600 20px/1.2 var(--didone);color:var(--vert);padding:0;margin:0 0 10px}
+.suivi-offre{border:1px solid var(--filet);border-radius:2px;padding:12px 16px;margin:18px 0}
+@media (min-width:860px){.suivi-cartes{grid-template-columns:repeat(2,minmax(0,1fr))}.suivi-usage .choix-grille{grid-template-columns:repeat(3,minmax(0,1fr))}}

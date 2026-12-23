@@ -147,6 +147,13 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-23, Claude (Opus 5.6) : page « Mes sociétés », non publiée
+- Branche claude/mes-societes, base 2e3663e. Page /mes-societes/ : jusqu'à dix sociétés choisies, achats et cessions déclarés depuis 90 jours, puis suite selon l'usage (lettre, démonstration Pro, méthode et presse). Résultat affiché sans e-mail. Liste gardée sur l'appareil seulement à la demande du lecteur. Élus exclus. Liens depuis les fiches sociétés, la lettre et le pied de page.
+- Emplacement d'offre unique éteint (config/offre-suivi.json) : à n'activer qu'avec l'accord écrit du porteur du projet, un programme accepté et la page Confidentialité à jour.
+- Tests exécutés : npm test, 142 réussis, 0 échec. Build sur la branche donnees du 23 déc. 13:13 UTC : totaux identiques aux 1420 fiches. Parcours contrôlé dans Chrome en 390 px. Production non modifiée, coût nul.
+- Constats : le site en ligne sert un formulaire d'inscription, /explorer/ et /lettre/flux.xml absents de main (probablement ajoutés par le Worker du domaine, non vérifié). La confidentialité en ligne dit que les abonnements « ne servent pas à la prospection commerciale » : à revoir avant tout sponsor. Quelques formulaires 4 n'ont pas de date d'opération lue (ex. ASP Isotopes) : la date de déclaration est affichée.
+- Reste : pousser la branche (droit d'écriture refusé au compte verityWt), CI, relecture, puis vérifier après publication que /mes-societes/, /assets/suivi.js et le lien /#lettre répondent sous actualites.fr.
+
 ### 2026-12-21, Codex : montants mensuels et justificatifs
 - Branche codex/historiques-montants-justificatifs, base 7d1d809. Fiches indexables sociétés et déclarants. Liens mensuels par clé interne, cinq fiches au plus par période et tous les documents distincts. Achats et cessions par devise, sans compensation. Les lignes exclues du calcul monétaire restent dénombrées.
 - Tests locaux sur copie partielle : ℹ tests 52 / ℹ pass 52 / ℹ fail 0. npm run build : Site construit dans dist/ (sans données). Trois fichiers XML SEC conformes aux SHA-256 du dépôt. Contrôle indépendant Python Decimal du Form 4 Snowflake : 30351309.77 USD, même somme dans le test Node. Fixtures uniquement.
