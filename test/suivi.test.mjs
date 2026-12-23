@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildPages } from '../lib/pages.mjs';
 import { buildSite } from '../lib/site.mjs';
-import { MAX_SOCIETES, offreHtml, suiviDonnees, suiviPage } from '../lib/suivi.mjs';
+import { MAX_SOCIETES, suiviDonnees, suiviPage } from '../lib/suivi.mjs';
+import { GUIDES, guidePage, publiciteHtml } from '../lib/guides.mjs';
 
 const nowIso = '2026-12-23T10:00:00Z';
 const ligne = (id, x = {}) => ({ id, accession: id, source: 'sec', date: '2026-12-10', filingDate: '2026-12-12', issuer: { name: 'Exemple Un', cik: '0000000200', ticker: 'EXU' }, owners: [{ name: 'Personne Exemple', cik: '0000000123', roles: ['Directeur'] }], code: 'P', codeLabel: 'Achat', direction: 'achat', shares: 1, value: 20, price: 20, url: 'https://www.sec.gov/Archives/' + id, ...x });
@@ -29,24 +30,45 @@ test('Suivi : totaux sur 90 jours identiques à ceux de la fiche, date absente d
   assert.equal(deux.o.length, 0); assert.match(deux.d, /févr\. 2026/);
 });
 
-test('Suivi : résultat sans e-mail, textes échappés, élus absents, indexable seulement avec des données', () => {
+test('Suivi : une question par écran, trois suites par usage, aucun e-mail demandé, élus absents', () => {
   const html = suiviPage(donnees);
+  assert.equal((html.match(/data-ecran="/g) || []).length, 4);
+  assert.equal((html.match(/data-ecran="\d" hidden/g) || []).length, 3);
+  for (const u of ['moi', 'clients', 'article']) assert.equal((html.match(new RegExp(`data-suite="${u}"[^]*?</div>`))[0].match(/<a class="gros-bouton"/g) || []).length, 3, u);
+  assert.match(html, /Vous restez sur Actualites\.fr/);
   assert.doesNotMatch(html, /type="email"|<\/script><b>Exemple/);
-  assert.doesNotMatch(html.match(/<main[^]*<\/main>/)[0], /élu/i);
-  assert.match(html, /data-suite="moi"[^]*href="\/#lettre"/);
+  assert.doesNotMatch(html.match(/<main[^]*<\/main>/)[0], /\bélus?\b/i);
   assert.doesNotMatch(html, /name="robots" content="noindex/);
   assert.match(suiviPage({ ...donnees, societes: [] }), /name="robots" content="noindex/);
   assert.match(readFileSync(new URL('../site/assets/suivi.js', import.meta.url), 'utf8'), new RegExp(`const MAX = ${MAX_SOCIETES};`));
+  assert.deepEqual(donnees.exemples, { FR: [], US: [un.s] });
 });
 
-test('Suivi : offre absente tant qu’elle est éteinte ou incomplète, marquée « Publicité » sinon', () => {
+test('Guides : même ordre, un seul bouton en fin de page, longueur tenue, liens internes existants', () => {
+  const { files } = buildSite({ state: { insiders: Object.fromEntries(rows.map(r => [r.id, r])) }, portfolio: { companies: [] }, nowIso });
+  assert.equal(GUIDES.length, 6);
+  for (const g of GUIDES) {
+    const html = files[`guide/${g.chemin}index.html`];
+    const article = html.match(/<article[^]*<\/article>/)[0];
+    assert.equal((article.match(/class="guide-action"/g) || []).length, 1);
+    assert.equal((article.match(/<a /g) || []).length, 1, 'aucun autre lien : ' + g.chemin);
+    const mots = article.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(m => /[\p{L}\d]/u.test(m)).length;
+    assert.ok(mots >= 280 && mots <= 480, `${g.chemin} : ${mots} mots`);
+    const cible = new URL(article.match(/class="guide-action" href="([^"]+)"/)[1], `https://actualites.fr/guide/${g.chemin}`);
+    if (cible.pathname !== '/') assert.ok(files[cible.pathname.slice(1) + 'index.html'], cible.pathname);
+    assert.doesNotMatch(html, /—|Publicité|sponsored/);
+  }
+});
+
+test('Publicité : absente si éteinte ou incomplète, marquée sinon, jamais sur l’offre Pro ni sous le bouton', () => {
   const offre = { active: true, annonceur: 'Exemple', texte: 'Texte <b>', url: 'https://example.com/x' };
-  assert.equal(offreHtml(JSON.parse(readFileSync(new URL('../config/offre-suivi.json', import.meta.url), 'utf8'))), '');
-  for (const x of [null, { ...offre, active: false }, { ...offre, active: 'true' }, { ...offre, annonceur: '' }, { ...offre, url: 'javascript:alert(1)' }]) assert.equal(offreHtml(x), '');
-  assert.doesNotMatch(suiviPage(donnees), /Publicité|sponsored/);
-  const html = offreHtml(offre);
-  assert.match(html, /Publicité · Exemple/); assert.match(html, /rel="sponsored nofollow noopener"/); assert.match(html, /Texte &lt;b&gt;/);
-  assert.equal((suiviPage(donnees, { offre }).match(/rel="sponsored/g) || []).length, 1);
+  const reglage = JSON.parse(readFileSync(new URL('../config/publicites.json', import.meta.url), 'utf8'));
+  for (const x of [null, reglage.haut, reglage.milieu, { ...offre, active: 'true' }, { ...offre, annonceur: '' }, { ...offre, url: 'javascript:alert(1)' }]) assert.equal(publiciteHtml(x), '');
+  for (const g of GUIDES) {
+    const html = guidePage(g, { publicites: { haut: offre, milieu: offre } });
+    assert.equal((html.match(/Publicité · Exemple/g) || []).length, g.publicites ? 2 : 0);
+    if (g.publicites) { assert.match(html, /Texte &lt;b&gt;/); assert.ok(html.lastIndexOf('class="publicite"') < html.length * 0.6 && html.lastIndexOf('class="publicite"') < html.indexOf('guide-action')); }
+  }
 });
 
 test('Suivi : page produite par l’assemblage du site, reliée depuis les fiches et le pied de page', () => {

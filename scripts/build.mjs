@@ -71,7 +71,7 @@ const { files, stats, discoveryHtml } = buildSite({
   billionaires: await loadBillionaires(path.join(ROOT, 'data/forbes2026-top200.psv')),
   forbes: loadForbes(readFileSync(path.join(ROOT, 'data/forbes2026-top200.psv'), 'utf8'), readFileSync(path.join(ROOT, 'data/milliardaires-groupes.psv'), 'utf8')),
   linksConfig: json(path.join(ROOT, 'config/milliardaires.json')),
-  offreSuivi: json(path.join(ROOT, 'config/offre-suivi.json')),
+  publicites: json(path.join(ROOT, 'config/publicites.json')),
   calendarConfig: json(path.join(ROOT, 'config/calendrier-financier.json')),
   sources: json(path.join(ROOT, 'config/sources.json')),
 });

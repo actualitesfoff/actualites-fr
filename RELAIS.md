@@ -147,6 +147,12 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-23, Claude (Opus 5.6) : entonnoir en écrans et pages guide/, non publié
+- Même branche claude/mes-societes. Demande du porteur du projet : suivre de près la mécanique des entonnoirs déjà étudiés (UTUA et un second éditeur), avec nos textes, nos visuels et notre marque. /mes-societes/ passe à une question par écran (usage, marché, société), puis bilan et trois gros boutons, « Vous restez sur Actualites.fr ». Suite en deux pages par sujet, un seul bouton en bas : guide/lettre-du-matin/, guide/lire-une-declaration/, guide/intelligence-pro/ (lib/guides.mjs). Menu replié sur ces pages.
+- Remplace la version décrite plus bas : config/offre-suivi.json devient config/publicites.json (deux emplacements éteints, « haut » et « milieu », jamais sur les pages Pro).
+- npm test : 145 réussis, 0 échec. Parcours complet contrôlé dans Chrome en 375 px sur les données du 23 déc. 13:13 UTC. Production non modifiée.
+- Avant publication : confirmer que l'envoi de la lettre par e-mail fonctionne. La page Intelligence Pro en ligne dit qu'il n'est pas ouvert, alors que l'accueil propose l'inscription.
+
 ### 2026-12-23, Claude (Opus 5.6) : aide à la saisie des e-mails, non publiée
 - Même branche claude/mes-societes. Consigne du porteur du projet pour tous ses sites : proposer les domaines courants, gmail en premier. assets/email.js agit sur tout champ type="email" (accueil et contact), sans envoi ni enregistrement. Aucun champ commune ou code postal sur ce site.
 - npm test : 144 réussis, 0 échec. Parcours contrôlé dans Chrome au toucher et au clavier. Production non modifiée.
