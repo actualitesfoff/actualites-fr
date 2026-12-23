@@ -200,3 +200,9 @@ code{font-size:.92em;background:var(--pale);padding:1px 5px;border-radius:2px}
 .suivi-usage legend{font:600 20px/1.2 var(--didone);color:var(--vert);padding:0;margin:0 0 10px}
 .suivi-offre{border:1px solid var(--filet);border-radius:2px;padding:12px 16px;margin:18px 0}
 @media (min-width:860px){.suivi-cartes{grid-template-columns:repeat(2,minmax(0,1fr))}.suivi-usage .choix-grille{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Adresses proposées sous un champ e-mail (assets/email.js) */
+.email-propositions{position:absolute;z-index:50;margin:0;padding:0;list-style:none;background:#fff;color:#0F1B16;border:1px solid #B9C7BF;border-radius:2px;box-shadow:0 6px 18px rgba(6,38,25,.18);font-size:16px}
+.email-propositions[hidden]{display:none}
+.email-propositions li{padding:12px 13px;cursor:pointer;overflow-wrap:anywhere}
+.email-propositions li+li{border-top:1px solid #D9E2DC}
+.email-propositions li:hover,.email-propositions li[aria-selected="true"]{background:#E3F3EA}

@@ -147,6 +147,11 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-23, Claude (Opus 5.6) : aide à la saisie des e-mails, non publiée
+- Même branche claude/mes-societes. Consigne du porteur du projet pour tous ses sites : proposer les domaines courants, gmail en premier. assets/email.js agit sur tout champ type="email" (accueil et contact), sans envoi ni enregistrement. Aucun champ commune ou code postal sur ce site.
+- npm test : 144 réussis, 0 échec. Parcours contrôlé dans Chrome au toucher et au clavier. Production non modifiée.
+- Reste : après publication, vérifier l'aide sur le formulaire d'inscription en ligne, dont le code n'est pas dans ce dépôt.
+
 ### 2026-12-23, Claude (Opus 5.6) : page « Mes sociétés », non publiée
 - Branche claude/mes-societes, base 2e3663e. Page /mes-societes/ : jusqu'à dix sociétés choisies, achats et cessions déclarés depuis 90 jours, puis suite selon l'usage (lettre, démonstration Pro, méthode et presse). Résultat affiché sans e-mail. Liste gardée sur l'appareil seulement à la demande du lecteur. Élus exclus. Liens depuis les fiches sociétés, la lettre et le pied de page.
 - Emplacement d'offre unique éteint (config/offre-suivi.json) : à n'activer qu'avec l'accord écrit du porteur du projet, un programme accepté et la page Confidentialité à jour.
