@@ -147,6 +147,13 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-23 21:40 UTC, Claude (Opus 5.5) : accueil animé et photos des lieux de cotation
+- Demande du porteur du projet (23 déc.) : « quelques photos réellement utiles » et un site animé « comme les grands sites modernes ».
+- Photos (Wikimedia Commons, licences relevées le 23 déc. par l'API Commons) : façade du NYSE (Jean-Christophe Benoist, CC BY 3.0) en tête de « Wall Street », palais Brongniart (Arthur Weidmann, CC BY-SA 4.0) en tête de « Paris », siège de la SEC (David, dbking, CC BY 2.0) en tête de « Ce que nous calculons ». Crédit et licence affichés sur chaque photo, images appelées depuis upload.wikimedia.org (téléchargement impossible depuis l'atelier : Commons répond 429).
+- Mouvement : rosace de guillochis or qui tourne lentement derrière la une (`assets/guillochis.svg`, généré, 18 Kio compressé), entrée du titre, du texte et du panneau « Ce matin » au chargement, bandeau des derniers dépôts qui défile (pause au survol et au clavier, `assets/mouvement.mjs`), chiffres de la une qui montent jusqu'à la valeur lue, photos qui se resserrent et sections qui montent à l'entrée dans l'écran (animations liées au défilement, ignorées par les navigateurs qui ne les gèrent pas). Tout est coupé si le visiteur demande moins d'animations.
+- Corrigé : « \\n » littéral affiché en haut de chaque page (lien du flux des analyses injecté par `scripts/build.mjs`) ; « chaque heure » remplacé par « plusieurs fois par jour » sur l'accueil et rythme réel précisé sur la page méthode.
+- Tests : `npm test` → 138 réussis, 0 échec ; rendu local (Chrome sans interface, bureau 1366 px et mobile 390 px) sans erreur JavaScript, bandeau en défilement.
+
 ### 2026-12-21, Codex : montants mensuels et justificatifs
 - Branche codex/historiques-montants-justificatifs, base 7d1d809. Fiches indexables sociétés et déclarants. Liens mensuels par clé interne, cinq fiches au plus par période et tous les documents distincts. Achats et cessions par devise, sans compensation. Les lignes exclues du calcul monétaire restent dénombrées.
 - Tests locaux sur copie partielle : ℹ tests 52 / ℹ pass 52 / ℹ fail 0. npm run build : Site construit dans dist/ (sans données). Trois fichiers XML SEC conformes aux SHA-256 du dépôt. Contrôle indépendant Python Decimal du Form 4 Snowflake : 30351309.77 USD, même somme dans le test Node. Fixtures uniquement.
