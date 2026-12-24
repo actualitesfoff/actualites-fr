@@ -79,7 +79,7 @@ const anchor = '<section id="preuve">';
 const renderedHome = readFileSync(home, 'utf8');
 if (!renderedHome.includes(anchor)) throw new Error('Emplacement des dossiers absent');
 writeFileSync(home, renderedHome.replace(anchor, () => discoveryHtml + anchor)
-  .replace('</head>', '<link rel="alternate" type="application/atom+xml" title="Analyses Actualites.fr" href="/analyses.xml">\\n</head>'));
+  .replace('</head>', '<link rel="alternate" type="application/atom+xml" title="Analyses Actualites.fr" href="/analyses.xml">\n</head>'));
 for (const [rel, content] of Object.entries(files)) {
   const file = path.join(OUT, rel);
   if (!file.startsWith(OUT + path.sep)) throw new Error('chemin refusé : ' + rel);

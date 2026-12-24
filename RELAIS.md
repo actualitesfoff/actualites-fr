@@ -149,6 +149,7 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ### 2026-12-24, Claude (Opus 5.6) : lettre du matin par e-mail annoncée comme disponible
 - Même branche claude/mes-societes. Le porteur du projet confirme le 24 déc. que la lettre part par e-mail : page Intelligence Pro corrigée (fonction « Disponible », offre Lecteur). Envoi non contrôlé par Claude.
+- main du 24 déc. (PR #36 et #38) intégré à la branche. npm test : 145 réussis, 0 échec ; build réussi sur les données du 23 déc. 13:13 UTC. Droit d'écriture accordé à verityWt : branche déposée, sans PR ni publication.
 - Non modifiés ici : le formulaire de l'accueil (site/index.html, « Inscriptions en cours d'ouverture ») et la section Lettre du matin de la page Confidentialité. La version en ligne est différente et vient d'ailleurs, à récupérer dans ce dépôt avant de toucher à ces textes.
 
 ### 2026-12-23, Claude (Opus 5.6) : entonnoir en écrans et pages guide/, non publié
@@ -168,6 +169,19 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 - Tests exécutés : npm test, 142 réussis, 0 échec. Build sur la branche donnees du 23 déc. 13:13 UTC : totaux identiques aux 1420 fiches. Parcours contrôlé dans Chrome en 390 px. Production non modifiée, coût nul.
 - Constats : le site en ligne sert un formulaire d'inscription, /explorer/ et /lettre/flux.xml absents de main (probablement ajoutés par le Worker du domaine, non vérifié). La confidentialité en ligne dit que les abonnements « ne servent pas à la prospection commerciale » : à revoir avant tout sponsor. Quelques formulaires 4 n'ont pas de date d'opération lue (ex. ASP Isotopes) : la date de déclaration est affichée.
 - Reste : pousser la branche (droit d'écriture refusé au compte verityWt), CI, relecture, puis vérifier après publication que /mes-societes/, /assets/suivi.js et le lien /#lettre répondent sous actualites.fr.
+
+### 2026-12-24 00:45 UTC, Claude (Opus 5.6) : bandeau défilant réparé
+- PR #36 (accueil animé, photos) constatée en ligne sur actualites.fr. Défaut trouvé en production : `salle.mjs` remplace le contenu du bandeau par les derniers dépôts, ce qui supprimait la piste défilante. `assets/mouvement.mjs` la reconstruit maintenant à chaque remplacement. Second défaut corrigé : piste comprimée à la largeur de l'écran (`flex:none` ajouté), la boucle sautait en fin de course.
+- Les dates du 9 déc. dans `site/index.html` sont le contenu statique de repli : les navigateurs affichent le dernier relevé, les robots sans JavaScript voient encore ce repli.
+- AMF : HTTP 503 du site de l'AMF, dernier succès le 23 déc. à 16:59 UTC ; reprise automatique au passage suivant.
+- Tests : `npm test`, pass 138, fail 0 ; rendu local avec données réelles, bureau et mobile : bandeau en mouvement après chargement des données, aucune erreur JavaScript.
+
+### 2026-12-23 21:40 UTC, Claude (Opus 5.5) : accueil animé et photos des lieux de cotation
+- Demande du porteur du projet (23 déc.) : « quelques photos réellement utiles » et un site animé « comme les grands sites modernes ».
+- Photos (Wikimedia Commons, licences relevées le 23 déc. par l'API Commons) : façade du NYSE (Jean-Christophe Benoist, CC BY 3.0) en tête de « Wall Street », palais Brongniart (Arthur Weidmann, CC BY-SA 4.0) en tête de « Paris », siège de la SEC (David, dbking, CC BY 2.0) en tête de « Ce que nous calculons ». Crédit et licence affichés sur chaque photo, images appelées depuis upload.wikimedia.org (téléchargement impossible depuis l'atelier : Commons répond 429).
+- Mouvement : rosace de guillochis or qui tourne lentement derrière la une (`assets/guillochis.svg`, généré, 18 Kio compressé), entrée du titre, du texte et du panneau « Ce matin » au chargement, bandeau des derniers dépôts qui défile (pause au survol et au clavier, `assets/mouvement.mjs`), chiffres de la une qui montent jusqu'à la valeur lue, photos qui se resserrent et sections qui montent à l'entrée dans l'écran (animations liées au défilement, ignorées par les navigateurs qui ne les gèrent pas). Tout est coupé si le visiteur demande moins d'animations.
+- Corrigé : « \\n » littéral affiché en haut de chaque page (lien du flux des analyses injecté par `scripts/build.mjs`) ; « chaque heure » remplacé par « plusieurs fois par jour » sur l'accueil et rythme réel précisé sur la page méthode.
+- Tests : `npm test` → 138 réussis, 0 échec ; rendu local (Chrome sans interface, bureau 1366 px et mobile 390 px) sans erreur JavaScript, bandeau en défilement.
 
 ### 2026-12-21, Codex : montants mensuels et justificatifs
 - Branche codex/historiques-montants-justificatifs, base 7d1d809. Fiches indexables sociétés et déclarants. Liens mensuels par clé interne, cinq fiches au plus par période et tous les documents distincts. Achats et cessions par devise, sans compensation. Les lignes exclues du calcul monétaire restent dénombrées.

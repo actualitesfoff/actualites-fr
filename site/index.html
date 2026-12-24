@@ -10,7 +10,7 @@
      lisent la branche « donnees » (status.json, dirigeants.json, journal.json) ; horloges des marchés : lib/marches.mjs. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actualites.fr · Actualités financières : qui achète, qui vend</title>
-<meta name="claude:search" content="Page d'accueil d'Actualites.fr, média d'actualités financières qui scanne chaque heure les déclarations des dirigeants à la SEC (Wall Street) et à l'AMF (Paris). On y voit l'état des marchés et des comptes à rebours, un radar des opérations déclarées sur 7 jours, le journal du dernier scan avec le verdict de chaque document, les plus grosses ventes et achats à Wall Street et à Paris, et l'offre pro. Bandeaux vert profond et or, chiffres en Didone, dans l'esprit d'une salle des marchés de banque privée.">
+<meta name="claude:search" content="Page d'accueil d'Actualites.fr, média d'actualités financières qui scanne plusieurs fois par jour les déclarations des dirigeants à la SEC (Wall Street) et à l'AMF (Paris). On y voit l'état des marchés et des comptes à rebours, un radar des opérations déclarées sur 7 jours, le journal du dernier scan avec le verdict de chaque document, les plus grosses ventes et achats à Wall Street et à Paris, et l'offre pro. Bandeaux vert profond et or, chiffres en Didone, dans l'esprit d'une salle des marchés de banque privée.">
 <meta name="description" content="Achats et ventes d’actions déclarés par les dirigeants à Wall Street et à Paris. Consultez les montants, dates et documents officiels.">
 <style>
 /* VOICE travail : banque privée et salle des marchés, chiffres qui comptent
@@ -222,6 +222,41 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
 @media (min-width:980px){.scan-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 @media (prefers-reduced-motion:reduce){.sweep,.dot.on,.j-new{animation:none}}
 @media (min-width:1060px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Mouvement (13 déc. puis 23 déc. 2026) : guillochis lent derrière la une, entrée orchestrée du titre, bandeau des dépôts qui défile,
+   photos des lieux de cotation qui se resserrent à l'entrée dans l'écran, sections qui montent. Tout est coupé si le visiteur demande
+   moins d'animations. */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;width:1150px;height:1150px;right:-360px;top:-420px;background:url(assets/guillochis.svg) center/contain no-repeat;opacity:.2;pointer-events:none}
+.photo{margin:0 0 26px;position:relative;overflow:hidden;border-radius:3px;background:var(--vert-f);aspect-ratio:21/8}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,38,25,0) 45%,rgba(6,38,25,.72));pointer-events:none}
+.photo figcaption{position:absolute;left:18px;right:18px;bottom:12px;z-index:1;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;align-items:flex-end}
+.photo figcaption b{font:600 22px/1.1 var(--didone)}
+.photo figcaption small{font-size:11px;color:#C7D6CD}
+.photo figcaption small a{color:#C7D6CD}
+@media (max-width:640px){.photo{aspect-ratio:16/9}.photo figcaption b{font-size:18px}.hero::before{opacity:.1;top:-520px;right:-620px}}
+.tk.defile .wrap{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-piste{flex:none;display:flex;gap:32px;width:max-content}
+@media (prefers-reduced-motion:no-preference){
+  .hero::before{animation:tourne 260s linear infinite}
+  .hero h1{animation:titre .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero .lead{animation:titre .9s .15s cubic-bezier(.2,.7,.2,1) both}
+  .hero .cta{animation:titre .9s .3s cubic-bezier(.2,.7,.2,1) both}
+  .hero .today{animation:panneau 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
+  .tk.defile .tk-piste{animation:defile var(--duree,70s) linear infinite}
+  .tk.defile:hover .tk-piste,.tk.defile:focus-within .tk-piste{animation-play-state:paused}
+  @supports (animation-timeline:view()){
+    .sec-h,.rank li,.two h3,.clock,.flags>*,.sig{animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    .photo img{animation:resserre linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+  }
+}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes titre{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes panneau{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes defile{to{transform:translateX(calc(-50% - 16px))}}
+@keyframes monte{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes resserre{from{transform:scale(1.14)}to{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -247,12 +282,12 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
   <div class="wrap">
     <span id="lv-ws"><span class="dot"></span><b>Wall Street</b> séance 9 h 30 à 16 h (New York)</span>
     <span id="lv-pa"><span class="dot"></span><b>Bourse de Paris</b> séance 9 h à 17 h 30</span>
-    <span id="lv-scan"><b>Scan</b> chaque heure : SEC et AMF</span>
+    <span id="lv-scan"><b>Scan</b> plusieurs fois par jour : SEC et AMF</span>
     <span id="lv-lettre"><b>Lettre du matin</b> chaque jour ouvré à 6 h</span>
   </div>
 </div>
 
-<div class="tk" aria-label="Derniers dépôts lus">
+<div class="tk" id="tk" aria-label="Derniers dépôts lus">
   <div class="wrap" id="ticker">
     <span><b>9 déc.</b><i>SEC 4</i>Tower Semiconductor : le directeur des opérations cède 4,69 M$ en 8 ordres</span>
     <span><b>1er déc.</b><i>SEC 144</i>Brian Chesky annonce une vente de 44,2 M$ d’actions Airbnb</span>
@@ -316,12 +351,12 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
   <div class="wrap">
     <div class="sec-h" style="border-top-color:var(--or)">
       <h2 style="color:#fff">Le scan en direct</h2>
-      <p>Chaque heure, la collecte lit les nouveaux dépôts de la SEC et les déclarations de l’AMF, puis rend un verdict sur chaque document : vente, achat, remise écartée, achat automatique requalifié, déclaration hors délai. Ce que vous voyez ici est ce qu’elle a réellement lu.</p>
+      <p>Plusieurs fois par jour, la collecte lit les nouveaux dépôts de la SEC et les déclarations de l’AMF, puis rend un verdict sur chaque document : vente, achat, remise écartée, achat automatique requalifié, déclaration hors délai. Ce que vous voyez ici est ce qu’elle a réellement lu.</p>
     </div>
     <div class="clocks" id="clocks">
       <div class="clock"><h3><span class="dot" id="ck-ws-dot"></span>Wall Street</h3><span class="big" id="ck-ws">9 h 30 à 16 h</span><p id="ck-ws-sub">Séance de New York, soit 15 h 30 à 22 h à Paris.</p></div>
       <div class="clock"><h3><span class="dot" id="ck-pa-dot"></span>Bourse de Paris</h3><span class="big" id="ck-pa">9 h à 17 h 30</span><p id="ck-pa-sub">Euronext Paris, séance continue.</p></div>
-      <div class="clock"><h3><span class="dot" id="ck-scan-dot"></span>Prochain scan</h3><span class="big" id="ck-scan">chaque heure</span><p id="ck-scan-sub">SEC (formulaires 4) et AMF (déclarations des dirigeants).</p></div>
+      <div class="clock"><h3><span class="dot" id="ck-scan-dot"></span>Prochain scan</h3><span class="big" id="ck-scan">plusieurs fois par jour</span><p id="ck-scan-sub">SEC (formulaires 4) et AMF (déclarations des dirigeants).</p></div>
       <div class="clock"><h3><span class="dot on"></span>Lettre du matin</h3><span class="big" id="ck-lettre">6 h</span><p id="ck-lettre-sub">Chaque jour ouvré, déclarations publiées la veille.</p></div>
     </div>
     <div class="scan-grid">
@@ -347,6 +382,7 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
 
 <section id="wallstreet">
   <div class="wrap">
+<figure class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/NYC_-_New_York_Stock_Exchange.JPG/1920px-NYC_-_New_York_Stock_Exchange.JPG" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/NYC_-_New_York_Stock_Exchange.JPG/960px-NYC_-_New_York_Stock_Exchange.JPG 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/NYC_-_New_York_Stock_Exchange.JPG/1920px-NYC_-_New_York_Stock_Exchange.JPG 1920w" sizes="(min-width:1240px) 1160px, 100vw" width="1920" height="1280" alt="Façade du New York Stock Exchange, 11 Wall Street, New York" loading="lazy" decoding="async"><figcaption><b>New York Stock Exchange, Wall Street</b><small>Photo <a href="https://commons.wikimedia.org/wiki/File:NYC_-_New_York_Stock_Exchange.JPG" rel="noopener">Jean-Christophe Benoist (Wikimedia Commons)</a>, licence <a href="https://creativecommons.org/licenses/by/3.0/deed.fr" rel="noopener license">CC BY 3.0</a></small></figcaption></figure>
     <div class="sec-h">
       <h2>Wall Street : les dirigeants qui vendent, ceux qui achètent</h2>
       <p class="muted" id="us-src">Formulaires 4 déposés à la SEC sur les 7 derniers jours, montants tels que déclarés, en dollars. Achats automatiques (ESPP, dividendes) et remises d’actions écartés.</p>
@@ -364,6 +400,7 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
 
 <section id="paris" class="pale">
   <div class="wrap">
+<figure class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Palais_Brongniart_Facade.jpg/1920px-Palais_Brongniart_Facade.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Palais_Brongniart_Facade.jpg/960px-Palais_Brongniart_Facade.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Palais_Brongniart_Facade.jpg/1920px-Palais_Brongniart_Facade.jpg 1920w" sizes="(min-width:1240px) 1160px, 100vw" width="1920" height="1280" alt="Façade du palais Brongniart, ancienne Bourse de Paris" loading="lazy" decoding="async"><figcaption><b>Palais Brongniart, ancienne Bourse de Paris</b><small>Photo <a href="https://commons.wikimedia.org/wiki/File:Palais_Brongniart_Facade.jpg" rel="noopener">Arthur Weidmann (Wikimedia Commons)</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener license">CC BY-SA 4.0</a></small></figcaption></figure>
     <div class="sec-h">
       <h2>Paris : cessions et achats des dirigeants</h2>
       <p class="muted" id="fr-src">Déclarations publiées par l’AMF sur les 7 derniers jours, montants tels que déclarés. Remises d’actions de performance et allers-retours écartés.</p>
@@ -460,6 +497,7 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
 
 <section id="methode" class="pale">
   <div class="wrap">
+<figure class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Facade_of_the_U.S._Securities_and_Exchange_Commission_headquarters%2C_Washington%2C_D.C.jpg/1920px-Facade_of_the_U.S._Securities_and_Exchange_Commission_headquarters%2C_Washington%2C_D.C.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Facade_of_the_U.S._Securities_and_Exchange_Commission_headquarters%2C_Washington%2C_D.C.jpg/960px-Facade_of_the_U.S._Securities_and_Exchange_Commission_headquarters%2C_Washington%2C_D.C.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Facade_of_the_U.S._Securities_and_Exchange_Commission_headquarters%2C_Washington%2C_D.C.jpg/1920px-Facade_of_the_U.S._Securities_and_Exchange_Commission_headquarters%2C_Washington%2C_D.C.jpg 1920w" sizes="(min-width:1240px) 1160px, 100vw" width="1920" height="1583" alt="Façade du siège de la Securities and Exchange Commission, Washington" loading="lazy" decoding="async"><figcaption><b>SEC, Washington : où sont déposés les formulaires 4</b><small>Photo <a href="https://commons.wikimedia.org/wiki/File:Facade_of_the_U.S._Securities_and_Exchange_Commission_headquarters,_Washington,_D.C.jpg" rel="noopener">David, dbking (Wikimedia Commons)</a>, licence <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" rel="noopener license">CC BY 2.0</a></small></figcaption></figure>
     <div class="sec-h">
       <h2>Ce que nous calculons pour vous</h2>
       <p class="muted">Des repères vérifiables, tirés des déclarations elles-mêmes. Pas de prédiction, pas de note opaque.</p>
@@ -545,5 +583,6 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
 
 <script type="module" src="assets/salle.mjs"></script>
 <script type="module" src="assets/email.js"></script>
+<script type="module" src="assets/mouvement.mjs"></script>
 </body>
 </html>
