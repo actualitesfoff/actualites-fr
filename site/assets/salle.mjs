@@ -155,7 +155,7 @@ function journalItem(e) {
   const li = el('li');
   const t = Date.parse(e.at);
   const today = new Date(t).toDateString() === new Date().toDateString();
-  li.appendChild(el('time', '', today ? heure(t) : `${jourCourt(e.at.slice(0, 10))} ${heure(t)}`));
+  li.appendChild(el('time', '', today ? heure(t) : `${new Date(t).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short' })} ${heure(t)}`));
   const who = el('div', 'who');
   who.appendChild(el('span', 'srcb', e.source));
   const name = el('b', '', e.societe || 'Émetteur');

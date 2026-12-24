@@ -147,6 +147,14 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-24 01:20 UTC, Claude (Opus 5.6) : accueil servi avec les données du jour
+- Accord du porteur du projet (24 déc.). `lib/accueil-statique.mjs` remplit à la construction les blocs de l'accueil (bandeau, chiffres, une, journal, classements, élus, milliardaires) avec le dernier relevé : les robots sans JavaScript ne lisent plus les exemples du 9 déc. Sans données, `site/index.html` reste inchangé. Toute modification d'un texte dans `salle.mjs` est à reporter dans ce module.
+- Chiffres de la une : deux colonnes sous 1 240 px, corps réduit au-delà (« 10 894 » touchait « 302 »).
+- Journal du scan : la date était en UTC et l'heure à Paris (« 23 déc. 0 h 48 » au lieu du 24) ; corrigé.
+- Élus : une opération datée après son dépôt (rapport House 20035402, « 2028-02-23 ») n'est plus reprise à la une ; elle reste sur la page Élus avec son document. À vérifier sur le PDF.
+- Écart constaté : le Worker `actualites-domaine` en ligne réécrit une partie de l'accueil (navigation, une, classements) et ne correspond plus à `worker/domaine/index.js`. Code à rapatrier dans le dépôt ; non lu ici (pas d'accès à ce compte Cloudflare).
+- Tests : `npm test`, pass 141, fail 0 ; rendu local à 390, 1024, 1240 et 1440 px, avec et sans JavaScript, sans erreur ni débordement.
+
 ### 2026-12-24 00:45 UTC, Claude (Opus 5.6) : bandeau défilant réparé
 - PR #36 (accueil animé, photos) constatée en ligne sur actualites.fr. Défaut trouvé en production : `salle.mjs` remplace le contenu du bandeau par les derniers dépôts, ce qui supprimait la piste défilante. `assets/mouvement.mjs` la reconstruit maintenant à chaque remplacement. Second défaut corrigé : piste comprimée à la largeur de l'écran (`flex:none` ajouté), la boucle sautait en fin de course.
 - Les dates du 9 déc. dans `site/index.html` sont le contenu statique de repli : les navigateurs affichent le dernier relevé, les robots sans JavaScript voient encore ce repli.
