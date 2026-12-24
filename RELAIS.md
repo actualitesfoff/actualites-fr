@@ -147,6 +147,12 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-24 00:45 UTC, Claude (Opus 5.6) : bandeau défilant réparé
+- PR #36 (accueil animé, photos) constatée en ligne sur actualites.fr. Défaut trouvé en production : `salle.mjs` remplace le contenu du bandeau par les derniers dépôts, ce qui supprimait la piste défilante. `assets/mouvement.mjs` la reconstruit maintenant à chaque remplacement. Second défaut corrigé : piste comprimée à la largeur de l'écran (`flex:none` ajouté), la boucle sautait en fin de course.
+- Les dates du 9 déc. dans `site/index.html` sont le contenu statique de repli : les navigateurs affichent le dernier relevé, les robots sans JavaScript voient encore ce repli.
+- AMF : HTTP 503 du site de l'AMF, dernier succès le 23 déc. à 16:59 UTC ; reprise automatique au passage suivant.
+- Tests : `npm test`, pass 138, fail 0 ; rendu local avec données réelles, bureau et mobile : bandeau en mouvement après chargement des données, aucune erreur JavaScript.
+
 ### 2026-12-23 21:40 UTC, Claude (Opus 5.5) : accueil animé et photos des lieux de cotation
 - Demande du porteur du projet (23 déc.) : « quelques photos réellement utiles » et un site animé « comme les grands sites modernes ».
 - Photos (Wikimedia Commons, licences relevées le 23 déc. par l'API Commons) : façade du NYSE (Jean-Christophe Benoist, CC BY 3.0) en tête de « Wall Street », palais Brongniart (Arthur Weidmann, CC BY-SA 4.0) en tête de « Paris », siège de la SEC (David, dbking, CC BY 2.0) en tête de « Ce que nous calculons ». Crédit et licence affichés sur chaque photo, images appelées depuis upload.wikimedia.org (téléchargement impossible depuis l'atelier : Commons répond 429).
