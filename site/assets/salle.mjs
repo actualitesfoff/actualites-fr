@@ -261,7 +261,17 @@ function drawToday(d) {
   }
   source.textContent = `Wall Street et Paris · plus grosses opérations sur ${d.fenetreJours || 7} jours · mis à jour le ` +
     (d.generatedAt ? new Date(d.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'medium', timeStyle: 'short' }) : '');
-  const num = (id, v, capped) => { if ($(id) && typeof v === 'number') $(id).textContent = new Intl.NumberFormat('fr-FR').format(v) + (capped && v >= 20 ? '+' : ''); };
+  // Les chiffres montent jusqu'à la valeur lue (sauf si le visiteur demande moins d'animations) : la valeur finale est toujours celle des données.
+  const calme = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const num = (id, v, capped) => {
+    const el = $(id);
+    if (!el || typeof v !== 'number') return;
+    const fmt = n => new Intl.NumberFormat('fr-FR').format(n) + (capped && v >= 20 ? '+' : '');
+    if (calme || typeof requestAnimationFrame !== 'function' || v < 10) { el.textContent = fmt(v); return; }
+    const t0 = performance.now(), d = 1200;
+    const pas = t => { const k = Math.min(1, (t - t0) / d); el.textContent = fmt(Math.round(v * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  };
   num('st-amf', fr.declarationsLues);
   num('st-sec', d.couverture?.documentsLus);
   num('st-tard', Array.isArray(fr.tardives) ? fr.tardives.length : null, true);
