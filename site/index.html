@@ -62,7 +62,7 @@ h1{font:600 38px/1.06 var(--didone);margin:0 0 18px;letter-spacing:-.015em;color
 .note{color:#9FB7AA;margin:12px 0 0}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:32px}
 .stats div{border-top:1px solid rgba(212,175,55,.55);padding-top:10px}
-.stats b{display:block;font:600 40px/1 var(--didone);color:var(--or);font-variant-numeric:lining-nums tabular-nums}
+.stats b{display:block;white-space:nowrap;font:600 40px/1 var(--didone);color:var(--or);font-variant-numeric:lining-nums tabular-nums}
 .stats span{display:block;font-size:14px;color:var(--sur-vert);margin-top:6px}
 .stats .note{grid-column:1/-1;margin:0}
 .today{background:#fff;color:var(--encre);border-top:3px solid var(--or);border-radius:2px;padding:20px 22px 14px;margin-top:30px;box-shadow:0 18px 40px rgba(2,20,13,.35)}
@@ -204,7 +204,7 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
   .hero{padding:56px 0 60px}
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"intro today" "stats today";grid-template-rows:auto 1fr;column-gap:56px;align-items:start}
   .intro{grid-area:intro}
-  .stats{grid-area:stats;align-self:end;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stats{grid-area:stats;align-self:end}
   .today{grid-area:today}
   .today{margin-top:0}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -217,6 +217,9 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
 @media (min-width:980px){.scan-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 @media (prefers-reduced-motion:reduce){.sweep,.dot.on,.j-new{animation:none}}
 @media (min-width:1060px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Quatre chiffres sur une ligne seulement si la place le permet (« 10 894 » touchait « 302 »). */
+@media (min-width:1240px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats b{font-size:34px}}
 
 /* Mouvement (13 déc. puis 23 déc. 2026) : guillochis lent derrière la une, entrée orchestrée du titre, bandeau des dépôts qui défile,
    photos des lieux de cotation qui se resserrent à l'entrée dans l'écran, sections qui montent. Tout est coupé si le visiteur demande

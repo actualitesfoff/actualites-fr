@@ -147,6 +147,15 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-24 01:20 UTC, Claude (Opus 5.6) : accueil servi avec les données du jour
+- Accord du porteur du projet (24 déc.). `lib/accueil-statique.mjs` remplit à la construction les blocs de l'accueil (bandeau, chiffres, une, journal, classements, élus, milliardaires) avec le dernier relevé : les robots sans JavaScript ne lisent plus les exemples du 9 déc. Sans données, `site/index.html` reste inchangé. Toute modification d'un texte dans `salle.mjs` est à reporter dans ce module.
+- Chiffres de la une : deux colonnes sous 1 240 px, corps réduit au-delà (« 10 894 » touchait « 302 »).
+- Journal du scan : la date était en UTC et l'heure à Paris (« 23 déc. 0 h 48 » au lieu du 24) ; corrigé.
+- Élus : une opération datée après son dépôt (rapport House 20035402, « 2028-02-23 ») n'est plus reprise à la une ; elle reste sur la page Élus avec son document. À vérifier sur le PDF.
+- Écart constaté : le Worker `actualites-domaine` en ligne réécrit une partie de l'accueil (navigation, une, classements) et ne correspond plus à `worker/domaine/index.js`. Code à rapatrier dans le dépôt ; non lu ici (pas d'accès à ce compte Cloudflare).
+- Fusionné avec #39 : l'intention de vente à la une figure aussi dans la version construite.
+- Tests après fusion : `npm test`, pass 149, fail 0 ; rendu local à 390, 1024, 1240 et 1440 px, avec et sans JavaScript, sans erreur ni débordement.
+
 ### 2026-12-24 00:40 UTC, Claude (Opus 5.6) : lecture des intentions de vente (formulaire 144)
 - Branche claude/formulaire-144, base 2e3663e (#35). Reportée ensuite sur f3ba222 (#38).
 - Fait : `lib/form144.mjs` (lecture du XML, qualité du vendeur, plan 10b5-1, vente pour l'impôt, montants douteux), flux SEC 144 et file de lecture dans `lib/pipeline.mjs` (budget séparé, 80 par passage), page `/intentions-de-vente/`, section sur les fiches sociétés, `intentions` dans `public/dirigeants.json`, une intention réelle dans « Ce matin » sur l'accueil. Méthode, sources et Intelligence Pro mis à jour. `NOTICE144_MAX_DOCS` n'est pas relié au workflow : la valeur par défaut s'applique.
