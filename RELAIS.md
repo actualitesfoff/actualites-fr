@@ -147,6 +147,15 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-24 08:50 UTC, Claude (Opus 5.6) : registres croisés sur les fiches milliardaires
+- Demande du porteur du projet (24 déc.) : apporter du contenu nouveau sur les milliardaires avec des données croisées.
+- Branche claude/fortunes-croisees. `lib/croisements.mjs` produit `/fortunes-croisees/` (synthèse, CSV sans élus) et un fragment `croisements/<fiche>.txt` par fortune, inséré par `site/_worker.js` avant la revue de presse des fiches. Ancien dépôt non modifié, aucun KV, aucun service ajouté.
+- Croisements : cessions rapportées à la fortune Forbes, dons chiffrés au prix inscrit par un déclarant de la même société et catégorie (cinq jours au plus), principale ligne restante, autres dirigeants sur 90 jours, avis 144, élus distincts sur douze mois. Ventes de fonds déclarées conjointement tenues à part.
+- Rattachements ajoutés : John Doerr (CIK 0001032455) et Patrick Collison (CIK 0002067148) sur formulaires 4 ; groupes SpaceX et Viking ; héritières Walton sur Walmart.
+- Tests exécutés : `npm test`, 160 réussis, 0 échec. Build sur `donnees` du 24 déc. 03:00 UTC : 36 fiches enrichies, 3944/3944 fiches atteignables. Fiche Samueli et synthèse contrôlées dans Chrome (1280 et 390 px), sans débordement. Don Buffett du 16 nov. (9 225 000 titres B) relu dans le XML de la SEC : conforme.
+- Mesure du 26 nov. au 23 déc. (GA4) : 12 utilisateurs, 60 vues ; 2 sessions organiques entrées par des listes de milliardaires, aucune par une fiche. Search Console : cinq adresses milliardaires inspectées, toutes « inconnues de Google ». L'indexation est le premier frein.
+- Reste : soumettre les plans du site dans Search Console (porteur du projet ou PR #34), élargir les rattachements au-delà de 36 fortunes, historique avant décembre 2026 des groupes non suivis au départ.
+
 ### 2026-12-24 03:20 UTC, Claude (Opus 5.6) : « Mes sociétés » en ligne
 - PR #42 fusionnée (9579184), CI réussie, site publié. Contrôlé sur https://actualites.fr en 375 px : /mes-societes/ (résultat, trois boutons), six pages /guide/, /intelligence/ (lettre par e-mail « Disponible »), aucun débordement ni erreur JavaScript. Le vrai formulaire de la lettre est toujours servi à l'accueil et l'aide à la saisie y propose gmail en premier. Aucun formulaire envoyé pendant l'essai.
 - Remplace les mentions « non publié » et « non publiée » des quatre entrées du 23 et du 24 déc. sur la branche claude/mes-societes.

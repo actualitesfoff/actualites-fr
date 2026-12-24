@@ -46,3 +46,20 @@ body{background:#fff;color:var(--encre);font-family:var(--texte)}
 
 .fiche-date{background:var(--pale);border-bottom:1px solid var(--filet);color:var(--gris);font:13px/1.45 var(--texte)}
 .fiche-date .wrap{max-width:1100px;margin:0 auto;padding:8px 20px}
+/* Registres croisés (croisements/<fiche>.txt), insérés dans la fiche par _worker.js. */
+.croisement .constats{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--filet)}
+.croisement .constats li{padding:12px 0;border-bottom:1px solid var(--filet);line-height:1.5}
+.croisement .constats b{color:var(--vert)}
+.croisement .tbl{overflow-x:auto}
+.croisement table{width:100%;border-collapse:collapse;font-size:15px}
+.croisement th,.croisement td{padding:10px 12px 10px 0;border-bottom:1px solid var(--filet);text-align:left;vertical-align:top}
+.croisement th{color:var(--gris);font-weight:600;font-size:13px}
+.croisement .num{text-align:right;font-variant-numeric:tabular-nums}
+.croisement small{color:var(--gris);font-size:13px}
+@media(max-width:640px){
+  .croisement thead{display:none}
+  .croisement table,.croisement tbody,.croisement tr,.croisement td{display:block}
+  .croisement tr{padding:10px 0;border-bottom:1px solid var(--filet)}
+  .croisement td,.croisement .num{display:block;overflow:hidden;padding:4px 0;border:0;text-align:right}
+  .croisement td::before{content:attr(data-l);float:left;margin-right:16px;color:var(--gris);font-size:13px}
+}

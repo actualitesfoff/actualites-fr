@@ -26,7 +26,7 @@ for (const file of ['render.mjs', 'signals.mjs']) copyFileSync(path.join(ROOT, '
 copyFileSync(path.join(ROOT, 'lib/marches.mjs'), path.join(OUT, 'assets/marches.mjs'));
 writeFileSync(path.join(OUT, '.nojekyll'), '');
 // En-têtes servis par Cloudflare Pages : le site est indexé sur actualites.fr, jamais sur l'adresse *.pages.dev.
-writeFileSync(path.join(OUT, '_headers'), 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\n\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
+writeFileSync(path.join(OUT, '_headers'), 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\n\n/croisements/*\n  X-Robots-Tag: noindex\n\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
 
 // En-tête et pied de page posés par _worker.js sur les pages de l'ancien site (liens absolus, toutes profondeurs).
 const worker = path.join(OUT, '_worker.js');
@@ -99,6 +99,7 @@ for (const [rel, content] of Object.entries(files)) {
 }
 console.log(`Pages générées : ${stats.societes} sociétés, ${stats.dirigeants} déclarants, ${stats.lettres} lettres, ${stats.elus} opérations d’élus, ${stats.milliardaires} déclarations de milliardaires (données du ${nowIso}).`);
 console.log(`Intentions de vente : ${stats.intentions.avis} avis 144 sur 30 jours, ${stats.intentions.executes} suivis d’une cession déclarée.`);
+console.log(`Registres croisés : ${stats.croisements.fortunes} fiches milliardaires enrichies.`);
 console.log('Maillage : '+stats.maillage.atteignables+'/'+stats.maillage.indexables+' fiches indexables atteignables depuis les annuaires ; '+stats.maillage.orphelines.length+' orphelines.');
 console.log('Site construit dans ' + path.relative(ROOT, OUT) + '/');
 
