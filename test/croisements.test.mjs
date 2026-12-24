@@ -67,7 +67,10 @@ test('Worker : fragment inséré dans la fiche, montants en $ intacts, fiche inc
   assert.equal(inserer('<p>autre</p>', bloc), '<p>autre</p>');
   const env = { ASSETS: { fetch: async q => (new URL(q.url).pathname === '/croisements/avec.txt' ? new Response(bloc) : new Response('non', { status: 404 })) } };
   const recuperer = async () => new Response(html, { headers: { 'content-type': 'text/html' } });
-  const lire = async p => (await worker.fetch(new Request('https://actualites.fr/milliardaires/' + p + '/'), env, null, recuperer, { entete: 'e', pied: 'p' })).text();
+  const servir = p => worker.fetch(new Request('https://actualites.fr/milliardaires/' + p + '/'), env, null, recuperer, { entete: 'e', pied: 'p' });
+  const lire = async p => (await servir(p)).text();
+  assert.match((await servir('avec')).headers.get('cache-control'), /s-maxage=3600/);
+  assert.equal((await servir('sans')).headers.get('cache-control'), null);
   assert.ok((await lire('avec')).includes(bloc));
   assert.doesNotMatch(await lire('sans'), /croisement/);
 });

@@ -147,6 +147,10 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-24 09:30 UTC, Claude (Opus 5.6) : registres croisés en production, cache des fiches
+- PR #44 fusionnée `dd840d0` avec l'accord du porteur du projet ; run Pages 51555412766 réussi. Constaté : `/fortunes-croisees/` 200, présente au plan du site, CSV de 26 opérations ; bloc présent sur 35 fiches sur 36.
+- Fiche Warren Buffett : copie en cache sans le bloc (`s-maxage=86400` hérité de l'ancien site, `cf-cache-status: HIT`) ; bloc présent avec un paramètre d'adresse et sur pages.dev. Correctif proposé sur claude/cache-fiches : une heure de cache partagé pour les fiches enrichies. À fusionner après accord.
+
 ### 2026-12-24 08:50 UTC, Claude (Opus 5.6) : registres croisés sur les fiches milliardaires
 - Demande du porteur du projet (24 déc.) : apporter du contenu nouveau sur les milliardaires avec des données croisées.
 - Branche claude/fortunes-croisees. `lib/croisements.mjs` produit `/fortunes-croisees/` (synthèse, CSV sans élus) et un fragment `croisements/<fiche>.txt` par fortune, inséré par `site/_worker.js` avant la revue de presse des fiches. Ancien dépôt non modifié, aucun KV, aucun service ajouté.
