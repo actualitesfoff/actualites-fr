@@ -147,6 +147,30 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-24, Claude (Opus 5.6) : lettre du matin par e-mail annoncée comme disponible
+- Même branche claude/mes-societes. Le porteur du projet confirme le 24 déc. que la lettre part par e-mail : page Intelligence Pro corrigée (fonction « Disponible », offre Lecteur). Envoi non contrôlé par Claude.
+- main du 24 déc. (PR #36 et #38) intégré à la branche. npm test : 145 réussis, 0 échec ; build réussi sur les données du 23 déc. 13:13 UTC. Droit d'écriture accordé à verityWt : branche déposée, sans PR ni publication.
+- Accord du porteur du projet pour publier (24 déc., « Publier maintenant »). main avec #39 à #41 intégré avant la PR.
+- Formulaire de la lettre, constaté le 24 déc. à 01:03 UTC : actualites-fr.pages.dev sert le formulaire inactif de site/index.html, actualites.fr le remplace par le vrai (POST /lettre/inscription/), de même que la section Lettre du matin de la page Confidentialité. Le remplacement se fait donc dans la couche du domaine, sans doute le Worker actualites-domaine, dont la version active diffère de worker/domaine/index.js et reste à récupérer. En attendant, garder ces deux blocs du dépôt à l'identique : le remplacement peut dépendre de leur texte exact.
+
+### 2026-12-23, Claude (Opus 5.6) : entonnoir en écrans et pages guide/, non publié
+- Même branche claude/mes-societes. Demande du porteur du projet : suivre de près la mécanique des entonnoirs déjà étudiés (UTUA et un second éditeur), avec nos textes, nos visuels et notre marque. /mes-societes/ passe à une question par écran (usage, marché, société), puis bilan et trois gros boutons, « Vous restez sur Actualites.fr ». Suite en deux pages par sujet, un seul bouton en bas : guide/lettre-du-matin/, guide/lire-une-declaration/, guide/intelligence-pro/ (lib/guides.mjs). Menu replié sur ces pages.
+- Remplace la version décrite plus bas : config/offre-suivi.json devient config/publicites.json (deux emplacements éteints, « haut » et « milieu », jamais sur les pages Pro).
+- npm test : 145 réussis, 0 échec. Parcours complet contrôlé dans Chrome en 375 px sur les données du 23 déc. 13:13 UTC. Production non modifiée.
+- Avant publication : confirmer que l'envoi de la lettre par e-mail fonctionne. La page Intelligence Pro en ligne dit qu'il n'est pas ouvert, alors que l'accueil propose l'inscription.
+
+### 2026-12-23, Claude (Opus 5.6) : aide à la saisie des e-mails, non publiée
+- Même branche claude/mes-societes. Consigne du porteur du projet pour tous ses sites : proposer les domaines courants, gmail en premier. assets/email.js agit sur tout champ type="email" (accueil et contact), sans envoi ni enregistrement. Aucun champ commune ou code postal sur ce site.
+- npm test : 144 réussis, 0 échec. Parcours contrôlé dans Chrome au toucher et au clavier. Production non modifiée.
+- Reste : après publication, vérifier l'aide sur le formulaire d'inscription en ligne, dont le code n'est pas dans ce dépôt.
+
+### 2026-12-23, Claude (Opus 5.6) : page « Mes sociétés », non publiée
+- Branche claude/mes-societes, base 2e3663e. Page /mes-societes/ : jusqu'à dix sociétés choisies, achats et cessions déclarés depuis 90 jours, puis suite selon l'usage (lettre, démonstration Pro, méthode et presse). Résultat affiché sans e-mail. Liste gardée sur l'appareil seulement à la demande du lecteur. Élus exclus. Liens depuis les fiches sociétés, la lettre et le pied de page.
+- Emplacement d'offre unique éteint (config/offre-suivi.json) : à n'activer qu'avec l'accord écrit du porteur du projet, un programme accepté et la page Confidentialité à jour.
+- Tests exécutés : npm test, 142 réussis, 0 échec. Build sur la branche donnees du 23 déc. 13:13 UTC : totaux identiques aux 1420 fiches. Parcours contrôlé dans Chrome en 390 px. Production non modifiée, coût nul.
+- Constats : le site en ligne sert un formulaire d'inscription, /explorer/ et /lettre/flux.xml absents de main (probablement ajoutés par le Worker du domaine, non vérifié). La confidentialité en ligne dit que les abonnements « ne servent pas à la prospection commerciale » : à revoir avant tout sponsor. Quelques formulaires 4 n'ont pas de date d'opération lue (ex. ASP Isotopes) : la date de déclaration est affichée.
+- Reste : pousser la branche (droit d'écriture refusé au compte verityWt), CI, relecture, puis vérifier après publication que /mes-societes/, /assets/suivi.js et le lien /#lettre répondent sous actualites.fr.
+
 ### 2026-12-24 01:20 UTC, Claude (Opus 5.6) : accueil servi avec les données du jour
 - Accord du porteur du projet (24 déc.). `lib/accueil-statique.mjs` remplit à la construction les blocs de l'accueil (bandeau, chiffres, une, journal, classements, élus, milliardaires) avec le dernier relevé : les robots sans JavaScript ne lisent plus les exemples du 9 déc. Sans données, `site/index.html` reste inchangé. Toute modification d'un texte dans `salle.mjs` est à reporter dans ce module.
 - Chiffres de la une : deux colonnes sous 1 240 px, corps réduit au-delà (« 10 894 » touchait « 302 »).

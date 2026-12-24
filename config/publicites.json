@@ -1,0 +1,5 @@
+{
+  "_note": "Deux emplacements des pages guide/ : « haut » sous le sous-titre, « milieu » au tiers de la page. Éteints : rien n'apparaît. À activer seulement avec l'accord écrit du porteur du projet, un programme qui a accepté le site et la page Confidentialité à jour. Jamais sur les pages de l'offre Pro.",
+  "haut": { "active": false, "annonceur": "", "texte": "", "url": "" },
+  "milieu": { "active": false, "annonceur": "", "texte": "", "url": "" }
+}

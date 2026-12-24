@@ -182,6 +182,11 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
 .form input{flex:1 1 220px;font:16px var(--texte);padding:12px 13px;border:1px solid #AFC0B6;border-radius:3px}
 .form button{font:600 16px var(--texte);padding:12px 18px;border:0;border-radius:3px;background:var(--vert);color:#fff;cursor:pointer}
 .form button:hover{background:var(--vert-c)}
+.email-propositions{position:absolute;z-index:50;margin:0;padding:0;list-style:none;background:#fff;color:#0F1B16;border:1px solid #B9C7BF;border-radius:2px;box-shadow:0 6px 18px rgba(6,38,25,.18);font-size:16px}
+.email-propositions[hidden]{display:none}
+.email-propositions li{padding:12px 13px;cursor:pointer;overflow-wrap:anywhere}
+.email-propositions li+li{border-top:1px solid #D9E2DC}
+.email-propositions li:hover,.email-propositions li[aria-selected="true"]{background:#E3F3EA}
 .pied{background:var(--vert-f);color:#9FB7AA;font-size:14px}
 .pied .wrap{padding-top:34px;padding-bottom:28px}
 .pied-grille{display:grid;gap:26px 32px;grid-template-columns:minmax(0,1fr)}
@@ -580,6 +585,7 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
 </footer>
 
 <script type="module" src="assets/salle.mjs"></script>
+<script type="module" src="assets/email.js"></script>
 <script type="module" src="assets/mouvement.mjs"></script>
 </body>
 </html>

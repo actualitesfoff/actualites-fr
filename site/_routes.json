@@ -30,6 +30,8 @@
     "/assets/consentement.js",
     "/assets/fonts/*",
     "/assets/mouvement.mjs",
-    "/assets/guillochis.svg"
+    "/assets/guillochis.svg",
+    "/assets/suivi.js",
+    "/assets/email.js"
   ]
 }
