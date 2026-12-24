@@ -1,0 +1,111 @@
+<SEC-DOCUMENT>0001505034-26-000005.txt : 20261223
+<SEC-HEADER>0001505034-26-000005.hdr.sgml : 20261223
+<ACCEPTANCE-DATETIME>20261223164502
+ACCESSION NUMBER:		0001505034-26-000005
+CONFORMED SUBMISSION TYPE:	144
+PUBLIC DOCUMENT COUNT:		1
+FILED AS OF DATE:		20261223
+DATE AS OF CHANGE:		20261223
+
+SUBJECT COMPANY:	
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			Quantum-Si Inc
+		CENTRAL INDEX KEY:			0001816431
+		STANDARD INDUSTRIAL CLASSIFICATION:	MEASURING & CONTROLLING DEVICES, NEC [3829]
+		ORGANIZATION NAME:           	08 Industrial Applications and Services
+		EIN:				851388175
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		144
+		SEC ACT:		1933 Act
+		SEC FILE NUMBER:	001-39486
+		FILM NUMBER:		261677002
+
+
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	HighCape Capital Acquisition Corp.
+		DATE OF NAME CHANGE:	20200629
+
+REPORTING-OWNER:	
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			Hawkins Jeffrey Alan
+		CENTRAL INDEX KEY:			0001505034
+		ORGANIZATION NAME:           	
+
+	FILING VALUES:
+		FORM TYPE:		144
+
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>144
+<SEQUENCE>1
+<FILENAME>primary_doc.xml
+<TEXT>
+<XML>
+<?xml version="1.0" encoding="UTF-8"?><edgarSubmission xmlns="http://www.sec.gov/edgar/ownership" xmlns:com="http://www.sec.gov/edgar/common">
+  <headerData>
+    <submissionType>144</submissionType>
+    <filerInfo>
+      <filer>
+        <filerCredentials>
+          <cik>0001505034</cik>
+          <ccc>XXXXXXXX</ccc>
+        </filerCredentials>
+      </filer>
+      <liveTestFlag>LIVE</liveTestFlag>
+
+
+    </filerInfo>
+  </headerData>
+  <formData>
+    <issuerInfo>
+      <issuerCik>0001816431</issuerCik>
+      <issuerName>Quantum-Si Inc</issuerName>
+      <secFileNumber>001-39486</secFileNumber>
+      
+      
+      <nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>Hawkins Jeffrey Alan</nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>
+      <relationshipsToIssuer>
+        <relationshipToIssuer>Officer</relationshipToIssuer>
+        <relationshipToIssuer>Director</relationshipToIssuer>
+      </relationshipsToIssuer>
+    </issuerInfo>
+    <securitiesInformation>
+      <securitiesClassTitle>Class A Common Stock</securitiesClassTitle>
+      <brokerOrMarketmakerDetails>
+        <name>Morgan Stanley Smith Barney LLC</name>
+        
+      </brokerOrMarketmakerDetails>
+      <noOfUnitsSold>31202</noOfUnitsSold>
+      <aggregateMarketValue>35192.81</aggregateMarketValue>
+      <noOfUnitsOutstanding>199804914</noOfUnitsOutstanding>
+      <approxSaleDate>12/21/2026</approxSaleDate>
+      <securitiesExchangeName>NASDAQ</securitiesExchangeName>
+    </securitiesInformation>
+    <securitiesToBeSold>
+      <securitiesClassTitle>Class A Common Stock</securitiesClassTitle>
+      <acquiredDate>12/20/2026</acquiredDate>
+      <natureOfAcquisitionTransaction>Restricted Stock Unit Vesting</natureOfAcquisitionTransaction>
+      <nameOfPersonfromWhomAcquired>Quantum-Si Incorporated</nameOfPersonfromWhomAcquired>
+      <isGiftTransaction>N</isGiftTransaction>
+      <amountOfSecuritiesAcquired>59609</amountOfSecuritiesAcquired>
+      <paymentDate>12/20/2026</paymentDate>
+      <natureOfPayment>Equity compensation for services rendered</natureOfPayment>
+    </securitiesToBeSold>
+    <nothingToReportFlagOnSecuritiesSoldInPast3Months>Y</nothingToReportFlagOnSecuritiesSoldInPast3Months>
+    <remarks>Shares sold to cover tax withholding obligations in connection with the vesting of restricted stock units. The sale is mandated by the Issuers election to require the satisfaction of tax withholding obligations through a sell to cover transaction and does not represent a discretionary trade by the reporting person.</remarks>
+    <noticeSignature>
+      <noticeDate>12/23/2026</noticeDate>
+      
+    </noticeSignature>
+  </formData>
+</edgarSubmission>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>
