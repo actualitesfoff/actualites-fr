@@ -147,6 +147,10 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-24, Claude (Opus 5.6) : lettre du matin par e-mail annoncée comme disponible
+- Même branche claude/mes-societes. Le porteur du projet confirme le 24 déc. que la lettre part par e-mail : page Intelligence Pro corrigée (fonction « Disponible », offre Lecteur). Envoi non contrôlé par Claude.
+- Non modifiés ici : le formulaire de l'accueil (site/index.html, « Inscriptions en cours d'ouverture ») et la section Lettre du matin de la page Confidentialité. La version en ligne est différente et vient d'ailleurs, à récupérer dans ce dépôt avant de toucher à ces textes.
+
 ### 2026-12-23, Claude (Opus 5.6) : entonnoir en écrans et pages guide/, non publié
 - Même branche claude/mes-societes. Demande du porteur du projet : suivre de près la mécanique des entonnoirs déjà étudiés (UTUA et un second éditeur), avec nos textes, nos visuels et notre marque. /mes-societes/ passe à une question par écran (usage, marché, société), puis bilan et trois gros boutons, « Vous restez sur Actualites.fr ». Suite en deux pages par sujet, un seul bouton en bas : guide/lettre-du-matin/, guide/lire-une-declaration/, guide/intelligence-pro/ (lib/guides.mjs). Menu replié sur ces pages.
 - Remplace la version décrite plus bas : config/offre-suivi.json devient config/publicites.json (deux emplacements éteints, « haut » et « milieu », jamais sur les pages Pro).
