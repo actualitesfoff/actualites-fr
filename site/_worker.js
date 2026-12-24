@@ -11,14 +11,37 @@ export const GABARIT = { entete: '', pied: '', bandeau: '', avis: '', portraits:
 // Habille une page de l'ancien site aux couleurs du nouveau : même en-tête, même pied de page, feuille de style
 // d'harmonisation chargée après l'ancienne (qui garde la mise en page des fiches). Si un repère manque, rien n'est
 // remplacé à cet endroit.
-export function habiller(html, gabarit = GABARIT, chemin = '') {
+export function habiller(html, gabarit = GABARIT, chemin = '', registres = '') {
   if (!gabarit.entete) return html;
+  html = inserer(html, registres);
   const fiche = /^\/milliardaires\/([a-z0-9-]+)\/$/.exec(chemin)?.[1];
   const p = fiche && gabarit.portraits?.[fiche];
   return (p ? portrait(html, p) : html)
     .replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/fiches.css">\n' + (!/googletagmanager\.com|consentement\.js/i.test(html) ? '<script defer src="/assets/consentement.js"></script>\n' : '') + '</head>')
     .replace(/<header class="top">[\s\S]*?<\/header>/, gabarit.entete + (gabarit.bandeau || ''))
     .replace(/<footer class="band">[\s\S]*?<\/footer>/, gabarit.pied);
+}
+
+// Place les registres croisés de la fortune (croisements/<fiche>.txt, produits au build) avant la revue de presse, et
+// leur entrée dans le sommaire. Repère absent : la fiche reste intacte.
+export function inserer(html, registres) {
+  const repere = '<section class="bio-section" id="actualite">';
+  if (!registres || !html.includes(repere)) return html;
+  return html.replace(repere, () => registres + repere)
+    .replace('<a href="#parcours">', () => '<a href="#registres">Déclarations</a><a href="#parcours">');
+}
+
+// Fragment de la fiche demandée, ou vide (fortune sans donnée, page d'une autre rubrique, panne).
+export async function fragmentRegistres(url, env) {
+  const fiche = /^\/milliardaires\/([a-z0-9-]+)\/$/.exec(url.pathname)?.[1];
+  if (!fiche) return '';
+  try {
+    const r = await env.ASSETS.fetch(new Request(url.origin + '/croisements/' + fiche + '.txt'));
+    const t = r.status === 200 ? await r.text() : '';
+    return t.startsWith('<section class="bio-section croisement"') ? t : '';
+  } catch {
+    return '';
+  }
 }
 
 // Remplace la photo principale d'une fiche (la seule chargée en priorité) par celle de config/portraits.json.
@@ -32,7 +55,7 @@ export function portrait(html, p) {
     .replace(/^<img\b/, `<img title="${attr(p.credit)}"`));
 }
 
-export async function relire(url, request, chemin = url.pathname, recuperer = fetch, gabarit = GABARIT) {
+export async function relire(url, request, chemin = url.pathname, recuperer = fetch, gabarit = GABARIT, registres = '') {
   let r;
   try {
     r = await recuperer(ANCIEN + chemin + url.search, {
@@ -50,7 +73,7 @@ export async function relire(url, request, chemin = url.pathname, recuperer = fe
   if (request.method !== 'HEAD' && r.status === 200 && /text\/html/i.test(h.get('content-type') || '') && gabarit.entete) {
     h.delete('content-length');
     h.delete('etag');
-    return new Response(habiller(await r.text(), gabarit, chemin), { status: 200, headers: h });
+    return new Response(habiller(await r.text(), gabarit, chemin, registres), { status: 200, headers: h });
   }
   return new Response(request.method === 'HEAD' ? null : r.body, { status: r.status, statusText: r.statusText, headers: h });
 }
@@ -81,7 +104,8 @@ export default {
     // Le nouveau site d'abord ; l'ancien seulement pour ce qui n'existe pas ici.
     const local = await env.ASSETS.fetch(request);
     if (local.status !== 404) return local;
-    const ancien = await relire(url, request, url.pathname, recuperer, gabarit);
+    const registres = request.method === 'GET' ? await fragmentRegistres(url, env) : '';
+    const ancien = await relire(url, request, url.pathname, recuperer, gabarit, registres);
     return ancien && ancien.status !== 404 ? ancien : local;
   },
 };

@@ -362,6 +362,28 @@
     "derniereDeclaration": "2026-11-20",
     "relation": "director, 10 percent owner, officer: CEO"
    }
+  ],
+  "John Doerr": [
+   {
+    "cik": "0001032455",
+    "emetteurCik": "0001652044",
+    "emetteur": "Alphabet Inc.",
+    "nomSEC": "DOERR L JOHN",
+    "derniereDeclaration": "2026-12-16",
+    "relation": "director",
+    "preuve": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526500186/xslF345X06/ownership.xml"
+   }
+  ],
+  "Patrick Collison": [
+   {
+    "cik": "0002067148",
+    "emetteurCik": "0001326801",
+    "emetteur": "Meta Platforms, Inc.",
+    "nomSEC": "Collison Patrick",
+    "derniereDeclaration": "2026-11-17",
+    "relation": "director",
+    "preuve": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017704/xslF345X06/ownership.xml"
+   }
   ]
  },
  "amf": {
@@ -533,7 +555,21 @@
    "milliardaires": [
     "François Pinault & family"
    ]
+  },
+  {
+   "nom": "SpaceX",
+   "cik": "0001181412",
+   "milliardaires": [
+    "Elon Musk"
+   ]
+  },
+  {
+   "nom": "Viking",
+   "cik": "0001745201",
+   "milliardaires": [
+    "Torstein Hagen"
+   ]
   }
  ],
- "methodeGroupes": "Groupes : sociétés cotées du portefeuille suivi (config/portfolio.json), complétées des sociétés cotées associées à une fortune dans les fiches Actualites.fr (data/milliardaires-groupes.psv) ; QXO ajouté car la SEC y enregistre Brad Jacobs comme directeur général et actionnaire de plus de 10 % (page Ownership consultée le 9 décembre 2026)."
+ "methodeGroupes": "Groupes : sociétés cotées du portefeuille suivi (config/portfolio.json), complétées des sociétés cotées associées à une fortune dans les fiches Actualites.fr (data/milliardaires-groupes.psv) ; QXO ajouté car la SEC y enregistre Brad Jacobs comme directeur général et actionnaire de plus de 10 % (page Ownership consultée le 9 décembre 2026). SpaceX et Viking ajoutés le 24 décembre 2026 : émetteurs présents dans les formulaires 4 collectés, associés à ces fortunes dans data/milliardaires-groupes.psv."
 }
