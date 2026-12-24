@@ -26,6 +26,14 @@ test('Accueil statique : données du relevé, texte échappé, liens officiels s
   const visible = h.replace(/<!--[\s\S]*?-->/g, '');
   assert.ok(!visible.includes('Tower Semiconductor') && !h.includes('Relevé publié le 9 déc.'));
 });
+test('Accueil statique : première intention de vente non exécutée, en deuxième position', () => {
+  const avis = { issuer: { name: 'Avis Test' }, seller: { name: 'Vendeur', roles: ['Dirigeant'] }, value: 2e6, plan: true, executed: null, url: 'https://www.sec.gov/avis' };
+  const h = accueilStatique(html, { dirigeants: { ...d, intentions: [{ ...avis, issuer: { name: 'Déjà vendu' }, executed: { date: '2026-12-23' } }, avis] } });
+  const pills = [...h.slice(h.indexOf('id="today-list"'), h.indexOf('id="scan"')).matchAll(/class="pill (p-[a-z]+)"/g)].map(m => m[1]);
+  assert.equal(pills[1], 'p-intention');
+  assert.equal(pills.filter(p => p === 'p-intention').length, 1);
+  assert.ok(h.includes('Avis Test') && !h.includes('Déjà vendu'));
+});
 test('Accueil statique : sans donnée, page inchangée ; élément absent signalé', () => {
   assert.equal(accueilStatique(html, {}), html);
   assert.equal(remplir('<div id="a"><div>x</div>y</div><p>z</p>', 'a', 'n'), '<div id="a">n</div><p>z</p>');

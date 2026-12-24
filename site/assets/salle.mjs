@@ -259,6 +259,20 @@ function drawToday(d) {
     if (official(t.url)) { const a = el('a', 'small', eur ? 'Déclaration AMF' : 'Dépôt SEC'); a.href = t.url; a.rel = 'noopener'; a.style.marginLeft = '4px'; item.appendChild(a); }
     list.appendChild(item);
   }
+  // Plus gros avis d'intention de vente (formulaire 144) des sept derniers jours : un projet, pas une vente.
+  const avis = (d.intentions || []).find(i => !i.executed);
+  if (avis) {
+    const item = el('div', 'sig');
+    item.appendChild(el('span', 'pill p-intention', 'Intention de vente'));
+    item.appendChild(el('span', 'amt', money(avis.value, 'USD')));
+    const p = el('p');
+    p.appendChild(el('strong', '', avis.issuer?.name || 'Émetteur'));
+    p.appendChild(document.createTextNode(' · ' + (avis.seller?.name || 'Déclarant') + (avis.seller?.roles?.length ? ', ' + avis.seller.roles[0] : '') + ' · Wall Street'));
+    item.appendChild(p);
+    if (avis.plan) item.appendChild(el('span', 'flag', 'Plan 10b5-1 mentionné'));
+    if (official(avis.url)) { const a = el('a', 'small', 'Avis SEC'); a.href = avis.url; a.rel = 'noopener'; a.style.marginLeft = '4px'; item.appendChild(a); }
+    list.insertBefore(item, list.children[1] || null);
+  }
   source.textContent = `Wall Street et Paris · plus grosses opérations sur ${d.fenetreJours || 7} jours · mis à jour le ` +
     (d.generatedAt ? new Date(d.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'medium', timeStyle: 'short' }) : '');
   // Les chiffres montent jusqu'à la valeur lue (sauf si le visiteur demande moins d'animations) : la valeur finale est toujours celle des données.
