@@ -147,6 +147,12 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-24 03:20 UTC, Claude (Opus 5.6) : « Mes sociétés » en ligne
+- PR #42 fusionnée (9579184), CI réussie, site publié. Contrôlé sur https://actualites.fr en 375 px : /mes-societes/ (résultat, trois boutons), six pages /guide/, /intelligence/ (lettre par e-mail « Disponible »), aucun débordement ni erreur JavaScript. Le vrai formulaire de la lettre est toujours servi à l'accueil et l'aide à la saisie y propose gmail en premier. Aucun formulaire envoyé pendant l'essai.
+- Remplace les mentions « non publié » et « non publiée » des quatre entrées du 23 et du 24 déc. sur la branche claude/mes-societes.
+- Reste : récupérer le code actif du Worker actualites-domaine ; revoir la Confidentialité avant tout sponsor dans la lettre ; publicités éteintes (config/publicites.json) sans accord écrit et programme accepté.
+- Le porteur du projet clôt le sujet dans le projet Consommateurs.fr : pas d'autre chantier ouvert depuis ce projet.
+
 ### 2026-12-24, Claude (Opus 5.6) : lettre du matin par e-mail annoncée comme disponible
 - Même branche claude/mes-societes. Le porteur du projet confirme le 24 déc. que la lettre part par e-mail : page Intelligence Pro corrigée (fonction « Disponible », offre Lecteur). Envoi non contrôlé par Claude.
 - main du 24 déc. (PR #36 et #38) intégré à la branche. npm test : 145 réussis, 0 échec ; build réussi sur les données du 23 déc. 13:13 UTC. Droit d'écriture accordé à verityWt : branche déposée, sans PR ni publication.
