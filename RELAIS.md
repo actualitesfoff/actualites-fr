@@ -154,9 +154,9 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 - Correctif : « \\n » littéral affiché en haut de l'accueil (`scripts/build.mjs`).
 - Collecte réelle sur une copie locale de `donnees` : 272 avis lus, 0 erreur de lecture ; 169 suivis d'une cession déclarée. Build : 3937/3937 fiches atteignables. Rendu contrôlé dans Chrome (1366 et 390 px), 0 erreur JavaScript.
 - Tests exécutés : `npm test` → 145 réussis, 0 échec.
-- Déploiement constaté : non. Coûts : aucun.
+- Déploiement constaté : oui. PR #39 fusionnée (9f97cb3), CI réussie. Collecte lancée à la main (run 51478854337) : 80 avis lus, 0 erreur (plafond par passage, le reste suit). Site publié (run 51479066979) : https://actualites.fr/intentions-de-vente/ répond 200, 80 avis du 22 au 23 déc., 21 suivis d'une cession, page au plan du site ; « \n » de l'accueil disparu. AMF toujours en 503 à 01:04 UTC. Coûts : aucun.
 - Constaté sur `donnees` (23 déc. 23:49 UTC) : AMF en erreur 503, dernier succès à 16:59 UTC ; à surveiller.
-- Prochaine priorité : constater la première lecture des avis en production, puis alertes par société suivie.
+- Prochaine priorité : alertes par société suivie.
 
 ### 2026-12-24 00:45 UTC, Claude (Opus 5.6) : bandeau défilant réparé
 - PR #36 (accueil animé, photos) constatée en ligne sur actualites.fr. Défaut trouvé en production : `salle.mjs` remplace le contenu du bandeau par les derniers dépôts, ce qui supprimait la piste défilante. `assets/mouvement.mjs` la reconstruit maintenant à chaque remplacement. Second défaut corrigé : piste comprimée à la largeur de l'écran (`flex:none` ajouté), la boucle sautait en fin de course.
