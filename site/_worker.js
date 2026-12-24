@@ -73,6 +73,8 @@ export async function relire(url, request, chemin = url.pathname, recuperer = fe
   if (request.method !== 'HEAD' && r.status === 200 && /text\/html/i.test(h.get('content-type') || '') && gabarit.entete) {
     h.delete('content-length');
     h.delete('etag');
+    // Le bloc des registres change à chaque collecte horaire : l'ancien site autorisait 24 h de cache partagé.
+    if (registres) h.set('cache-control', 'public, max-age=60, s-maxage=3600');
     return new Response(habiller(await r.text(), gabarit, chemin, registres), { status: 200, headers: h });
   }
   return new Response(request.method === 'HEAD' ? null : r.body, { status: r.status, statusText: r.statusText, headers: h });
