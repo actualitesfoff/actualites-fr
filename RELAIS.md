@@ -124,7 +124,7 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 1. Bascule faite le 12 déc. (voir Journal). Reste : archivage de l'ancien dépôt par le porteur du projet ; passer
    `actions/checkout` et `actions/setup-node` en v5 (avertissement « Node.js 20 is deprecated » sur chaque run).
    Si la SEC répond 429 depuis GitHub Actions : pause courte et reprise à l'exécution suivante, comme pour GDELT.
-2. Formulaire 144 (intentions de vente à Wall Street : signal de liquidité avant la vente), puis Schedule 13D et 13G.
+2. Formulaire 144 : lu (24 déc. 2026, voir Journal). Suite : contenu des Schedule 13D et 13G.
 3. Alertes par société suivie (liste de surveillance du client), flux Atom par société : base de l'offre Pro.
 4. GDELT : si la pause reste la règle depuis GitHub Actions, passer aux fichiers bruts GDELT 2.0 (sans limite de débit).
 5. FSMA (Belgique).
@@ -146,6 +146,17 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 ```
 
 ## Journal
+
+### 2026-12-24 00:40 UTC, Claude (Opus 5.6) : lecture des intentions de vente (formulaire 144)
+- Branche claude/formulaire-144, base 2e3663e (#35). Reportée ensuite sur f3ba222 (#38).
+- Fait : `lib/form144.mjs` (lecture du XML, qualité du vendeur, plan 10b5-1, vente pour l'impôt, montants douteux), flux SEC 144 et file de lecture dans `lib/pipeline.mjs` (budget séparé, 80 par passage), page `/intentions-de-vente/`, section sur les fiches sociétés, `intentions` dans `public/dirigeants.json`, une intention réelle dans « Ce matin » sur l'accueil. Méthode, sources et Intelligence Pro mis à jour. `NOTICE144_MAX_DOCS` n'est pas relié au workflow : la valeur par défaut s'applique.
+- Règle de rattachement : formulaire 4 du même CIK déclarant et du même CIK émetteur, à partir de la date annoncée. Une tolérance de deux jours, essayée puis retirée, rattachait à tort des avis quotidiens (Broadcom, Kinetik).
+- Correctif : « \\n » littéral affiché en haut de l'accueil (`scripts/build.mjs`).
+- Collecte réelle sur une copie locale de `donnees` : 272 avis lus, 0 erreur de lecture ; 169 suivis d'une cession déclarée. Build : 3937/3937 fiches atteignables. Rendu contrôlé dans Chrome (1366 et 390 px), 0 erreur JavaScript.
+- Tests exécutés : `npm test` → 145 réussis, 0 échec.
+- Déploiement constaté : non. Coûts : aucun.
+- Constaté sur `donnees` (23 déc. 23:49 UTC) : AMF en erreur 503, dernier succès à 16:59 UTC ; à surveiller.
+- Prochaine priorité : constater la première lecture des avis en production, puis alertes par société suivie.
 
 ### 2026-12-24 00:45 UTC, Claude (Opus 5.6) : bandeau défilant réparé
 - PR #36 (accueil animé, photos) constatée en ligne sur actualites.fr. Défaut trouvé en production : `salle.mjs` remplace le contenu du bandeau par les derniers dépôts, ce qui supprimait la piste défilante. `assets/mouvement.mjs` la reconstruit maintenant à chaque remplacement. Second défaut corrigé : piste comprimée à la largeur de l'écran (`flex:none` ajouté), la boucle sautait en fin de course.

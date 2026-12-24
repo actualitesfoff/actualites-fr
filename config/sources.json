@@ -33,6 +33,16 @@
       "cost": "0 €"
     },
     {
+      "id": "sec-avis-144",
+      "name": "SEC EDGAR, avis d'intention de vente (formulaire 144, XML)",
+      "status": "active_if_identified",
+      "use": "Projets de cession annoncés : société, vendeur, montant, nombre de titres, date approximative, plan 10b5-1. Avis gardés 120 jours. Adresses, téléphones et signatures jamais lus ; proches et trusts privés non nommés.",
+      "license": "Données publiques de l'administration fédérale américaine, accès gratuit.",
+      "termsUrl": "https://www.sec.gov/os/accessing-edgar-data",
+      "limits": "Flux « Latest Filings » (type 144), puis index quotidiens ; même User-Agent et même cadence que les formulaires 4 ; 80 avis au plus par exécution (NOTICE144_MAX_DOCS, 0 pour désactiver). Un avis annonce un projet, pas une vente.",
+      "cost": "0 €"
+    },
+    {
       "id": "amf",
       "name": "AMF, base BDIF : déclarations des dirigeants (type DD)",
       "status": "active",
