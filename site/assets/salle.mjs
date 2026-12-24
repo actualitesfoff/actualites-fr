@@ -155,7 +155,7 @@ function journalItem(e) {
   const li = el('li');
   const t = Date.parse(e.at);
   const today = new Date(t).toDateString() === new Date().toDateString();
-  li.appendChild(el('time', '', today ? heure(t) : `${jourCourt(e.at.slice(0, 10))} ${heure(t)}`));
+  li.appendChild(el('time', '', today ? heure(t) : `${new Date(t).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short' })} ${heure(t)}`));
   const who = el('div', 'who');
   who.appendChild(el('span', 'srcb', e.source));
   const name = el('b', '', e.societe || 'Émetteur');
@@ -258,6 +258,20 @@ function drawToday(d) {
     if (t.plan10b5_1) item.appendChild(el('span', 'flag', 'Vente programmée (plan 10b5-1)'));
     if (official(t.url)) { const a = el('a', 'small', eur ? 'Déclaration AMF' : 'Dépôt SEC'); a.href = t.url; a.rel = 'noopener'; a.style.marginLeft = '4px'; item.appendChild(a); }
     list.appendChild(item);
+  }
+  // Plus gros avis d'intention de vente (formulaire 144) des sept derniers jours : un projet, pas une vente.
+  const avis = (d.intentions || []).find(i => !i.executed);
+  if (avis) {
+    const item = el('div', 'sig');
+    item.appendChild(el('span', 'pill p-intention', 'Intention de vente'));
+    item.appendChild(el('span', 'amt', money(avis.value, 'USD')));
+    const p = el('p');
+    p.appendChild(el('strong', '', avis.issuer?.name || 'Émetteur'));
+    p.appendChild(document.createTextNode(' · ' + (avis.seller?.name || 'Déclarant') + (avis.seller?.roles?.length ? ', ' + avis.seller.roles[0] : '') + ' · Wall Street'));
+    item.appendChild(p);
+    if (avis.plan) item.appendChild(el('span', 'flag', 'Plan 10b5-1 mentionné'));
+    if (official(avis.url)) { const a = el('a', 'small', 'Avis SEC'); a.href = avis.url; a.rel = 'noopener'; a.style.marginLeft = '4px'; item.appendChild(a); }
+    list.insertBefore(item, list.children[1] || null);
   }
   source.textContent = `Wall Street et Paris · plus grosses opérations sur ${d.fenetreJours || 7} jours · mis à jour le ` +
     (d.generatedAt ? new Date(d.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'medium', timeStyle: 'short' }) : '');

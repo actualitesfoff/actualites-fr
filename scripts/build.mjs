@@ -6,6 +6,7 @@ import { cpSync, mkdirSync, rmSync, writeFileSync, copyFileSync, readFileSync, r
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSite } from '../lib/site.mjs';
+import { accueilStatique } from '../lib/accueil-statique.mjs';
 import { entete, footer } from '../lib/gabarit.mjs';
 import { loadForbes } from '../lib/milliardaires.mjs';
 import { loadBillionaires } from '../lib/pipeline.mjs';
@@ -47,6 +48,7 @@ writeFileSync(home, html.replace('</nav>', '<a href="societes/">Sociétés</a><a
 let state = {};
 let status = null;
 let letters = [];
+let releve = {};
 let nowIso = new Date().toISOString();
 if (DATA) {
   const stateFile = path.join(DATA, 'state/records.json');
@@ -61,6 +63,10 @@ if (DATA) {
     const statusFile = path.join(DATA, 'public/status.json');
     status = existsSync(statusFile) ? json(statusFile) : null;
     nowIso = status?.lastAttempt || nowIso;
+    for (const nom of ['dirigeants', 'journal']) {
+      const f = path.join(DATA, `public/${nom}.json`);
+      if (existsSync(f)) releve[nom] = json(f);
+    }
   }
 }
 const { files, stats, discoveryHtml } = buildSite({
@@ -76,7 +82,12 @@ const { files, stats, discoveryHtml } = buildSite({
   sources: json(path.join(ROOT, 'config/sources.json')),
 });
 const anchor = '<section id="preuve">';
-const renderedHome = readFileSync(home, 'utf8');
+let renderedHome = readFileSync(home, 'utf8');
+// Avec des données, l'accueil part déjà rempli avec le dernier relevé (le navigateur le rafraîchit ensuite).
+if (releve.dirigeants || releve.journal) {
+  // La note sur les exemples de la maquette n'a plus d'objet une fois ces blocs remplis.
+  renderedHome = accueilStatique(renderedHome.replace(/<!-- Maquette v3[\s\S]*?-->\n/, ''), { ...releve, elus: JSON.parse(files['elus/index.json']), milliardaires: JSON.parse(files['milliardaires/index.json']), pages: JSON.parse(files['societes/index.json']) });
+}
 if (!renderedHome.includes(anchor)) throw new Error('Emplacement des dossiers absent');
 writeFileSync(home, renderedHome.replace(anchor, () => discoveryHtml + anchor)
   .replace('</head>', '<link rel="alternate" type="application/atom+xml" title="Analyses Actualites.fr" href="/analyses.xml">\n</head>'));
@@ -87,6 +98,7 @@ for (const [rel, content] of Object.entries(files)) {
   writeFileSync(file, content);
 }
 console.log(`Pages générées : ${stats.societes} sociétés, ${stats.dirigeants} déclarants, ${stats.lettres} lettres, ${stats.elus} opérations d’élus, ${stats.milliardaires} déclarations de milliardaires (données du ${nowIso}).`);
+console.log(`Intentions de vente : ${stats.intentions.avis} avis 144 sur 30 jours, ${stats.intentions.executes} suivis d’une cession déclarée.`);
 console.log('Maillage : '+stats.maillage.atteignables+'/'+stats.maillage.indexables+' fiches indexables atteignables depuis les annuaires ; '+stats.maillage.orphelines.length+' orphelines.');
 console.log('Site construit dans ' + path.relative(ROOT, OUT) + '/');
 

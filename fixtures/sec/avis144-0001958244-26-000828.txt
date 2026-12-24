@@ -1,0 +1,174 @@
+<SEC-DOCUMENT>0001958244-26-000828.txt : 20261223
+<SEC-HEADER>0001958244-26-000828.hdr.sgml : 20261223
+<ACCEPTANCE-DATETIME>20261223182303
+ACCESSION NUMBER:		0001958244-26-000828
+CONFORMED SUBMISSION TYPE:	144
+PUBLIC DOCUMENT COUNT:		1
+FILED AS OF DATE:		20261223
+DATE AS OF CHANGE:		20261223
+
+SUBJECT COMPANY:	
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			Liftoff Mobile, Inc.
+		CENTRAL INDEX KEY:			0001850351
+		STANDARD INDUSTRIAL CLASSIFICATION:	SERVICES-COMPUTER PROCESSING & DATA PREPARATION [7374]
+		ORGANIZATION NAME:           	06 Technology
+		EIN:				000000000
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		144
+		SEC ACT:		1933 Act
+		SEC FILE NUMBER:	001-43327
+		FILM NUMBER:		261677621
+
+
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	Booster Parent Holdings, Inc.
+		DATE OF NAME CHANGE:	20210310
+
+REPORTING-OWNER:	
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			Tutundjian Andre G.
+		CENTRAL INDEX KEY:			0002108300
+		ORGANIZATION NAME:           	
+
+	FILING VALUES:
+		FORM TYPE:		144
+
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>144
+<SEQUENCE>1
+<FILENAME>primary_doc.xml
+<TEXT>
+<XML>
+<?xml version="1.0" encoding="UTF-8"?><ns2:edgarSubmission xmlns:com="http://www.sec.gov/edgar/common" xmlns:ns2="http://www.sec.gov/edgar/ownership">
+    <ns2:headerData>
+        <ns2:submissionType>144</ns2:submissionType>
+        <ns2:filerInfo>
+            <ns2:filer>
+                <ns2:filerCredentials>
+                    <ns2:cik>0002108300</ns2:cik>
+                    <ns2:ccc>XXXXXXXX</ns2:ccc>
+                </ns2:filerCredentials>
+            </ns2:filer>
+            <ns2:liveTestFlag>LIVE</ns2:liveTestFlag>
+
+
+
+        </ns2:filerInfo>
+    </ns2:headerData>
+    <ns2:formData>
+        <ns2:issuerInfo>
+            <ns2:issuerCik>0001850351</ns2:issuerCik>
+            <ns2:issuerName>Liftoff Mobile, Inc.</ns2:issuerName>
+            <ns2:secFileNumber>001-43327</ns2:secFileNumber>
+            
+            
+            <ns2:nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>Andre Tutundjian</ns2:nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>
+            <ns2:relationshipsToIssuer>
+                <ns2:relationshipToIssuer>Officer</ns2:relationshipToIssuer>
+            </ns2:relationshipsToIssuer>
+        </ns2:issuerInfo>
+        <ns2:securitiesInformation>
+            <ns2:securitiesClassTitle>Common Stock</ns2:securitiesClassTitle>
+            <ns2:brokerOrMarketmakerDetails>
+                <ns2:name>Goldman Sachs &amp; Co. LLC</ns2:name>
+                
+            </ns2:brokerOrMarketmakerDetails>
+            <ns2:noOfUnitsSold>9108</ns2:noOfUnitsSold>
+            <ns2:aggregateMarketValue>308852.28</ns2:aggregateMarketValue>
+            <ns2:noOfUnitsOutstanding>169444265</ns2:noOfUnitsOutstanding>
+            <ns2:approxSaleDate>12/23/2026</ns2:approxSaleDate>
+            <ns2:securitiesExchangeName>NASD</ns2:securitiesExchangeName>
+        </ns2:securitiesInformation>
+        <ns2:securitiesToBeSold>
+            <ns2:securitiesClassTitle>Common Stock</ns2:securitiesClassTitle>
+            <ns2:acquiredDate>08/19/2022</ns2:acquiredDate>
+            <ns2:natureOfAcquisitionTransaction>Acquired as compensation -- Stock Options</ns2:natureOfAcquisitionTransaction>
+            <ns2:nameOfPersonfromWhomAcquired>Issuer</ns2:nameOfPersonfromWhomAcquired>
+            <ns2:isGiftTransaction>N</ns2:isGiftTransaction>
+            <ns2:amountOfSecuritiesAcquired>2319</ns2:amountOfSecuritiesAcquired>
+            <ns2:paymentDate>08/19/2022</ns2:paymentDate>
+            <ns2:natureOfPayment>Compensation -- Cashless exercise / same-day sale</ns2:natureOfPayment>
+        </ns2:securitiesToBeSold>
+        <ns2:securitiesToBeSold>
+            <ns2:securitiesClassTitle>Common Stock</ns2:securitiesClassTitle>
+            <ns2:acquiredDate>08/19/2022</ns2:acquiredDate>
+            <ns2:natureOfAcquisitionTransaction>Acquired as compensation -- Stock Options</ns2:natureOfAcquisitionTransaction>
+            <ns2:nameOfPersonfromWhomAcquired>Issuer</ns2:nameOfPersonfromWhomAcquired>
+            <ns2:isGiftTransaction>N</ns2:isGiftTransaction>
+            <ns2:amountOfSecuritiesAcquired>260</ns2:amountOfSecuritiesAcquired>
+            <ns2:paymentDate>08/19/2022</ns2:paymentDate>
+            <ns2:natureOfPayment>Compensation -- Cashless exercise / same-day sale</ns2:natureOfPayment>
+        </ns2:securitiesToBeSold>
+        <ns2:securitiesToBeSold>
+            <ns2:securitiesClassTitle>Common Stock</ns2:securitiesClassTitle>
+            <ns2:acquiredDate>10/13/2020</ns2:acquiredDate>
+            <ns2:natureOfAcquisitionTransaction>Acquired from issuer in private transaction</ns2:natureOfAcquisitionTransaction>
+            <ns2:nameOfPersonfromWhomAcquired>Issuer</ns2:nameOfPersonfromWhomAcquired>
+            <ns2:isGiftTransaction>N</ns2:isGiftTransaction>
+            <ns2:amountOfSecuritiesAcquired>6529</ns2:amountOfSecuritiesAcquired>
+            <ns2:paymentDate>10/13/2020</ns2:paymentDate>
+            <ns2:natureOfPayment>None</ns2:natureOfPayment>
+        </ns2:securitiesToBeSold>
+        <ns2:nothingToReportFlagOnSecuritiesSoldInPast3Months>N</ns2:nothingToReportFlagOnSecuritiesSoldInPast3Months>
+        <ns2:securitiesSoldInPast3Months>
+            <ns2:sellerDetails>
+                <ns2:name>Andre Tutundjian</ns2:name>
+                
+            </ns2:sellerDetails>
+            <ns2:securitiesClassTitle>Common Stock</ns2:securitiesClassTitle>
+            <ns2:saleDate>12/01/2026</ns2:saleDate>
+            <ns2:amountOfSecuritiesSold>1720</ns2:amountOfSecuritiesSold>
+            <ns2:grossProceeds>39746.62</ns2:grossProceeds>
+        </ns2:securitiesSoldInPast3Months>
+        <ns2:securitiesSoldInPast3Months>
+            <ns2:sellerDetails>
+                <ns2:name>Tutundjian-Barsamian Trust dated September 25, 2020</ns2:name>
+                
+            </ns2:sellerDetails>
+            <ns2:securitiesClassTitle>Common Stock</ns2:securitiesClassTitle>
+            <ns2:saleDate>12/01/2026</ns2:saleDate>
+            <ns2:amountOfSecuritiesSold>4366</ns2:amountOfSecuritiesSold>
+            <ns2:grossProceeds>100891.71</ns2:grossProceeds>
+        </ns2:securitiesSoldInPast3Months>
+        <ns2:securitiesSoldInPast3Months>
+            <ns2:sellerDetails>
+                <ns2:name>Andre Tutundjian</ns2:name>
+                
+            </ns2:sellerDetails>
+            <ns2:securitiesClassTitle>Common Stock</ns2:securitiesClassTitle>
+            <ns2:saleDate>12/02/2026</ns2:saleDate>
+            <ns2:amountOfSecuritiesSold>876</ns2:amountOfSecuritiesSold>
+            <ns2:grossProceeds>22820.59</ns2:grossProceeds>
+        </ns2:securitiesSoldInPast3Months>
+        <ns2:securitiesSoldInPast3Months>
+            <ns2:sellerDetails>
+                <ns2:name>Tutundjian-Barsamian Trust dated September 25, 2020</ns2:name>
+                
+            </ns2:sellerDetails>
+            <ns2:securitiesClassTitle>Common Stock</ns2:securitiesClassTitle>
+            <ns2:saleDate>12/02/2026</ns2:saleDate>
+            <ns2:amountOfSecuritiesSold>2191</ns2:amountOfSecuritiesSold>
+            <ns2:grossProceeds>57077.52</ns2:grossProceeds>
+        </ns2:securitiesSoldInPast3Months>
+        <ns2:remarks>The sales of shares set forth herein are made in connection with a selling plan dated 09/01/2026, that is intended to comply with Rule 10b5-1(c). 6,529 shares to be sold by Tutundjian-Barsamian Trust. 2,579 shares to be sold by Andre Tutundjian.</ns2:remarks>
+        <ns2:noticeSignature>
+            <ns2:noticeDate>12/23/2026</ns2:noticeDate>
+            <ns2:planAdoptionDates>
+                <ns2:planAdoptionDate>09/01/2026</ns2:planAdoptionDate>
+            </ns2:planAdoptionDates>
+            
+        </ns2:noticeSignature>
+    </ns2:formData>
+</ns2:edgarSubmission>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>

@@ -24,3 +24,13 @@ le numéro d'enregistrement `0001127602-25-001055` figure dans le document lui-m
 | `form4-tesla-2026-12-08.xml` | `https://www.sec.gov/Archives/edgar/data/1318605/000110465926135696/tm2631517-1_4seq1.xml` | Form 4, Tesla, Vaibhav Taneja (directeur financier) : exercice le 5 déc., vente le 7 déc. | `350d79b8d92da8d1cbcd1c9d5ff26f1cff51adcffc4dafc4cce296830c704008` |
 | `form4-nvidia-2026-11-19.xml` | `https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/wk-form4_1795470863.xml` | Form 4, Nvidia, Timothy S. Teter : plusieurs ventes le 19 nov. à des prix différents | `c7ee40386d6a142d3c644acc348ce994aaf1f57a1ce8207fa40e0b9148f73077` |
 | `index-form-20261204-extrait.idx` | `https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261204.idx` | Index quotidien du 4 déc. 2026 (HTTP 200, 708 656 octets) : deux lignes de provenance ajoutées, les 11 premières lignes d'origine (en-tête sur deux lignes, format constaté en déc. 2026), une ligne « 1-A », les lignes des 3 premiers dépôts « 4 », du premier « 4/A » et la première « 144 » | `969216fa7ad59e16e1da784a8c78bcdc5d92dc314dbc9a2deccc44a34841b603` |
+
+## Avis d'intention de vente, formulaire 144 (téléchargés sur sec.gov le 24 décembre 2026)
+
+Contenu réduit avant enregistrement : adresses, téléphones et signatures retirés. Le SHA-256 porte sur le fichier réduit.
+
+| Fichier | URL d'origine | Contenu | SHA-256 |
+|---|---|---|---|
+| `avis144-0001921094-26-001367.txt` | `https://www.sec.gov/Archives/edgar/data/1730168/0001921094-26-001367.txt` | Broadcom, Hock E. Tan : dirigeant et administrateur, sans plan déclaré | `6d1e0bd2316cf3e4ec15913aa4a1cbe42ffadeb3192e0555a64f18e3f407fd2c` |
+| `avis144-0001958244-26-000828.txt` | `https://www.sec.gov/Archives/edgar/data/2108300/0001958244-26-000828.txt` | Liftoff Mobile, Andre Tutundjian : espace de noms « ns2 », plan 10b5-1 du 1er sept. 2026 | `5eba3312c2faa3cc9e5ff80778fff1e074647b348d56ea405f9922dcfcbf932d` |
+| `avis144-0001505034-26-000005.txt` | `https://www.sec.gov/Archives/edgar/data/1816431/0001505034-26-000005.txt` | Quantum-Si, Jeffrey Hawkins : vente pour régler l’impôt | `c08244e3aa8123c48247f159d8041321de2bd33c34593973c0ac44cdd24a0079` |

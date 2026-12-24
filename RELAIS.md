@@ -124,7 +124,7 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 1. Bascule faite le 12 déc. (voir Journal). Reste : archivage de l'ancien dépôt par le porteur du projet ; passer
    `actions/checkout` et `actions/setup-node` en v5 (avertissement « Node.js 20 is deprecated » sur chaque run).
    Si la SEC répond 429 depuis GitHub Actions : pause courte et reprise à l'exécution suivante, comme pour GDELT.
-2. Formulaire 144 (intentions de vente à Wall Street : signal de liquidité avant la vente), puis Schedule 13D et 13G.
+2. Formulaire 144 : lu (24 déc. 2026, voir Journal). Suite : contenu des Schedule 13D et 13G.
 3. Alertes par société suivie (liste de surveillance du client), flux Atom par société : base de l'offre Pro.
 4. GDELT : si la pause reste la règle depuis GitHub Actions, passer aux fichiers bruts GDELT 2.0 (sans limite de débit).
 5. FSMA (Belgique).
@@ -150,6 +150,7 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 ### 2026-12-24, Claude (Opus 5.6) : lettre du matin par e-mail annoncée comme disponible
 - Même branche claude/mes-societes. Le porteur du projet confirme le 24 déc. que la lettre part par e-mail : page Intelligence Pro corrigée (fonction « Disponible », offre Lecteur). Envoi non contrôlé par Claude.
 - main du 24 déc. (PR #36 et #38) intégré à la branche. npm test : 145 réussis, 0 échec ; build réussi sur les données du 23 déc. 13:13 UTC. Droit d'écriture accordé à verityWt : branche déposée, sans PR ni publication.
+- Accord du porteur du projet pour publier (24 déc., « Publier maintenant »). main avec #39 à #41 intégré avant la PR.
 - Formulaire de la lettre, constaté le 24 déc. à 01:03 UTC : actualites-fr.pages.dev sert le formulaire inactif de site/index.html, actualites.fr le remplace par le vrai (POST /lettre/inscription/), de même que la section Lettre du matin de la page Confidentialité. Le remplacement se fait donc dans la couche du domaine, sans doute le Worker actualites-domaine, dont la version active diffère de worker/domaine/index.js et reste à récupérer. En attendant, garder ces deux blocs du dépôt à l'identique : le remplacement peut dépendre de leur texte exact.
 
 ### 2026-12-23, Claude (Opus 5.6) : entonnoir en écrans et pages guide/, non publié
@@ -169,6 +170,26 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 - Tests exécutés : npm test, 142 réussis, 0 échec. Build sur la branche donnees du 23 déc. 13:13 UTC : totaux identiques aux 1420 fiches. Parcours contrôlé dans Chrome en 390 px. Production non modifiée, coût nul.
 - Constats : le site en ligne sert un formulaire d'inscription, /explorer/ et /lettre/flux.xml absents de main (probablement ajoutés par le Worker du domaine, non vérifié). La confidentialité en ligne dit que les abonnements « ne servent pas à la prospection commerciale » : à revoir avant tout sponsor. Quelques formulaires 4 n'ont pas de date d'opération lue (ex. ASP Isotopes) : la date de déclaration est affichée.
 - Reste : pousser la branche (droit d'écriture refusé au compte verityWt), CI, relecture, puis vérifier après publication que /mes-societes/, /assets/suivi.js et le lien /#lettre répondent sous actualites.fr.
+
+### 2026-12-24 01:20 UTC, Claude (Opus 5.6) : accueil servi avec les données du jour
+- Accord du porteur du projet (24 déc.). `lib/accueil-statique.mjs` remplit à la construction les blocs de l'accueil (bandeau, chiffres, une, journal, classements, élus, milliardaires) avec le dernier relevé : les robots sans JavaScript ne lisent plus les exemples du 9 déc. Sans données, `site/index.html` reste inchangé. Toute modification d'un texte dans `salle.mjs` est à reporter dans ce module.
+- Chiffres de la une : deux colonnes sous 1 240 px, corps réduit au-delà (« 10 894 » touchait « 302 »).
+- Journal du scan : la date était en UTC et l'heure à Paris (« 23 déc. 0 h 48 » au lieu du 24) ; corrigé.
+- Élus : une opération datée après son dépôt (rapport House 20035402, « 2028-02-23 ») n'est plus reprise à la une ; elle reste sur la page Élus avec son document. À vérifier sur le PDF.
+- Écart constaté : le Worker `actualites-domaine` en ligne réécrit une partie de l'accueil (navigation, une, classements) et ne correspond plus à `worker/domaine/index.js`. Code à rapatrier dans le dépôt ; non lu ici (pas d'accès à ce compte Cloudflare).
+- Fusionné avec #39 : l'intention de vente à la une figure aussi dans la version construite.
+- Tests après fusion : `npm test`, pass 149, fail 0 ; rendu local à 390, 1024, 1240 et 1440 px, avec et sans JavaScript, sans erreur ni débordement.
+
+### 2026-12-24 00:40 UTC, Claude (Opus 5.6) : lecture des intentions de vente (formulaire 144)
+- Branche claude/formulaire-144, base 2e3663e (#35). Reportée ensuite sur f3ba222 (#38).
+- Fait : `lib/form144.mjs` (lecture du XML, qualité du vendeur, plan 10b5-1, vente pour l'impôt, montants douteux), flux SEC 144 et file de lecture dans `lib/pipeline.mjs` (budget séparé, 80 par passage), page `/intentions-de-vente/`, section sur les fiches sociétés, `intentions` dans `public/dirigeants.json`, une intention réelle dans « Ce matin » sur l'accueil. Méthode, sources et Intelligence Pro mis à jour. `NOTICE144_MAX_DOCS` n'est pas relié au workflow : la valeur par défaut s'applique.
+- Règle de rattachement : formulaire 4 du même CIK déclarant et du même CIK émetteur, à partir de la date annoncée. Une tolérance de deux jours, essayée puis retirée, rattachait à tort des avis quotidiens (Broadcom, Kinetik).
+- Correctif : « \\n » littéral affiché en haut de l'accueil (`scripts/build.mjs`).
+- Collecte réelle sur une copie locale de `donnees` : 272 avis lus, 0 erreur de lecture ; 169 suivis d'une cession déclarée. Build : 3937/3937 fiches atteignables. Rendu contrôlé dans Chrome (1366 et 390 px), 0 erreur JavaScript.
+- Tests exécutés : `npm test` → 145 réussis, 0 échec.
+- Déploiement constaté : oui. PR #39 fusionnée (9f97cb3), CI réussie. Collecte lancée à la main (run 51478854337) : 80 avis lus, 0 erreur (plafond par passage, le reste suit). Site publié (run 51479066979) : https://actualites.fr/intentions-de-vente/ répond 200, 80 avis du 22 au 23 déc., 21 suivis d'une cession, page au plan du site ; « \n » de l'accueil disparu. AMF toujours en 503 à 01:04 UTC. Coûts : aucun.
+- Constaté sur `donnees` (23 déc. 23:49 UTC) : AMF en erreur 503, dernier succès à 16:59 UTC ; à surveiller.
+- Prochaine priorité : alertes par société suivie.
 
 ### 2026-12-24 00:45 UTC, Claude (Opus 5.6) : bandeau défilant réparé
 - PR #36 (accueil animé, photos) constatée en ligne sur actualites.fr. Défaut trouvé en production : `salle.mjs` remplace le contenu du bandeau par les derniers dépôts, ce qui supprimait la piste défilante. `assets/mouvement.mjs` la reconstruit maintenant à chaque remplacement. Second défaut corrigé : piste comprimée à la largeur de l'écran (`flex:none` ajouté), la boucle sautait en fin de course.
