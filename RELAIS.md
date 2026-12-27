@@ -4,6 +4,14 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Webjornal, version brésilienne (27 décembre 2026, Claude)
+- Demande du porteur du projet : adapter le site au Brésil sous webjornal.com, avec mise à jour automatique. Code isolé dans webjornal/, workflow webjornal.yml, branche orpheline webjornal-site relayée par le Worker Cloudflare webjornal (offre gratuite, aucun KV). Aucun fichier du site Actualites.fr modifié, aucune requête supplémentaire à la SEC.
+- Sources : CVM (jeu VLMO, ODbL, mensuel, par organe, sans nom) et formulaires 4 déjà collectés dans donnees.
+- Tests locaux : 169/169, build réussi. Fixtures fictives, pour la logique seulement.
+- Constaté, non corrigé ici, décision du porteur attendue : le moteur traite en dollars des montants déclarés en réaux (formulaire 4 de Cosan du 14 décembre 2026, note « Amounts stated in Brazilian reais »). Un original et son rectificatif 4/A sont aussi gardés ensemble (Santander Brasil, 10 et 11 décembre).
+- Reste : relecture du portugais par un Brésilien, branchement du domaine webjornal.com.
+
+
 ## Calendrier financier documenté (20 décembre 2026, Codex)
 - PR #28 fusionnée 0f656ee, CI 124/124, déploiement 50614408158 réussi. Production /relations-fortunes/ : canonique correcte, 37 lignes et 37 liens vers le registre SEC.
 - Premier registre éditorial de dates annoncées : LVMH (janvier 2027, jour inconnu) et TotalEnergies (10 février, 23 avril, 23 juillet, 28 octobre 2027). Agendas et ISIN vérifiés sur les sites des émetteurs le 20 décembre ; sources URL dans config/calendrier-financier.json. Pas de nouvelle collecte automatique ni service externe. J−30 indicatif seulement pour dates annuelles/semestrielles exactes : 11 janvier et 23 juin 2027 pour TotalEnergies. Guide AMF et règlement UE 2024/2809 cités ; pas de réouverture présumée, aucune décision d'investissement. Dates périmées écartées, source de plus de 30 jours à revérifier, calcul désactivé et page noindex si toutes périmées. Rattachement des fiches AMF par ISIN unique, liens depuis annuaires/analyses et llms si fraîcheur suffisante.

@@ -1,0 +1,52 @@
+# Webjornal (Brésil) : pages générées deux fois par jour à partir de l'état déjà collecté (branche « donnees »)
+# et du fichier public de la CVM, publiées sur la branche orpheline « webjornal-site » que relaie le Worker
+# Cloudflare « webjornal ». N'écrit ni sur « main » ni sur « donnees » ; le site Actualites.fr n'est pas concerné.
+name: Webjornal
+
+on:
+  schedule:
+    - cron: '43 9,21 * * *'
+  push:
+    branches: [main, claude/webjornal]
+    paths: ['webjornal/**', '.github/workflows/webjornal.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: webjornal
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: node --test code/test/webjornal.test.mjs
+      - name: Données déjà collectées et version précédente
+        run: |
+          git clone -q --depth 1 -b donnees "https://github.com/${GITHUB_REPOSITORY}.git" donnees
+          mkdir saida
+          curl -fsS -o saida/dados.json "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/webjornal-site/dados.json" || { rm -f saida/dados.json; echo "Première exécution."; }
+      - name: Génération
+        run: node code/webjornal/gerar.mjs --estado donnees/state/records.json --saida saida
+      - name: Publication sur la branche webjornal-site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd saida
+          git init -q
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Webjornal du $(date -u +%Y-%m-%dT%H:%MZ)"
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push -q -f "https://github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/webjornal-site
+          echo "Publié."
