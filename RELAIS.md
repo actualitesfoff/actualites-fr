@@ -7,10 +7,18 @@ Journal (entrée la plus récente en premier).
 ## Webjornal, version brésilienne (27 décembre 2026, Claude)
 - Demande du porteur du projet : adapter le site au Brésil sous webjornal.com, avec mise à jour automatique. Code isolé dans webjornal/, workflow webjornal.yml, branche orpheline webjornal-site relayée par le Worker Cloudflare webjornal (offre gratuite, aucun KV). Aucun fichier du site Actualites.fr modifié, aucune requête supplémentaire à la SEC.
 - Sources : CVM (jeu VLMO, ODbL, mensuel, par organe, sans nom) et formulaires 4 déjà collectés dans donnees.
-- Tests locaux : 169/169, build réussi. Fixtures fictives, pour la logique seulement.
-- Constaté, non corrigé ici, décision du porteur attendue : le moteur traite en dollars des montants déclarés en réaux (formulaire 4 de Cosan du 14 décembre 2026, note « Amounts stated in Brazilian reais »). Un original et son rectificatif 4/A sont aussi gardés ensemble (Santander Brasil, 10 et 11 décembre).
+- Tests locaux : 175/175 après fusion de main, build réussi. Fixtures fictives, pour la logique seulement.
+- Devise et rectificatifs 4/A : traités dans webjornal/sec.mjs (Cosan en réaux, Santander Brasil 34 867 $ après rectification), vérifiés sur l'adresse de test le 27 décembre. Voir aussi les PR 46 et 47 pour Actualites.fr.
+- Constaté : passage du workflow Webjornal 52135897873 réussi sur la branche ; https://webjornal.thonetalexis.workers.dev répond (non indexé). Le passage planifié ne démarre qu'après fusion dans main.
 - Reste : relecture du portugais par un Brésilien, branchement du domaine webjornal.com.
 
+
+## Devise des formulaires 4 (27 décembre 2026, Claude)
+- Demande du porteur du projet : corriger les montants en réaux affichés en dollars. Cause : le formulaire 4 n'a pas de champ de devise et `currencyOf` renvoyait « USD » pour toute ligne SEC.
+- Fait : `declaredCurrency` (`lib/form4.mjs`) lit la note qui énonce la devise des montants (Cosan, « Amounts stated in Brazilian reais. » : 502 400 R$ et non dollars) et marque « devise non précisée » un titre de la Bourse de São Paulo sans note (Bradesco, BBDC4). Une conversion en dollars notée par le déclarant garde le dollar. Recalcul à chaque lecture, donc l'état stocké est corrigé sans nouvelle collecte. Devise étrangère : jamais convertie, exclue des classements par montant et des valorisations en dollars, totaux séparés par devise.
+- Contrôle sur les 6 484 lignes SEC de la branche `donnees` du 27 décembre : 3 lignes requalifiées (1 Cosan, 2 Bradesco), aucune autre. Sites construits avant et après : seules changent les fiches Cosan, Bradesco et de leurs deux déclarants, l'annuaire des sociétés, « Mes sociétés » et les scripts d'affichage.
+- Tests exécutés : `npm test` → 166 réussis, 0 échec (dont `test/devises.test.mjs`, 6 tests sur lignes réelles). Documents non relus sur sec.gov (accès refusé depuis l'environnement Claude). Production à constater après fusion.
+- Repéré, non corrigé : un formulaire rectificatif (4/A) s'ajoute à l'original au lieu de le remplacer. Montants faux encore comptés : Star Bulk 112 680 000 $ (rectifié à 56 340 $), Santander Brasil 348 674 400 $ (rectifié à 34 867 $), Farmers & Merchants Bancshares 13 065 266 $ (prix rectifié de 1 867 $ à 18,67 $).
 
 ## Calendrier financier documenté (20 décembre 2026, Codex)
 - PR #28 fusionnée 0f656ee, CI 124/124, déploiement 50614408158 réussi. Production /relations-fortunes/ : canonique correcte, 37 lignes et 37 liens vers le registre SEC.

@@ -17,9 +17,10 @@ const fetchJSON = (url, ms = 8000) => {
 };
 const donnee = name => fetchJSON(BASE + name + '?t=' + Math.floor(Date.now() / 300_000));
 
-const money = (v, cur) => (typeof v !== 'number' ? '' : (cur === 'EUR' || cur === 'USD')
+// Code ISO : symbole de la devise. Autre libellé (« devise non précisée ») : repris après le nombre, jamais omis.
+const money = (v, cur) => (typeof v !== 'number' ? '' : /^[A-Z]{3}$/.test(cur || '')
   ? new Intl.NumberFormat('fr-FR', { style: 'currency', currency: cur, notation: 'compact', maximumFractionDigits: 2 }).format(v)
-  : new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 2 }).format(v));
+  : new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 2 }).format(v) + (cur ? ' ' + cur : ''));
 const heure = ms => {
   const [h, m] = new Date(ms).toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }).split(':');
   return `${Number(h)} h${m === '00' ? '' : ' ' + m}`;

@@ -1,0 +1,781 @@
+[
+ {
+  "id": "sec4:0001292814-26-005526:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001292814-26-005526",
+  "filingDate": "2026-12-14",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1974588/000129281426005526/0001292814-26-005526-index.htm",
+  "issuer": {
+   "cik": "0001430162",
+   "name": "Cosan S.A.",
+   "ticker": "CSANY"
+  },
+  "owners": [
+   {
+    "cik": "0001974588",
+    "name": "Cordes Burkhard Otto",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "COMMON STOCK (BVMF: CSAN3)",
+  "date": "2026-12-10",
+  "code": "P",
+  "codeLabel": "Achat sur le marché ou de gré à gré",
+  "direction": "achat",
+  "acquiredDisposed": "A",
+  "shares": 160000,
+  "price": 3.14,
+  "priceIsAverage": false,
+  "value": 502400,
+  "sharesAfter": 1669000,
+  "ownership": "indirecte",
+  "ownershipNature": "DGF UBER ALLES FIM CP IE",
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Amounts stated in Brazilian reais."
+   }
+  ],
+  "firstSeen": "2026-12-15T06:53:27.980Z",
+  "lastSeen": "2026-12-15T06:53:27.980Z"
+ },
+ {
+  "id": "sec4:0001292814-26-005598:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001292814-26-005598",
+  "filingDate": "2026-12-22",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2127966/000129281426005598/0001292814-26-005598-index.htm",
+  "issuer": {
+   "cik": "0001160330",
+   "name": "BANK BRADESCO",
+   "ticker": "BBD"
+  },
+  "owners": [
+   {
+    "cik": "0002127966",
+    "name": "Ramalho Miranda Jose Augusto",
+    "roles": [
+     "Dirigeant : Executive Officer"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "Preference shares - BBDC4",
+  "date": "2026-12-21",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 28300,
+  "price": 14.16,
+  "priceIsAverage": false,
+  "value": 400728,
+  "sharesAfter": 192633,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [],
+  "notes": [],
+  "firstSeen": "2026-12-22T19:57:49.944Z",
+  "lastSeen": "2026-12-22T19:57:49.944Z"
+ },
+ {
+  "id": "sec4:0001292814-26-005598:action:1",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001292814-26-005598",
+  "filingDate": "2026-12-22",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2127966/000129281426005598/0001292814-26-005598-index.htm",
+  "issuer": {
+   "cik": "0001160330",
+   "name": "BANK BRADESCO",
+   "ticker": "BBD"
+  },
+  "owners": [
+   {
+    "cik": "0002127966",
+    "name": "Ramalho Miranda Jose Augusto",
+    "roles": [
+     "Dirigeant : Executive Officer"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 1,
+  "security": "Preference shares - BBDC4F",
+  "date": "2026-12-21",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 60,
+  "price": 14.16,
+  "priceIsAverage": false,
+  "value": 849.6,
+  "sharesAfter": 192573,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [],
+  "notes": [],
+  "firstSeen": "2026-12-22T19:57:49.944Z",
+  "lastSeen": "2026-12-22T19:57:49.944Z"
+ },
+ {
+  "id": "sec4:0001292814-26-005524:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001292814-26-005524",
+  "filingDate": "2026-12-11",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2122674/000129281426005524/0001292814-26-005524-index.htm",
+  "issuer": {
+   "cik": "0001471055",
+   "name": "Banco Santander (Brasil) S.A.",
+   "ticker": "BSBR"
+  },
+  "owners": [
+   {
+    "cik": "0002122674",
+    "name": "Ohtsuki Vitor",
+    "roles": [
+     "Dirigeant : Officer w/o Specific Desig"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "UNIT - SANB11",
+  "date": "2026-12-08",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 7200,
+  "price": 4.8427,
+  "priceIsAverage": false,
+  "value": 34867.44,
+  "sharesAfter": 83692,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Equivalent to R$ 27.77 per share. Amounts presented were converted into U.S. dollars at the exchange rate of R$ 5,7338 per U.S.$1.00 as reported by Brazilian Central Bank on December 08, 2026."
+   }
+  ],
+  "firstSeen": "2026-12-11T22:27:09.113Z",
+  "lastSeen": "2026-12-11T22:27:09.113Z"
+ },
+ {
+  "id": "sec4:0001193125-26-495020:action:2",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001193125-26-495020",
+  "filingDate": "2026-12-11",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2116109/000119312526495020/0001193125-26-495020-index.htm",
+  "issuer": {
+   "cik": "0001565025",
+   "name": "AMBEV S.A.",
+   "ticker": "ABEV"
+  },
+  "owners": [
+   {
+    "cik": "0002116109",
+    "name": "Derbli de Carvalho Joao Coelho Rua",
+    "roles": [
+     "Dirigeant : See Remarks"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 2,
+  "security": "Common Shares",
+  "date": "2026-12-08",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 231600,
+  "price": 2.8,
+  "priceIsAverage": false,
+  "value": 648480,
+  "sharesAfter": 101524,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F5"
+  ],
+  "notes": [
+   {
+    "id": "F5",
+    "text": "The price was converted from Brazilian Real (BRL) to U.S. Dollars (USD) based on the closing foreign exchange rate as of December 8, 2026 (at USD 1.00 = 5.77 BRL)."
+   }
+  ],
+  "firstSeen": "2026-12-12T02:58:04.923Z",
+  "lastSeen": "2026-12-12T02:58:04.923Z"
+ },
+ {
+  "id": "sec4:0001818599-26-000014:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001818599-26-000014",
+  "filingDate": "2026-12-18",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1818599/000181859926000014/0001818599-26-000014-index.htm",
+  "issuer": {
+   "cik": "0001791706",
+   "name": "Li Auto Inc.",
+   "ticker": "LI"
+  },
+  "owners": [
+   {
+    "cik": "0001818599",
+    "name": "Wang Xing",
+    "roles": [
+     "Administrateur",
+     "Actionnaire de plus de 10 %"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "Class A ordinary shares",
+  "date": "2026-12-16",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 1661600,
+  "price": 5.71,
+  "priceIsAverage": true,
+  "value": 9487736,
+  "sharesAfter": 84016676,
+  "ownership": "indirecte",
+  "ownershipNature": "By Zijin Global Inc.",
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "The price reported in Column 4 is a weighted average price. These shares were sold in multiple transactions at prices denominated in Hong Kong dollars ranging from HK$44.12 to HK$46.08, inclusive. The reporting person undertakes to provide to Li Auto Inc., any security holder of Li Auto Inc., or the staff of the Securities and Exchange Commission, upon request, full information regarding the numbe"
+   },
+   {
+    "id": "F2",
+    "text": "These shares are held of record by Zijin Global Inc. Zijin Global Inc. is a company incorporated in the British Virgin Islands. Zijin Global Inc. is wholly owned by Songtao Limited. The entire interest in Songtao Limited is held by a trust that was established by the reporting person (as the settlor) for the benefit of the reporting person and his family, with the trustee being TMF (Cayman) Ltd. T"
+   }
+  ],
+  "firstSeen": "2026-12-18T21:46:35.300Z",
+  "lastSeen": "2026-12-18T21:46:35.300Z"
+ },
+ {
+  "id": "sec4:0001818599-26-000014:action:1",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001818599-26-000014",
+  "filingDate": "2026-12-18",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1818599/000181859926000014/0001818599-26-000014-index.htm",
+  "issuer": {
+   "cik": "0001791706",
+   "name": "Li Auto Inc.",
+   "ticker": "LI"
+  },
+  "owners": [
+   {
+    "cik": "0001818599",
+    "name": "Wang Xing",
+    "roles": [
+     "Administrateur",
+     "Actionnaire de plus de 10 %"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 1,
+  "security": "Class A ordinary shares",
+  "date": "2026-12-17",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 1247000,
+  "price": 5.63,
+  "priceIsAverage": true,
+  "value": 7020610,
+  "sharesAfter": 82769676,
+  "ownership": "indirecte",
+  "ownershipNature": "By Zijin Global Inc.",
+  "plan10b5_1": null,
+  "noteIds": [
+   "F3",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F3",
+    "text": "The price reported in Column 4 is a weighted average price. These shares were sold in multiple transactions at prices denominated in Hong Kong dollars ranging from HK$43.68 to HK$44.44, inclusive."
+   },
+   {
+    "id": "F2",
+    "text": "These shares are held of record by Zijin Global Inc. Zijin Global Inc. is a company incorporated in the British Virgin Islands. Zijin Global Inc. is wholly owned by Songtao Limited. The entire interest in Songtao Limited is held by a trust that was established by the reporting person (as the settlor) for the benefit of the reporting person and his family, with the trustee being TMF (Cayman) Ltd. T"
+   }
+  ],
+  "firstSeen": "2026-12-18T21:46:35.300Z",
+  "lastSeen": "2026-12-18T21:46:35.300Z"
+ },
+ {
+  "id": "sec4:0001908102-26-000023:action:1",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001908102-26-000023",
+  "filingDate": "2026-12-16",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1908102/000190810226000023/0001908102-26-000023-index.htm",
+  "issuer": {
+   "cik": "0001618756",
+   "name": "Restaurant Brands International Inc.",
+   "ticker": "QSR"
+  },
+  "owners": [
+   {
+    "cik": "0001908102",
+    "name": "Fulton Duncan",
+    "roles": [
+     "Dirigeant : Chief Corporate Officer"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 1,
+  "security": "Common Shares",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 1350.7777,
+  "price": 78.9996,
+  "priceIsAverage": false,
+  "value": 106710.9,
+  "sharesAfter": 37389.5424,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Represents shares sold to cover withholding tax obligations on the settlement of the reported vesting of the Reporting Person's restricted share units."
+   },
+   {
+    "id": "F2",
+    "text": "The reported shares were sold in Canadian dollars at a price of CAD $113.8487 per share. The sale prices were converted into their U.S. dollar equivalent using the Bank of Canada daily exchange rate on the sale date."
+   }
+  ],
+  "flags": [
+   "vente_impot"
+  ],
+  "firstSeen": "2026-12-16T22:46:48.469Z",
+  "lastSeen": "2026-12-16T22:46:48.469Z"
+ },
+ {
+  "id": "sec4:0001908102-26-000023:action:3",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001908102-26-000023",
+  "filingDate": "2026-12-16",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1908102/000190810226000023/0001908102-26-000023-index.htm",
+  "issuer": {
+   "cik": "0001618756",
+   "name": "Restaurant Brands International Inc.",
+   "ticker": "QSR"
+  },
+  "owners": [
+   {
+    "cik": "0001908102",
+    "name": "Fulton Duncan",
+    "roles": [
+     "Dirigeant : Chief Corporate Officer"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 3,
+  "security": "Common Shares",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 1415.4304,
+  "price": 78.9996,
+  "priceIsAverage": false,
+  "value": 111818.44,
+  "sharesAfter": 38618.2936,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Represents shares sold to cover withholding tax obligations on the settlement of the reported vesting of the Reporting Person's restricted share units."
+   },
+   {
+    "id": "F2",
+    "text": "The reported shares were sold in Canadian dollars at a price of CAD $113.8487 per share. The sale prices were converted into their U.S. dollar equivalent using the Bank of Canada daily exchange rate on the sale date."
+   }
+  ],
+  "flags": [
+   "vente_impot"
+  ],
+  "firstSeen": "2026-12-16T22:46:48.469Z",
+  "lastSeen": "2026-12-16T22:46:48.469Z"
+ },
+ {
+  "id": "sec4:0001908102-26-000023:action:5",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001908102-26-000023",
+  "filingDate": "2026-12-16",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1908102/000190810226000023/0001908102-26-000023-index.htm",
+  "issuer": {
+   "cik": "0001618756",
+   "name": "Restaurant Brands International Inc.",
+   "ticker": "QSR"
+  },
+  "owners": [
+   {
+    "cik": "0001908102",
+    "name": "Fulton Duncan",
+    "roles": [
+     "Dirigeant : Chief Corporate Officer"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 5,
+  "security": "Common Shares",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 894.2089,
+  "price": 78.9996,
+  "priceIsAverage": false,
+  "value": 70642.15,
+  "sharesAfter": 39394.5664,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Represents shares sold to cover withholding tax obligations on the settlement of the reported vesting of the Reporting Person's restricted share units."
+   },
+   {
+    "id": "F2",
+    "text": "The reported shares were sold in Canadian dollars at a price of CAD $113.8487 per share. The sale prices were converted into their U.S. dollar equivalent using the Bank of Canada daily exchange rate on the sale date."
+   }
+  ],
+  "flags": [
+   "vente_impot"
+  ],
+  "firstSeen": "2026-12-16T22:46:48.469Z",
+  "lastSeen": "2026-12-16T22:46:48.469Z"
+ },
+ {
+  "id": "sec4:0001908102-26-000023:action:7",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001908102-26-000023",
+  "filingDate": "2026-12-16",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1908102/000190810226000023/0001908102-26-000023-index.htm",
+  "issuer": {
+   "cik": "0001618756",
+   "name": "Restaurant Brands International Inc.",
+   "ticker": "QSR"
+  },
+  "owners": [
+   {
+    "cik": "0001908102",
+    "name": "Fulton Duncan",
+    "roles": [
+     "Dirigeant : Chief Corporate Officer"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 7,
+  "security": "Common Shares",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 952.7793,
+  "price": 78.9996,
+  "priceIsAverage": false,
+  "value": 75269.18,
+  "sharesAfter": 40221.685,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Represents shares sold to cover withholding tax obligations on the settlement of the reported vesting of the Reporting Person's restricted share units."
+   },
+   {
+    "id": "F2",
+    "text": "The reported shares were sold in Canadian dollars at a price of CAD $113.8487 per share. The sale prices were converted into their U.S. dollar equivalent using the Bank of Canada daily exchange rate on the sale date."
+   }
+  ],
+  "flags": [
+   "vente_impot"
+  ],
+  "firstSeen": "2026-12-16T22:46:48.469Z",
+  "lastSeen": "2026-12-16T22:46:48.469Z"
+ },
+ {
+  "id": "sec4:0001046179-26-000883:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001046179-26-000883",
+  "filingDate": "2026-12-23",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2114024/000104617926000883/0001046179-26-000883-index.htm",
+  "issuer": {
+   "cik": "0001046179",
+   "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+   "ticker": "TSM"
+  },
+  "owners": [
+   {
+    "cik": "0002114024",
+    "name": "Yuan Lipen",
+    "roles": [
+     "Dirigeant : VP"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "Common Shares (2330.TW)",
+  "date": "2026-12-22",
+  "code": "P",
+  "codeLabel": "Achat sur le marché ou de gré à gré",
+  "direction": "achat",
+  "acquiredDisposed": "A",
+  "shares": 1000,
+  "price": 62.85,
+  "priceIsAverage": false,
+  "value": 62850,
+  "sharesAfter": 9000,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "The price per share was translated from New Taiwan dollars, NT$2,080, at the rate of NT$33.096 to US$1."
+   }
+  ],
+  "firstSeen": "2026-12-23T11:53:29.982Z",
+  "lastSeen": "2026-12-23T11:53:29.982Z"
+ },
+ {
+  "id": "sec4:0002011929-26-000012:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0002011929-26-000012",
+  "filingDate": "2026-12-22",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2011929/000201192926000012/0002011929-26-000012-index.htm",
+  "issuer": {
+   "cik": "0001386716",
+   "name": "Star Bulk Carriers Corp.",
+   "ticker": "SBLK"
+  },
+  "owners": [
+   {
+    "cik": "0002011929",
+    "name": "Karellis Nikolaos",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "Common shares, par value $0.01 per share",
+  "date": "2026-12-21",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 2000,
+  "price": 28.17,
+  "priceIsAverage": false,
+  "value": 56340,
+  "sharesAfter": 7580,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Sold share were listed on EURONEXT ATHENS, and sold at EUR 26.31 per share. Share price denominated in USD for filing purposes (pursuant to conversion rate 1 EUR= $1.0707 as of date of sale)"
+   }
+  ],
+  "firstSeen": "2026-12-22T14:13:11.346Z",
+  "lastSeen": "2026-12-22T14:13:11.346Z"
+ },
+ {
+  "id": "sec4:0002119764-26-000053:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0002119764-26-000053",
+  "filingDate": "2026-12-14",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2119764/000211976426000053/0002119764-26-000053-index.htm",
+  "issuer": {
+   "cik": "0001499849",
+   "name": "BrasilAgro - Brazilian Agricultural Real Estate Co",
+   "ticker": "LND"
+  },
+  "owners": [
+   {
+    "cik": "0002119764",
+    "name": "Elsztain Alejandro Gustavo",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "American Depositary Receipts (ADR)",
+  "date": "2026-12-14",
+  "code": "P",
+  "codeLabel": "Achat sur le marché ou de gré à gré",
+  "direction": "achat",
+  "acquiredDisposed": "A",
+  "shares": 13431,
+  "price": 2.6942,
+  "priceIsAverage": false,
+  "value": 36185.8,
+  "sharesAfter": 782461,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [],
+  "notes": [],
+  "firstSeen": "2026-12-14T22:25:29.229Z",
+  "lastSeen": "2026-12-14T22:25:29.229Z"
+ }
+]
