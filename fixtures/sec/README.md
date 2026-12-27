@@ -40,3 +40,8 @@ Contenu réduit avant enregistrement : adresses, téléphones et signatures reti
 `lignes-devises-20261227.json` : 14 lignes de `state/records.json` (branche `donnees`), telles que produites par notre
 lecteur à partir des formulaires 4, sans modification. Chaque ligne garde l'adresse du document sur sec.gov. Ce ne sont
 pas les documents XML d'origine. SHA-256 : `c201b8ea5f6b1e42fad00c865f250e5318f10e639970aa01f581cbcee57672e9`.
+
+## Lignes de la collecte pour les rectificatifs (extraites le 27 décembre 2026)
+
+`lignes-rectificatifs-20261227.json` : 22 lignes de `state/records.json` (branche `donnees`), même provenance : cinq
+formulaires 4 et leurs rectificatifs 4/A. SHA-256 : `4a4650a13e889b573039d9241bcb00a6723b6759571279de2a5f9a747bbb224d`.
