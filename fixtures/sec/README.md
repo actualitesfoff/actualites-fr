@@ -34,3 +34,9 @@ Contenu réduit avant enregistrement : adresses, téléphones et signatures reti
 | `avis144-0001921094-26-001367.txt` | `https://www.sec.gov/Archives/edgar/data/1730168/0001921094-26-001367.txt` | Broadcom, Hock E. Tan : dirigeant et administrateur, sans plan déclaré | `6d1e0bd2316cf3e4ec15913aa4a1cbe42ffadeb3192e0555a64f18e3f407fd2c` |
 | `avis144-0001958244-26-000828.txt` | `https://www.sec.gov/Archives/edgar/data/2108300/0001958244-26-000828.txt` | Liftoff Mobile, Andre Tutundjian : espace de noms « ns2 », plan 10b5-1 du 1er sept. 2026 | `5eba3312c2faa3cc9e5ff80778fff1e074647b348d56ea405f9922dcfcbf932d` |
 | `avis144-0001505034-26-000005.txt` | `https://www.sec.gov/Archives/edgar/data/1816431/0001505034-26-000005.txt` | Quantum-Si, Jeffrey Hawkins : vente pour régler l’impôt | `c08244e3aa8123c48247f159d8041321de2bd33c34593973c0ac44cdd24a0079` |
+
+## Lignes de la collecte pour la devise (extraites le 27 décembre 2026)
+
+`lignes-devises-20261227.json` : 14 lignes de `state/records.json` (branche `donnees`), telles que produites par notre
+lecteur à partir des formulaires 4, sans modification. Chaque ligne garde l'adresse du document sur sec.gov. Ce ne sont
+pas les documents XML d'origine. SHA-256 : `c201b8ea5f6b1e42fad00c865f250e5318f10e639970aa01f581cbcee57672e9`.
