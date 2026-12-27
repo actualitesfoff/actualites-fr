@@ -1,0 +1,1258 @@
+[
+ {
+  "id": "sec4:0002011929-26-000011:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0002011929-26-000011",
+  "filingDate": "2026-12-22",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2011929/000201192926000011/0002011929-26-000011-index.htm",
+  "issuer": {
+   "cik": "0001386716",
+   "name": "Star Bulk Carriers Corp.",
+   "ticker": "SBLK"
+  },
+  "owners": [
+   {
+    "cik": "0002011929",
+    "name": "Karellis Nikolaos",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "Common shares, par value $0.01 per share",
+  "date": "2026-12-21",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 2000,
+  "price": 56340,
+  "priceIsAverage": false,
+  "value": 112680000,
+  "sharesAfter": 7580,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Sold shares were listed on EURONEXT ATHENS, and sold at EUR 26.31 per share. Sale proceeds denominated in USD for filing purposes (pursuant to conversion rate 1 EUR=$1.0707 as of date of sale)"
+   }
+  ],
+  "firstSeen": "2026-12-22T13:12:00.639Z",
+  "lastSeen": "2026-12-22T13:12:00.639Z"
+ },
+ {
+  "id": "sec4:0002011929-26-000012:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0002011929-26-000012",
+  "filingDate": "2026-12-22",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2011929/000201192926000012/0002011929-26-000012-index.htm",
+  "issuer": {
+   "cik": "0001386716",
+   "name": "Star Bulk Carriers Corp.",
+   "ticker": "SBLK"
+  },
+  "owners": [
+   {
+    "cik": "0002011929",
+    "name": "Karellis Nikolaos",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "Common shares, par value $0.01 per share",
+  "date": "2026-12-21",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 2000,
+  "price": 28.17,
+  "priceIsAverage": false,
+  "value": 56340,
+  "sharesAfter": 7580,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Sold share were listed on EURONEXT ATHENS, and sold at EUR 26.31 per share. Share price denominated in USD for filing purposes (pursuant to conversion rate 1 EUR= $1.0707 as of date of sale)"
+   }
+  ],
+  "firstSeen": "2026-12-22T14:13:11.346Z",
+  "lastSeen": "2026-12-22T14:13:11.346Z"
+ },
+ {
+  "id": "sec4:0001292814-26-005498:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001292814-26-005498",
+  "filingDate": "2026-12-10",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2122674/000129281426005498/0001292814-26-005498-index.htm",
+  "issuer": {
+   "cik": "0001471055",
+   "name": "Banco Santander (Brasil) S.A.",
+   "ticker": "BSBR"
+  },
+  "owners": [
+   {
+    "cik": "0002122674",
+    "name": "Ohtsuki Vitor",
+    "roles": [
+     "Dirigeant : Officer w/o Specific Desig"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "UNIT - SANB11",
+  "date": "2026-12-08",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 7200,
+  "price": 48427,
+  "priceIsAverage": false,
+  "value": 348674400,
+  "sharesAfter": 34867,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Equivalent to R$ 27.77 per share. Amounts presented were converted into U.S. dollars at the exchange rate of R$ 5,7338 per U.S.$1.00 as reported by Brazilian Central Bank on December 08, 2026."
+   }
+  ],
+  "firstSeen": "2026-12-10T22:36:09.347Z",
+  "lastSeen": "2026-12-10T22:36:09.347Z"
+ },
+ {
+  "id": "sec4:0001292814-26-005524:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001292814-26-005524",
+  "filingDate": "2026-12-11",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/2122674/000129281426005524/0001292814-26-005524-index.htm",
+  "issuer": {
+   "cik": "0001471055",
+   "name": "Banco Santander (Brasil) S.A.",
+   "ticker": "BSBR"
+  },
+  "owners": [
+   {
+    "cik": "0002122674",
+    "name": "Ohtsuki Vitor",
+    "roles": [
+     "Dirigeant : Officer w/o Specific Desig"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "UNIT - SANB11",
+  "date": "2026-12-08",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 7200,
+  "price": 4.8427,
+  "priceIsAverage": false,
+  "value": 34867.44,
+  "sharesAfter": 83692,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Equivalent to R$ 27.77 per share. Amounts presented were converted into U.S. dollars at the exchange rate of R$ 5,7338 per U.S.$1.00 as reported by Brazilian Central Bank on December 08, 2026."
+   }
+  ],
+  "firstSeen": "2026-12-11T22:27:09.113Z",
+  "lastSeen": "2026-12-11T22:27:09.113Z"
+ },
+ {
+  "id": "sec4:0001631680-26-000002:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001631680-26-000002",
+  "filingDate": "2026-12-18",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1958843/000163168026000002/0001631680-26-000002-index.htm",
+  "issuer": {
+   "cik": "0001698022",
+   "name": "Farmers & Merchants Bancshares, Inc.",
+   "ticker": "FMFG"
+  },
+  "owners": [
+   {
+    "cik": "0001631680",
+    "name": "RENBAUM BARRY J.",
+    "roles": [
+     "Actionnaire de plus de 10 %"
+    ]
+   },
+   {
+    "cik": "0001958843",
+    "name": "RENBAUM CAROL ELLEN",
+    "roles": [
+     "Actionnaire de plus de 10 %"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "Common Stock",
+  "date": "2026-12-16",
+  "code": "P",
+  "codeLabel": "Achat sur le marché ou de gré à gré",
+  "direction": "achat",
+  "acquiredDisposed": "A",
+  "shares": 6998,
+  "price": 1867,
+  "priceIsAverage": false,
+  "value": 13065266,
+  "sharesAfter": 342429,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Date reflects that on which the dividend was credited to reporting persons account on books of issuer. The actual date that the issuer will execute the transaction is presently unknown, but historically such distributions occur within two weeks of the published payment date."
+   },
+   {
+    "id": "F2",
+    "text": "See Item 2, above."
+   }
+  ],
+  "firstSeen": "2026-12-18T19:53:51.024Z",
+  "lastSeen": "2026-12-18T19:53:51.024Z"
+ },
+ {
+  "id": "sec4:0001631680-26-000003:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001631680-26-000003",
+  "filingDate": "2026-12-18",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1698022/000163168026000003/0001631680-26-000003-index.htm",
+  "issuer": {
+   "cik": "0001698022",
+   "name": "Farmers & Merchants Bancshares, Inc.",
+   "ticker": "FMFG"
+  },
+  "owners": [
+   {
+    "cik": "0001631680",
+    "name": "RENBAUM BARRY J.",
+    "roles": [
+     "Actionnaire de plus de 10 %"
+    ]
+   },
+   {
+    "cik": "0001958843",
+    "name": "RENBAUM CAROL ELLEN",
+    "roles": [
+     "Actionnaire de plus de 10 %"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "Common Stock",
+  "date": "2026-12-16",
+  "code": "P",
+  "codeLabel": "Achat sur le marché ou de gré à gré",
+  "direction": "achat",
+  "acquiredDisposed": "A",
+  "shares": 6998,
+  "price": 18.67,
+  "priceIsAverage": false,
+  "value": 130652.66,
+  "sharesAfter": 342429,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Date reflects that recorded on books of issuer evidencing the purchase of additional shares of stock pursuant to reporting persons' participation in the company's stock reinvestment program. Historically, execution of the trade is consummated within ten days thereafter."
+   },
+   {
+    "id": "F2",
+    "text": "See footnote to Item 2."
+   }
+  ],
+  "firstSeen": "2026-12-19T04:51:08.250Z",
+  "lastSeen": "2026-12-19T04:51:08.250Z"
+ },
+ {
+  "id": "sec4:0001581760-26-000209:action:1",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001581760-26-000209",
+  "filingDate": "2026-12-09",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1932498/000158176026000209/0001581760-26-000209-index.htm",
+  "issuer": {
+   "cik": "0001581760",
+   "name": "Life360, Inc.",
+   "ticker": "LIF"
+  },
+  "owners": [
+   {
+    "cik": "0001932498",
+    "name": "Hulls Chris",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 1,
+  "security": "Common Stock",
+  "date": "2026-12-07",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 31962,
+  "price": 38.63,
+  "priceIsAverage": true,
+  "value": 1234692.06,
+  "sharesAfter": 376518,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F3",
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F3",
+    "text": "The price reported in Column 4 is the weighted average price. These shares were sold in multiple transactions at prices ranging from $38.135 to $39.11, inclusive, per share. The Reporting Person undertakes to provide to the Issuer, any securityholder of the Issuer or the Staff of the Securities and Exchange Commission, upon request, full details regarding the number of shares sold at each separate"
+   },
+   {
+    "id": "F1",
+    "text": "Includes common stock and the number of shares of common stock underlying Chess Depositary Interests (\"CDIs\") as converted on a 1:3 common stock to CDI ratio. The CDIs are traded on the Australian Securities Exchange (the \"ASX\") and are held by CHESS Depositary Nominees Pty, Limited, a subsidiary of ASX Limited, the company that operates the ASX."
+   },
+   {
+    "id": "F2",
+    "text": "Includes 104,849 restricted stock units (\"RSUs\") previously granted, each of which represents a contingent right to receive one share of the Issuer's common stock upon vesting."
+   }
+  ],
+  "firstSeen": "2026-12-09T22:07:11.051Z",
+  "lastSeen": "2026-12-09T22:07:11.051Z"
+ },
+ {
+  "id": "sec4:0001581760-26-000209:action:2",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001581760-26-000209",
+  "filingDate": "2026-12-09",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1932498/000158176026000209/0001581760-26-000209-index.htm",
+  "issuer": {
+   "cik": "0001581760",
+   "name": "Life360, Inc.",
+   "ticker": "LIF"
+  },
+  "owners": [
+   {
+    "cik": "0001932498",
+    "name": "Hulls Chris",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 2,
+  "security": "Common Stock",
+  "date": "2026-12-07",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 2007,
+  "price": 39.2,
+  "priceIsAverage": true,
+  "value": 78674.4,
+  "sharesAfter": 374511,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F4",
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F4",
+    "text": "The price reported in Column 4 is the weighted average price. These shares were sold in multiple transactions at prices ranging from $39.135 to $39.26, inclusive, per share. The Reporting Person undertakes to provide to the Issuer, any securityholder of the Issuer or the Staff of the Securities and Exchange Commission, upon request, full details regarding the number of shares sold at each separate"
+   },
+   {
+    "id": "F1",
+    "text": "Includes common stock and the number of shares of common stock underlying Chess Depositary Interests (\"CDIs\") as converted on a 1:3 common stock to CDI ratio. The CDIs are traded on the Australian Securities Exchange (the \"ASX\") and are held by CHESS Depositary Nominees Pty, Limited, a subsidiary of ASX Limited, the company that operates the ASX."
+   },
+   {
+    "id": "F2",
+    "text": "Includes 104,849 restricted stock units (\"RSUs\") previously granted, each of which represents a contingent right to receive one share of the Issuer's common stock upon vesting."
+   }
+  ],
+  "firstSeen": "2026-12-09T22:07:11.051Z",
+  "lastSeen": "2026-12-09T22:07:11.051Z"
+ },
+ {
+  "id": "sec4:0001581760-26-000209:action:3",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001581760-26-000209",
+  "filingDate": "2026-12-09",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1932498/000158176026000209/0001581760-26-000209-index.htm",
+  "issuer": {
+   "cik": "0001581760",
+   "name": "Life360, Inc.",
+   "ticker": "LIF"
+  },
+  "owners": [
+   {
+    "cik": "0001932498",
+    "name": "Hulls Chris",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 3,
+  "security": "Common Stock",
+  "date": "2026-12-08",
+  "code": "P",
+  "codeLabel": "Achat sur le marché ou de gré à gré",
+  "direction": "achat",
+  "acquiredDisposed": "A",
+  "shares": 66031,
+  "price": 2.53,
+  "priceIsAverage": false,
+  "value": 167058.43,
+  "sharesAfter": 440542,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "Includes common stock and the number of shares of common stock underlying Chess Depositary Interests (\"CDIs\") as converted on a 1:3 common stock to CDI ratio. The CDIs are traded on the Australian Securities Exchange (the \"ASX\") and are held by CHESS Depositary Nominees Pty, Limited, a subsidiary of ASX Limited, the company that operates the ASX."
+   },
+   {
+    "id": "F2",
+    "text": "Includes 104,849 restricted stock units (\"RSUs\") previously granted, each of which represents a contingent right to receive one share of the Issuer's common stock upon vesting."
+   }
+  ],
+  "firstSeen": "2026-12-09T22:07:11.051Z",
+  "lastSeen": "2026-12-09T22:07:11.051Z"
+ },
+ {
+  "id": "sec4:0001581760-26-000209:action:4",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001581760-26-000209",
+  "filingDate": "2026-12-09",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1932498/000158176026000209/0001581760-26-000209-index.htm",
+  "issuer": {
+   "cik": "0001581760",
+   "name": "Life360, Inc.",
+   "ticker": "LIF"
+  },
+  "owners": [
+   {
+    "cik": "0001932498",
+    "name": "Hulls Chris",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 4,
+  "security": "Common Stock",
+  "date": "2026-12-08",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 66031,
+  "price": 38.56,
+  "priceIsAverage": true,
+  "value": 2546155.36,
+  "sharesAfter": 374511,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F5",
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F5",
+    "text": "The price reported in Column 4 is the weighted average price. These shares were sold in multiple transactions at prices ranging from $38.385 to $38.97, inclusive, per share. The Reporting Person undertakes to provide to the Issuer, any securityholder of the Issuer or the Staff of the Securities and Exchange Commission, upon request, full details regarding the number of shares sold at each separate"
+   },
+   {
+    "id": "F1",
+    "text": "Includes common stock and the number of shares of common stock underlying Chess Depositary Interests (\"CDIs\") as converted on a 1:3 common stock to CDI ratio. The CDIs are traded on the Australian Securities Exchange (the \"ASX\") and are held by CHESS Depositary Nominees Pty, Limited, a subsidiary of ASX Limited, the company that operates the ASX."
+   },
+   {
+    "id": "F2",
+    "text": "Includes 104,849 restricted stock units (\"RSUs\") previously granted, each of which represents a contingent right to receive one share of the Issuer's common stock upon vesting."
+   }
+  ],
+  "firstSeen": "2026-12-09T22:07:11.051Z",
+  "lastSeen": "2026-12-09T22:07:11.051Z"
+ },
+ {
+  "id": "sec4:0001581760-26-000213:action:1",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001581760-26-000213",
+  "filingDate": "2026-12-15",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1932498/000158176026000213/0001581760-26-000213-index.htm",
+  "issuer": {
+   "cik": "0001581760",
+   "name": "Life360, Inc.",
+   "ticker": "LIF"
+  },
+  "owners": [
+   {
+    "cik": "0001932498",
+    "name": "Hulls Chris",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 1,
+  "security": "Common Stock",
+  "date": "2026-12-07",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 31962,
+  "price": 38.63,
+  "priceIsAverage": true,
+  "value": 1234692.06,
+  "sharesAfter": 376518,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F3",
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F3",
+    "text": "The price reported in Column 4 is the weighted average price. These shares were sold in multiple transactions at prices ranging from $38.135 to $39.11, inclusive, per share. The Reporting Person undertakes to provide to the Issuer, any securityholder of the Issuer or the Staff of the Securities and Exchange Commission, upon request, full details regarding the number of shares sold at each separate"
+   },
+   {
+    "id": "F1",
+    "text": "Includes common stock and the number of shares of common stock underlying Chess Depositary Interests (\"CDIs\") as converted on a 1:3 common stock to CDI ratio. The CDIs are traded on the Australian Securities Exchange (the \"ASX\") and are held by CHESS Depositary Nominees Pty, Limited, a subsidiary of ASX Limited, the company that operates the ASX."
+   },
+   {
+    "id": "F2",
+    "text": "Includes 104,849 restricted stock units (\"RSUs\") previously granted, each of which represents a contingent right to receive one share of the Issuer's common stock upon vesting."
+   }
+  ],
+  "firstSeen": "2026-12-16T00:25:09.195Z",
+  "lastSeen": "2026-12-16T00:25:09.195Z"
+ },
+ {
+  "id": "sec4:0001581760-26-000213:action:2",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001581760-26-000213",
+  "filingDate": "2026-12-15",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1932498/000158176026000213/0001581760-26-000213-index.htm",
+  "issuer": {
+   "cik": "0001581760",
+   "name": "Life360, Inc.",
+   "ticker": "LIF"
+  },
+  "owners": [
+   {
+    "cik": "0001932498",
+    "name": "Hulls Chris",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 2,
+  "security": "Common Stock",
+  "date": "2026-12-07",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 2007,
+  "price": 39.2,
+  "priceIsAverage": true,
+  "value": 78674.4,
+  "sharesAfter": 374511,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F4",
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F4",
+    "text": "The price reported in Column 4 is the weighted average price. These shares were sold in multiple transactions at prices ranging from $39.135 to $39.26, inclusive, per share. The Reporting Person undertakes to provide to the Issuer, any securityholder of the Issuer or the Staff of the Securities and Exchange Commission, upon request, full details regarding the number of shares sold at each separate"
+   },
+   {
+    "id": "F1",
+    "text": "Includes common stock and the number of shares of common stock underlying Chess Depositary Interests (\"CDIs\") as converted on a 1:3 common stock to CDI ratio. The CDIs are traded on the Australian Securities Exchange (the \"ASX\") and are held by CHESS Depositary Nominees Pty, Limited, a subsidiary of ASX Limited, the company that operates the ASX."
+   },
+   {
+    "id": "F2",
+    "text": "Includes 104,849 restricted stock units (\"RSUs\") previously granted, each of which represents a contingent right to receive one share of the Issuer's common stock upon vesting."
+   }
+  ],
+  "firstSeen": "2026-12-16T00:25:09.195Z",
+  "lastSeen": "2026-12-16T00:25:09.195Z"
+ },
+ {
+  "id": "sec4:0001581760-26-000213:action:4",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001581760-26-000213",
+  "filingDate": "2026-12-15",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1932498/000158176026000213/0001581760-26-000213-index.htm",
+  "issuer": {
+   "cik": "0001581760",
+   "name": "Life360, Inc.",
+   "ticker": "LIF"
+  },
+  "owners": [
+   {
+    "cik": "0001932498",
+    "name": "Hulls Chris",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 4,
+  "security": "Common Stock",
+  "date": "2026-12-08",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 66031,
+  "price": 38.56,
+  "priceIsAverage": true,
+  "value": 2546155.36,
+  "sharesAfter": 374511,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F5",
+   "F1",
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F5",
+    "text": "The price reported in Column 4 is the weighted average price. These shares were sold in multiple transactions at prices ranging from $38.385 to $38.97, inclusive, per share. The Reporting Person undertakes to provide to the Issuer, any securityholder of the Issuer or the Staff of the Securities and Exchange Commission, upon request, full details regarding the number of shares sold at each separate"
+   },
+   {
+    "id": "F1",
+    "text": "Includes common stock and the number of shares of common stock underlying Chess Depositary Interests (\"CDIs\") as converted on a 1:3 common stock to CDI ratio. The CDIs are traded on the Australian Securities Exchange (the \"ASX\") and are held by CHESS Depositary Nominees Pty, Limited, a subsidiary of ASX Limited, the company that operates the ASX."
+   },
+   {
+    "id": "F2",
+    "text": "Includes 104,849 restricted stock units (\"RSUs\") previously granted, each of which represents a contingent right to receive one share of the Issuer's common stock upon vesting."
+   }
+  ],
+  "firstSeen": "2026-12-16T00:25:09.195Z",
+  "lastSeen": "2026-12-16T00:25:09.195Z"
+ },
+ {
+  "id": "sec4:0001628280-26-080052:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001628280-26-080052",
+  "filingDate": "2026-12-17",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1205405/000162828026080052/0001628280-26-080052-index.htm",
+  "issuer": {
+   "cik": "0000868780",
+   "name": "Dorman Products, Inc.",
+   "ticker": "DORM"
+  },
+  "owners": [
+   {
+    "cik": "0001205405",
+    "name": "BERMAN STEVEN L",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "Common Stock",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 1739,
+  "price": 126.6342,
+  "priceIsAverage": false,
+  "value": 220216.87,
+  "sharesAfter": 758812,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [],
+  "notes": [],
+  "firstSeen": "2026-12-18T04:57:21.123Z",
+  "lastSeen": "2026-12-18T04:57:21.123Z"
+ },
+ {
+  "id": "sec4:0001628280-26-080052:action:1",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001628280-26-080052",
+  "filingDate": "2026-12-17",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1205405/000162828026080052/0001628280-26-080052-index.htm",
+  "issuer": {
+   "cik": "0000868780",
+   "name": "Dorman Products, Inc.",
+   "ticker": "DORM"
+  },
+  "owners": [
+   {
+    "cik": "0001205405",
+    "name": "BERMAN STEVEN L",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 1,
+  "security": "Common Stock",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 256,
+  "price": 130.2636,
+  "priceIsAverage": false,
+  "value": 33347.48,
+  "sharesAfter": 758556,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [],
+  "notes": [],
+  "firstSeen": "2026-12-18T04:57:21.123Z",
+  "lastSeen": "2026-12-18T04:57:21.123Z"
+ },
+ {
+  "id": "sec4:0001628280-26-080052:action:2",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4",
+  "accession": "0001628280-26-080052",
+  "filingDate": "2026-12-17",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1205405/000162828026080052/0001628280-26-080052-index.htm",
+  "issuer": {
+   "cik": "0000868780",
+   "name": "Dorman Products, Inc.",
+   "ticker": "DORM"
+  },
+  "owners": [
+   {
+    "cik": "0001205405",
+    "name": "BERMAN STEVEN L",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 2,
+  "security": "Common Stock",
+  "date": "2026-12-16",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 896,
+  "price": 125.1602,
+  "priceIsAverage": false,
+  "value": 112143.54,
+  "sharesAfter": 757660,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [],
+  "notes": [],
+  "firstSeen": "2026-12-18T04:57:21.123Z",
+  "lastSeen": "2026-12-18T04:57:21.123Z"
+ },
+ {
+  "id": "sec4:0001628280-26-080759:action:0",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001628280-26-080759",
+  "filingDate": "2026-12-21",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1205405/000162828026080759/0001628280-26-080759-index.htm",
+  "issuer": {
+   "cik": "0000868780",
+   "name": "Dorman Products, Inc.",
+   "ticker": "DORM"
+  },
+  "owners": [
+   {
+    "cik": "0001205405",
+    "name": "BERMAN STEVEN L",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 0,
+  "security": "Common Stock",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 708,
+  "price": 125.6239,
+  "priceIsAverage": true,
+  "value": 88941.72,
+  "sharesAfter": 759843,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F1"
+  ],
+  "notes": [
+   {
+    "id": "F1",
+    "text": "The price reported in Column 4 is a weighted average price. These shares were sold in multiple transactions at prices ranging from $125.05 through $126.0385. The reporting person undertakes to provide to Dorman Products, Inc., any security holder of Dorman Products, Inc. or the Staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at ea"
+   }
+  ],
+  "firstSeen": "2026-12-22T02:14:49.415Z",
+  "lastSeen": "2026-12-22T02:14:49.415Z"
+ },
+ {
+  "id": "sec4:0001628280-26-080759:action:1",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001628280-26-080759",
+  "filingDate": "2026-12-21",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1205405/000162828026080759/0001628280-26-080759-index.htm",
+  "issuer": {
+   "cik": "0000868780",
+   "name": "Dorman Products, Inc.",
+   "ticker": "DORM"
+  },
+  "owners": [
+   {
+    "cik": "0001205405",
+    "name": "BERMAN STEVEN L",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 1,
+  "security": "Common Stock",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 578,
+  "price": 126.6767,
+  "priceIsAverage": true,
+  "value": 73219.13,
+  "sharesAfter": 759265,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F2"
+  ],
+  "notes": [
+   {
+    "id": "F2",
+    "text": "The price reported in Column 4 is a weighted average price. These shares were sold in multiple transactions at prices ranging from $126.0675 through $127.0311. The reporting person undertakes to provide to Dorman Products, Inc., any security holder of Dorman Products, Inc. or the Staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at "
+   }
+  ],
+  "firstSeen": "2026-12-22T02:14:49.415Z",
+  "lastSeen": "2026-12-22T02:14:49.415Z"
+ },
+ {
+  "id": "sec4:0001628280-26-080759:action:2",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001628280-26-080759",
+  "filingDate": "2026-12-21",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1205405/000162828026080759/0001628280-26-080759-index.htm",
+  "issuer": {
+   "cik": "0000868780",
+   "name": "Dorman Products, Inc.",
+   "ticker": "DORM"
+  },
+  "owners": [
+   {
+    "cik": "0001205405",
+    "name": "BERMAN STEVEN L",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 2,
+  "security": "Common Stock",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 163,
+  "price": 127.6288,
+  "priceIsAverage": true,
+  "value": 20803.49,
+  "sharesAfter": 759102,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F3"
+  ],
+  "notes": [
+   {
+    "id": "F3",
+    "text": "The price reported in Column 4 is a weighted average price. These shares were sold in multiple transactions at prices ranging from $127.09 through $127.735. The reporting person undertakes to provide to Dorman Products, Inc., any security holder of Dorman Products, Inc. or the Staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at eac"
+   }
+  ],
+  "firstSeen": "2026-12-22T02:14:49.415Z",
+  "lastSeen": "2026-12-22T02:14:49.415Z"
+ },
+ {
+  "id": "sec4:0001628280-26-080759:action:3",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001628280-26-080759",
+  "filingDate": "2026-12-21",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1205405/000162828026080759/0001628280-26-080759-index.htm",
+  "issuer": {
+   "cik": "0000868780",
+   "name": "Dorman Products, Inc.",
+   "ticker": "DORM"
+  },
+  "owners": [
+   {
+    "cik": "0001205405",
+    "name": "BERMAN STEVEN L",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 3,
+  "security": "Common Stock",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 290,
+  "price": 128.4575,
+  "priceIsAverage": true,
+  "value": 37252.68,
+  "sharesAfter": 758812,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F4"
+  ],
+  "notes": [
+   {
+    "id": "F4",
+    "text": "The price reported in Column 4 is a weighted average price. These shares were sold in multiple transactions at prices ranging from $128.24 through $128.61. The reporting person undertakes to provide to Dorman Products, Inc., any security holder of Dorman Products, Inc. or the Staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each"
+   }
+  ],
+  "firstSeen": "2026-12-22T02:14:49.415Z",
+  "lastSeen": "2026-12-22T02:14:49.415Z"
+ },
+ {
+  "id": "sec4:0001628280-26-080759:action:4",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001628280-26-080759",
+  "filingDate": "2026-12-21",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1205405/000162828026080759/0001628280-26-080759-index.htm",
+  "issuer": {
+   "cik": "0000868780",
+   "name": "Dorman Products, Inc.",
+   "ticker": "DORM"
+  },
+  "owners": [
+   {
+    "cik": "0001205405",
+    "name": "BERMAN STEVEN L",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 4,
+  "security": "Common Stock",
+  "date": "2026-12-15",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 256,
+  "price": 130.2636,
+  "priceIsAverage": true,
+  "value": 33347.48,
+  "sharesAfter": 758556,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F5"
+  ],
+  "notes": [
+   {
+    "id": "F5",
+    "text": "The price reported in Column 4 is a weighted average price. These shares were sold in multiple transactions at prices ranging from $130.00 through $131.00. The reporting person undertakes to provide to Dorman Products, Inc., any security holder of Dorman Products, Inc. or the Staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each"
+   }
+  ],
+  "firstSeen": "2026-12-22T02:14:49.415Z",
+  "lastSeen": "2026-12-22T02:14:49.415Z"
+ },
+ {
+  "id": "sec4:0001628280-26-080759:action:5",
+  "source": "sec",
+  "kind": "insider",
+  "status": "official_filing",
+  "scope": "marche",
+  "companies": [],
+  "form": "4/A",
+  "accession": "0001628280-26-080759",
+  "filingDate": "2026-12-21",
+  "acceptedAt": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1205405/000162828026080759/0001628280-26-080759-index.htm",
+  "issuer": {
+   "cik": "0000868780",
+   "name": "Dorman Products, Inc.",
+   "ticker": "DORM"
+  },
+  "owners": [
+   {
+    "cik": "0001205405",
+    "name": "BERMAN STEVEN L",
+    "roles": [
+     "Administrateur"
+    ]
+   }
+  ],
+  "table": "action",
+  "index": 5,
+  "security": "Common Stock",
+  "date": "2026-12-16",
+  "code": "S",
+  "codeLabel": "Vente sur le marché ou de gré à gré",
+  "direction": "vente",
+  "acquiredDisposed": "D",
+  "shares": 896,
+  "price": 125.1602,
+  "priceIsAverage": true,
+  "value": 112143.54,
+  "sharesAfter": 757660,
+  "ownership": "directe",
+  "ownershipNature": null,
+  "plan10b5_1": null,
+  "noteIds": [
+   "F6"
+  ],
+  "notes": [
+   {
+    "id": "F6",
+    "text": "The price reported in Column 4 is a weighted average price. These shares were sold in multiple transactions at prices ranging from $125.00 through $125.56. The reporting person undertakes to provide to Dorman Products, Inc., any security holder of Dorman Products, Inc. or the Staff of the Securities and Exchange Commission, upon request, full information regarding the number of shares sold at each"
+   }
+  ],
+  "firstSeen": "2026-12-22T02:14:49.415Z",
+  "lastSeen": "2026-12-22T02:14:49.415Z"
+ }
+]
