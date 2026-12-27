@@ -4,12 +4,18 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Formulaires 4 rectifiés (27 décembre 2026, Claude)
+- Constat : un 4/A s'ajoutait à la déclaration d'origine. L'accueil affichait une vente Star Bulk de 112,68 M$, rectifiée par le déclarant à 56 340 $ ; Santander Brasil 348 674 400 $ (34 867 $ rectifiés) ; Farmers & Merchants Bancshares 13 065 266 $ (prix de 18,67 $ et non 1 867 $).
+- Fait : `sansRemplacees` (`lib/form4.mjs`), appliqué aux pages, aux classements et à la lettre. Une ligne rectifiée remplace une seule ligne antérieure de même émetteur, déclarant, tableau, code, date, titre et quantité. L'état collecté garde tout. Le journal garde l'entrée d'origine sans son montant.
+- Contrôle sur les 6 819 lignes de la branche `donnees` : 14 lignes d'origine retirées, dans 11 sociétés.
+- Limites : quantité ou date rectifiée (Dorman, Amneal, BrasilAgro, Orion180) : aucun rapprochement deviné, les deux déclarations restent comptées. Les lettres déjà arrêtées ne sont pas réécrites : celle du 23 décembre garde Star Bulk à 112,68 M$, celle du 11 décembre Santander Brasil.
+- Tests exécutés : `npm test` → 172 réussis, 0 échec (dont `test/rectificatifs.test.mjs`, 6 tests). Mise en ligne en attente de l'accord du porteur du projet.
+
 ## Devise des formulaires 4 (27 décembre 2026, Claude)
 - Demande du porteur du projet : corriger les montants en réaux affichés en dollars. Cause : le formulaire 4 n'a pas de champ de devise et `currencyOf` renvoyait « USD » pour toute ligne SEC.
 - Fait : `declaredCurrency` (`lib/form4.mjs`) lit la note qui énonce la devise des montants (Cosan, « Amounts stated in Brazilian reais. » : 502 400 R$ et non dollars) et marque « devise non précisée » un titre de la Bourse de São Paulo sans note (Bradesco, BBDC4). Une conversion en dollars notée par le déclarant garde le dollar. Recalcul à chaque lecture, donc l'état stocké est corrigé sans nouvelle collecte. Devise étrangère : jamais convertie, exclue des classements par montant et des valorisations en dollars, totaux séparés par devise.
 - Contrôle sur les 6 484 lignes SEC de la branche `donnees` du 27 décembre : 3 lignes requalifiées (1 Cosan, 2 Bradesco), aucune autre. Sites construits avant et après : seules changent les fiches Cosan, Bradesco et de leurs deux déclarants, l'annuaire des sociétés, « Mes sociétés » et les scripts d'affichage.
-- Tests exécutés : `npm test` → 166 réussis, 0 échec (dont `test/devises.test.mjs`, 6 tests sur lignes réelles). Documents non relus sur sec.gov (accès refusé depuis l'environnement Claude). Production à constater après fusion.
-- Repéré, non corrigé : un formulaire rectificatif (4/A) s'ajoute à l'original au lieu de le remplacer. Montants faux encore comptés : Star Bulk 112 680 000 $ (rectifié à 56 340 $), Santander Brasil 348 674 400 $ (rectifié à 34 867 $), Farmers & Merchants Bancshares 13 065 266 $ (prix rectifié de 1 867 $ à 18,67 $).
+- Tests exécutés : `npm test` → 166 réussis, 0 échec (dont `test/devises.test.mjs`, 6 tests sur lignes réelles). Documents non relus sur sec.gov (accès refusé depuis l'environnement Claude). PR #46 fusionnée `39de8d8`, CI verte ; production à constater.
 
 ## Calendrier financier documenté (20 décembre 2026, Codex)
 - PR #28 fusionnée 0f656ee, CI 124/124, déploiement 50614408158 réussi. Production /relations-fortunes/ : canonique correcte, 37 lignes et 37 liens vers le registre SEC.
