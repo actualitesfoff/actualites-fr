@@ -1,93 +1,180 @@
-// Páginas estáticas do Webjornal (português do Brasil).
+// Pages statiques du Webjornal (portugais du Brésil).
+import { GUIDES } from './guias.mjs';
+import { icon, wave } from './icones.mjs';
+import { SITE, balance, cards, cover, layout, netCell, section, table, tradeList } from './base.mjs';
+import { capital, day, esc, fullDay, json, lower, money, monthName, monthYear, num, reais } from './formatos.mjs';
 import { of, slug, subject } from './nomes.mjs';
 
-export const SITE = 'https://webjornal.com';
-const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
-export const num = (v, d = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
-export const monthName = m => MONTHS[Number(m.slice(5)) - 1];
-const day = d => d.slice(8, 10) + '/' + d.slice(5, 7);
-const fullDay = d => day(d) + '/' + d.slice(0, 4);
-export function money(v) {
-  for (const [unit, one, many] of [[1e9, 'bilhão', 'bilhões'], [1e6, 'milhão', 'milhões']]) {
-    if (v >= unit * 0.99995) return `${num(v / unit, 1)} ${Number((v / unit).toFixed(1)) < 2 ? one : many}`;
-  }
-  return v >= 1000 ? num(v / 1000) + ' mil' : num(v, 2);
+export { SITE } from './base.mjs';
+export { esc, money, monthName, num } from './formatos.mjs';
+
+export const BODIES = {
+  Controlador: ['controladores', 'Controladores', 'Acionistas que comandam a companhia e pessoas ligadas a eles.'],
+  'Conselho de Administração': ['conselheiros', 'Conselheiros', 'Membros do conselho de administração e pessoas ligadas a eles.'],
+  Diretor: ['diretores', 'Diretores', 'Membros da diretoria e pessoas ligadas a eles.'],
+};
+const plural = body => BODIES[body]?.[1] || (body === 'Conselho Fiscal' ? 'Conselho fiscal' : body === 'Órgão Estatutário' ? 'Outros órgãos estatutários' : body);
+const total = (list, k) => list.reduce((t, g) => t + g[k], 0);
+const sum = list => ({ bought: total(list, 'bought'), sold: total(list, 'sold'), net: total(list, 'net'), count: list.reduce((t, g) => t + g.ops.length, 0) });
+const by = (list, key) => { const m = new Map(); for (const g of list) { const k = key(g); if (!m.has(k)) m.set(k, []); m.get(k).push(g); } return m; };
+const companyURL = g => '/empresa/' + g.id;
+const companyLink = g => `<a href="${companyURL(g)}">${esc(g.short)}</a>`;
+const ops = n => `${num(n)} ${n > 1 ? 'operações' : 'operação'}`;
+const doubtful = list => list.some(g => g.ops.some(o => o.suspect || !o.value));
+const NOTE = '<p class="nota">Compras e vendas de ações e units da própria companhia declaradas à CVM. As vendas incluem ofertas públicas. Preços muito fora do padrão ficam em verificação e fora dos totais.</p>';
+const tickers = c => c.tickers?.length ? ` (${c.tickers.join(', ')})` : '';
+// Phrase courte sur le solde d'un ensemble d'opérations.
+const verb = s => s.bought && s.sold ? `compraram ${reais(s.bought)} e venderam ${reais(s.sold)}` : s.bought ? `compraram ${reais(s.bought)}` : s.sold ? `venderam ${reais(s.sold)}` : 'declararam operações sem valor informado';
+
+// Classement d'une liste par société : solde, achats, ventes.
+function ranking(list) {
+  return [...by(list, g => g.id).values()].map(l => ({ id: l[0].id, short: l[0].short, ...sum(l), doubtful: doubtful(l) })).sort((a, b) => Math.abs(b.net) - Math.abs(a.net) || b.count - a.count);
 }
-const reais = v => 'R$\u00a0' + money(v);
-const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
+const rankTable = rows => table(['Empresa', 'Saldo', 'Compras', 'Vendas', 'Operações'], rows.map(r => [companyLink(r), netCell(r.net) + (r.doubtful ? ' <abbr title="Há operações sem valor informado ou com preço em verificação">*</abbr>' : ''), r.bought ? reais(r.bought) : '0', r.sold ? reais(r.sold) : '0', num(r.count)]))
+  + (rows.some(r => r.doubtful) ? '<p class="nota">* Há operações sem valor informado ou com preço em verificação.</p>' : '');
+const podium = (rows, sign) => {
+  const list = rows.filter(r => Math.sign(r.net) === sign).slice(0, 5), max = Math.max(...list.map(r => Math.abs(r.net)), 1);
+  return `<ol class="podio ${sign > 0 ? 'b' : 'v'}">${list.map(r => `<li><a href="${companyURL(r)}"><span>${esc(r.short)}</span><b>${reais(Math.abs(r.net))}</b><i class="w${Math.max(2, Math.round(Math.abs(r.net) / max * 100))}"></i></a></li>`).join('') || '<li>Nenhum saldo neste sentido.</li>'}</ol>`;
+};
+const duel = rows => `<div class="duelo"><div><h3>${icon('compra')} Mais compraram</h3>${podium(rows, 1)}</div><div><h3>${icon('venda')} Mais venderam</h3>${podium(rows, -1)}</div></div>`;
+const guideCards = ids => cards(GUIDES.filter(g => ids.includes(g.id)).map(g => ({ url: '/guia/' + g.id, icon: g.icon, name: g.title })));
 
-function layout({ path, title, description, body, top = '' }) {
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${SITE}${path}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:locale" content="pt_BR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd21f'/%3E%3Cpath d='M5 9l5 15 6-12 6 12 5-15' fill='none' stroke='%2310183f' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/estilo.css"></head><body>
-<div class="top band"><div class="in"><header><a class="logo" href="/">webjornal</a><nav><a href="/#nomes">Com nome</a><a href="/#ranking">Ranking do mês</a><a href="/sobre">Sobre</a></nav></header>${top}</div></div>
-<main>${body}</main>
-<footer class="band"><div class="in"><p><b>webjornal</b></p><p>Fontes: <a href="https://dados.cvm.gov.br/dataset/cia_aberta-doc-vlmo">CVM, Valores Mobiliários Negociados e Detidos</a> (licença <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>, seleção e cálculos do Webjornal, <a href="/dados.json">base derivada sob a mesma licença</a>) e SEC EDGAR, formulários 4. Isto não é recomendação de investimento.</p><p><a href="/sobre">Quem publica, método, correções e privacidade</a></p></div></footer></body></html>`;
-}
-
-const amount = t => t.value === null ? 'valor em verificação'
-  : t.currency ? (t.currency === 'USD' ? 'US$' : 'R$') + '\u00a0' + money(t.value) : money(t.value) + '*';
-function tradeList(trades) {
-  const star = trades.some(t => t.value !== null && !t.currency);
-  return `<ul class="trades">${trades.map(t => {
-    const when = t.from === t.to ? `em ${day(t.to)}` : `de ${day(t.from)} a ${day(t.to)}`;
-    const extra = [t.trades > 1 && `${t.trades} negócios`, t.plan && 'plano programado', t.indirect && 'participação indireta', t.corrected && 'declaração retificada'].filter(Boolean);
-    return `<li><span class="k ${t.sens > 0 ? 'b' : 'v'}">${t.sens > 0 ? 'Compra' : 'Venda'}</span><div><strong>${esc(t.owner)}</strong>, ${esc(t.company)}<small>${esc(t.role.charAt(0).toUpperCase() + t.role.slice(1))}. ${num(t.shares)} títulos ${when}${extra.length ? ', ' + extra.join(', ') : ''}. <a href="${esc(t.url)}">Declaração de ${day(t.filed)}</a></small></div><span class="amt">${amount(t)}</span></li>`;
-  }).join('')}</ul>${star ? '<p class="note">* O formulário não indica a moeda do valor.</p>' : ''}`;
-}
-
-const bars = (list, max, cls) => list.map(g => `<div class="bar ${cls}"><span>${esc(g.short)}</span><i class="w${Math.max(1, Math.round(Math.abs(g.net) / max * 100))}"></i><span>${num(Math.abs(g.net) / 1e6, 1)}</span></div>`).join('');
-
-export function home({ month, groups, quiet = [], trades, updated, delivered }) {
-  const ranked = [...groups].sort((a, b) => b.net - a.net);
-  const buyers = ranked.filter(g => g.net > 0).slice(0, 5), sellers = ranked.filter(g => g.net < 0).reverse().slice(0, 5);
-  const max = Math.max(...[...buyers, ...sellers].map(g => Math.abs(g.net)), 1);
-  const [b, s] = [buyers[0], sellers[0]], name = monthName(month);
+export function home({ month, groups, trades, updated, delivered, companies, sectors, months, years }) {
+  const ranked = [...groups].sort((a, b) => b.net - a.net), b = ranked.find(g => g.net > 0), s = ranked.at(-1)?.net < 0 ? ranked.at(-1) : null;
+  const name = monthName(month), all = sum(groups), rows = ranking(groups), known = new Set(companies.map(c => c.id));
+  const hero = `<div class="abertura"><video muted loop playsinline preload="none" poster="/midia/rio.webp" data-src="/midia/rio.mp4" data-src-p="/midia/rio-p.mp4" aria-hidden="true" tabindex="-1"></video><div class="in"><h1>Quem está dentro da empresa está comprando ou vendendo?</h1><p>O dinheiro de quem conhece a casa conta uma história. Nós lemos os documentos oficiais e contamos para você, com calma e sem jargão.</p>
+<form class="busca" role="search"><label for="q">Qual ação você acompanha?</label><div>${icon('lupa')}<input id="q" type="search" autocomplete="off" placeholder="Petrobras, VALE3, Itaú"></div><ul id="sugestoes" hidden></ul></form></div><button class="pausa" type="button" hidden>Pausar o vídeo</button>${wave()}</div>`;
   const title = b ? `${subject(b.body, b.short).text} compraram ${reais(b.bought)} em ações em ${name}` : `Quem comprou e quem vendeu ações em ${name}`;
-  const top = `<div class="lead"><div><h1>${esc(title)}</h1><p>${b ? 'Foi o maior saldo de compras do mês entre os grupos internos das companhias abertas.' : ''}${s ? ` Na outra ponta, ${esc(subject(s.body, s.short).text.replace(/^./, c => c.toLowerCase()))} venderam ${reais(s.sold)}.` : ''}</p><p class="note">Formulários entregues à CVM até ${fullDay(delivered)}. O documento informa o grupo, não o nome da pessoa.</p></div><div class="chart"><b>Quem mais comprou, em R$ milhões</b><div>${bars(buyers, max, '')}</div><b>Quem mais vendeu, em R$ milhões</b><div>${bars(sellers, max, 's')}</div><p class="note">Saldo de compras e vendas, por grupo interno, em ${name}.</p></div></div>`;
-  const rows = groups.map(g => ({ n: g.short, l: g.name, o: g.body, u: slug(g.short), s: Math.round(g.net), c: g.ops.length, z: g.ops.some(o => o.suspect || !o.value) }))
-    .sort((x, y) => Math.abs(y.s) - Math.abs(x.s));
-  const total = k => groups.reduce((t, g) => t + g[k], 0);
-  const line = g => `<li><a href="/empresa/${g.u}"><strong>${esc(g.n)}</strong></a> <span class="amt">${g.s > 0 ? 'Comprou' : g.s < 0 ? 'Vendeu' : 'Saldo'} ${reais(Math.abs(g.s))}</span></li>`;
-  const body = `<section class="band" id="nomes"><div class="in"><h2>Quem comprou e quem vendeu, com nome</h2><p>Diretores e conselheiros de empresas brasileiras listadas nos Estados Unidos declaram cada negócio à SEC, em regra em até dois dias úteis.</p>${trades.length ? tradeList(trades) : '<p>Nenhuma declaração nos últimos 30 dias.</p>'}</div></section>
-<section class="band zone" id="ranking"><div class="in"><h2>Ranking de ${name}, empresa por empresa</h2><p>${new Set(groups.map(g => g.cnpj)).size} companhias com negócios declarados: ${reais(total('bought'))} em compras e ${reais(total('sold'))} em vendas.</p><div class="tools"><input id="q" type="search" placeholder="Buscar empresa" aria-label="Buscar empresa"><button data-f="0" aria-pressed="true">Todos</button><button data-f="1" aria-pressed="false">Compraram</button><button data-f="-1" aria-pressed="false">Venderam</button></div><div id="rk" aria-live="polite"><ul>${rows.map(line).join('')}</ul></div><button id="more" hidden>Mostrar todos</button></div></section>
-<script type="application/json" id="d">${json([...rows, ...quiet.map(q => ({ n: q.short, l: q.name, u: slug(q.short), s: 0, c: 0 }))])}</script><script src="/ranking.js"></script>`;
-  return layout({ path: '/', title: `${title} | Webjornal`, description: `Quem compra e quem vende ações por dentro das empresas brasileiras: ranking de ${name} e declarações com nome. Atualizado em ${fullDay(updated)}.`, body, top });
+  const body = `<section class="faixa manchete"><div class="in"><div><h2>${esc(title)}</h2><p class="abre">${b ? 'Foi o maior saldo de compras do mês entre os grupos internos das companhias abertas.' : ''}${s ? ` Na outra ponta, ${esc(lower(subject(s.body, s.short).text))} venderam ${reais(s.sold)}.` : ''}</p><p class="nota">Formulários entregues à CVM até ${fullDay(delivered)}. O documento informa o grupo, não o nome da pessoa.</p>${b ? `<p><a class="botao" href="${companyURL(b)}">Ver a história ${esc(of(b.short))}</a></p>` : ''}</div>${duel(rows)}</div></section>
+${section('Com nome e cargo', (trades.length ? tradeList(trades, { person: t => t.personURL, company: t => known.has(slug(t.company)) ? '/empresa/' + slug(t.company) : null }) : '<p>Nenhuma declaração nos últimos 30 dias.</p>') + '<p><a class="botao" href="/pessoas">Ver todas as pessoas</a></p>', { cls: 'areia', lead: 'Diretores e conselheiros de empresas brasileiras registradas nos Estados Unidos declaram cada negócio à SEC, em regra em até dois dias úteis.' })}
+<section class="cena"><img src="/midia/casa.webp" alt="Casa brasileira contemporânea com varanda de madeira, jardim e piscina" width="1500" height="844" loading="lazy"><div class="in"><h2>Por trás de cada venda, existe uma vida</h2><p>Uma filha que se casa, um imposto que vence, uma empresa que passa para a próxima geração. Vender não é sempre perder a confiança. Antes de se preocupar, veja o que costuma explicar o movimento.</p><ul class="motivos"><li>${icon('casa')}<span>Um projeto de família</span></li><li>${icon('imposto')}<span>Impostos sobre ações recebidas</span></li><li>${icon('sucessao')}<span>Sucessão</span></li><li>${icon('equilibrio')}<span>Diversificação</span></li></ul><a class="botao claro" href="/guia/como-ler-uma-venda">Quatro perguntas antes de reagir</a></div></section>
+${section(`Ranking de ${name}, empresa por empresa`, `<div class="filtros"><button type="button" data-f="0" aria-pressed="true">Todos</button><button type="button" data-f="1" aria-pressed="false">Compraram</button><button type="button" data-f="-1" aria-pressed="false">Venderam</button></div><div id="rk" aria-live="polite">${rankTable(rows)}</div><button id="mais" class="botao" type="button" hidden>Mostrar todas</button>`, { id: 'ranking', lead: `${rows.length} companhias com negócios declarados: ${reais(all.bought)} em compras e ${reais(all.sold)} em vendas.` })}
+<section class="faixa cidade"><video muted loop playsinline preload="none" poster="/midia/sp.webp" data-src="/midia/sp.mp4" aria-hidden="true" tabindex="-1"></video><div class="in"><h2>Escolha o seu setor</h2><p class="abre">Bancos, energia, agro, varejo: compare o movimento de quem dirige as empresas de um mesmo ramo.</p>${cards(sectors.map(x => ({ url: '/setor/' + x.id, icon: x.icon, name: x.name })))}</div></section>
+${section('Volte no tempo', `<div class="linha-tempo">${years.map(y => `<a href="/ano/${y}">${y}</a>`).join('')}</div>${cards(months.slice(0, 6).map(m => ({ url: '/mes/' + m, icon: 'calendario', name: capital(monthYear(m)) })))}`, { lead: `São ${num(months.length)} meses de declarações, desde ${monthYear(months.at(-1))}.` })}
+<section class="faixa convite"><div class="in"><img src="/midia/janela.webp" alt="Pessoa de terno caminhando diante de uma grande janela com vista para a cidade" width="1000" height="1500" loading="lazy"><div><h2>Finanças sem pressa e sem susto</h2><p class="abre">Seis leituras curtas para entender o que uma compra diz, o que uma venda esconde e quando os insiders precisam ficar quietos.</p>${cards(GUIDES.map(g => ({ url: '/guia/' + g.id, icon: g.icon, name: g.title })))}</div></div></section>
+<script type="application/json" id="d">${json(companies.map(c => { const r = rows.find(x => x.id === c.id); return r ? [c.id, c.short, c.tickers.join(' '), Math.round(r.net), r.count, r.doubtful ? 1 : 0] : [c.id, c.short, c.tickers.join(' ')]; }))}</script>`;
+  return layout({ path: '/', title: 'Insiders na bolsa: quem compra e quem vende ações por dentro das empresas', description: `${title}. Veja o ranking de ${name}, as declarações com nome e o histórico de ${companies.length} empresas brasileiras. Atualizado em ${fullDay(updated)}.`, body, hero,
+    data: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Webjornal', url: SITE + '/', inLanguage: 'pt-BR' },
+      { '@context': 'https://schema.org', '@type': 'Dataset', name: 'Compras e vendas de ações por insiders de companhias brasileiras', description: 'Totais mensais por companhia e grupo interno, calculados a partir dos formulários públicos da CVM.', url: SITE + '/', license: 'https://opendatacommons.org/licenses/odbl/1-0/', temporalCoverage: `${months.at(-1)}/${months[0]}`, isBasedOn: 'https://dados.cvm.gov.br/dataset/cia_aberta-doc-vlmo', creator: { '@type': 'Organization', name: 'DeepSci Labs LLC' }, distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: SITE + '/dados.json' }] }] });
 }
 
-export const rankingScript = `{
-const D=JSON.parse(document.getElementById('d').textContent),$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),N=(v,d)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
-const money=v=>v>=999950?N(v/1e6,1)+(+(v/1e6).toFixed(1)<2?' milhão':' milhões'):v>=1000?N(v/1000,0)+' mil':N(v,2),nz=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
-let f=0,all=false;
-const draw=()=>{const q=nz($('q').value.trim()),l=D.filter(a=>(q||a.c)&&(!f||Math.sign(a.s)===f)&&nz(a.n+' '+a.l).includes(q)),v=all||q?l:l.slice(0,12);
-$('rk').innerHTML=v.map(a=>!a.c?'<a class="row" href="/empresa/'+a.u+'"><strong>'+E(a.n)+'</strong><small>Nenhum negócio declarado neste mês. Ver os meses anteriores</small></a>':'<a class="row" href="/empresa/'+a.u+'"><strong>'+E(a.n)+'</strong><span class="amt '+(a.s>0?'b':a.s<0?'v':'')+'">'+(a.s>0?'Comprou':a.s<0?'Vendeu':'Saldo')+' R$ '+money(Math.abs(a.s))+'</span><small>'+E(a.o)+', '+a.c+(a.c>1?' operações':' operação')+(a.z?', valor em parte não informado ou em verificação':'')+'</small></a>').join('')||'<p>Nenhuma empresa encontrada.</p>';$('more').hidden=v.length===l.length};
-$('q').addEventListener('input',draw);$('more').addEventListener('click',()=>{all=true;draw()});
-for(const b of document.querySelectorAll('[data-f]'))b.addEventListener('click',()=>{f=+b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});draw()}`;
+const PHOTO = { banco: 'paulista', seguro: 'paulista', obra: 'casa', turismo: 'baia', petroleo: 'baia', transporte: 'cidade', comercio: 'cidade', energia: 'cidade', tecnologia: 'paulista', telecom: 'cidade', grupo: 'paulista', agua: 'baia', saude: 'patio', educacao: 'patio', moda: 'patio' };
+const photo = s => PHOTO[s?.icon] || 'folhas';
 
-export function companyPage({ short, name, cnpj, groups, form, trades }) {
-  const months = [...groups].sort((a, b) => b.month.localeCompare(a.month) || Math.abs(b.net) - Math.abs(a.net));
-  const last = months[0].month, ops = months.filter(g => g.month === last).flatMap(g => g.ops.map(o => ({ ...o, body: g.body })));
-  const label = m => `${monthName(m)} de ${m.slice(0, 4)}`;
-  const title = `Quem compra e quem vende ações ${of(short)} por dentro`;
-  const table = (head, rows) => `<div class="scroll"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const body = `<section class="band"><div class="in"><h1>${esc(title)}</h1><p>${esc(name)}, CNPJ ${esc(cnpj)}. Compras e vendas de ações da própria companhia, declaradas à CVM por grupo interno.</p>
-${trades.length ? `<h2>Declarações com nome, nos Estados Unidos</h2>${tradeList(trades)}` : ''}</div></section>
-<section class="band zone"><div class="in"><h2>Mês a mês</h2>${table(['Mês', 'Grupo', 'Compras', 'Vendas'], months.map(g => [label(g.month), esc(g.body), g.bought ? reais(g.bought) : '0', g.sold ? reais(g.sold) : '0']))}</div></section>
-<section class="band"><div class="in"><h2>Operações de ${label(last)}</h2>${table(['Data', 'Tipo', 'Grupo', 'Quantidade', 'Preço (R$)'], ops.map(o => [day(o.date), `<span class="${o.sens > 0 ? 'b' : 'v'}">${o.sens > 0 ? 'Compra' : 'Venda'}</span>`, esc(o.body), num(o.quantity), o.price ? num(o.price, 2) + (o.suspect ? ' (em verificação)' : '') : 'não informado']))}
-${form?.url ? `<p class="note"><a href="${esc(form.url)}">Formulário na CVM</a>, entregue em ${fullDay(form.delivered)}.</p>` : ''}<p><a href="/#ranking">Voltar ao ranking</a></p></div></section>`;
-  return layout({ path: '/empresa/' + slug(short), title: `Ações ${of(short)}: compras e vendas de controladores e diretores | Webjornal`, description: `Compras e vendas de ações ${of(short)} declaradas à CVM por controladores, conselheiros e diretores, mês a mês.`, body });
+export function companyPage({ company: c, form, trades, month, peers }) {
+  const { short, groups } = c, s = c.sector, months = [...groups].sort((a, b) => b.month.localeCompare(a.month) || Math.abs(b.net) - Math.abs(a.net));
+  const last = months[0].month, from = `${Number(month.slice(0, 4)) - 1}${month.slice(4)}`, year = groups.filter(g => g.month > from && g.month <= month);
+  const recent = [...by(year, g => g.body)].map(([body, l]) => [body, sum(l)]).sort((a, b) => Math.abs(b[1].net) - Math.abs(a[1].net));
+  const spoken = recent.filter(([, t]) => t.bought || t.sold), all = sum(groups);
+  const lead = spoken.length ? `Nos 12 meses até ${monthYear(month)}, ${spoken.slice(0, 3).map(([body, t]) => `${esc(lower(subject(body, '').text.replace(/ d[oa] $/, '')))} ${verb(t)}`).join('; ')}.`
+    : `Nenhuma compra ou venda declarada nos 12 meses até ${monthYear(month)}. O último movimento é de ${monthYear(last)}.`;
+  const years = [...by(groups, g => g.month.slice(0, 4))].sort((a, b) => b[0].localeCompare(a[0])).map(([y, l]) => ({ label: y, ...sum(l) }));
+  const lastOps = months.filter(g => g.month === last).flatMap(g => g.ops.map(o => ({ ...o, body: g.body })));
+  // Prix moyen : seulement les opérations dont le prix est donné et plausible.
+  const average = (g, sens) => { const l = g.ops.filter(o => o.sens === sens && o.price && o.quantity && !o.suspect), q = l.reduce((t, o) => t + o.quantity, 0); return q ? num(l.reduce((t, o) => t + o.quantity * o.price, 0) / q, 2) : ''; };
+  const row = g => [`<a href="/mes/${g.month}">${monthYear(g.month)}</a>`, esc(plural(g.body)), g.bought ? reais(g.bought) : '0', average(g, 1), g.sold ? reais(g.sold) : '0', average(g, -1)];
+  const head = ['Mês', 'Grupo', 'Compras', 'Preço médio (R$)', 'Vendas', 'Preço médio (R$)'];
+  const title = `Ações ${of(short)}${tickers(c)}: insiders comprando ou vendendo?`;
+  const body = `${trades.length ? section('Declarações com nome, nos Estados Unidos', tradeList(trades, { person: t => t.personURL }), { cls: 'areia' }) : ''}
+${section('O saldo, ano a ano', balance(years) + NOTE, { lead: `${ops(all.count)} desde ${monthYear(months.at(-1).month)}.` })}
+${section(`Operações de ${monthYear(last)}`, table(['Data', 'Tipo', 'Grupo', 'Quantidade', 'Preço (R$)'], lastOps.slice(0, 60).map(o => [day(o.date), `<span class="${o.sens > 0 ? 'b' : 'v'}">${o.sens > 0 ? 'Compra' : 'Venda'}</span>`, esc(plural(o.body)), num(o.quantity), o.price ? num(o.price, 2) + (o.suspect ? ' (em verificação)' : '') : 'não informado']), 'tres')
+    + (lastOps.length > 60 ? `<p class="nota">Primeiras 60 de ${lastOps.length} operações do mês.</p>` : '') + (form?.url ? `<p class="nota"><a href="${esc(form.url)}">Formulário na CVM</a>, entregue em ${fullDay(form.delivered)}.</p>` : ''), { cls: 'areia' })}
+${section('Mês a mês, por grupo', table(head, months.slice(0, 24).map(row), 'dois') + (months.length > 24 ? `<details><summary>Ver os meses anteriores</summary>${table(head, months.slice(24).map(row), 'dois')}</details>` : '') + '<p class="nota">Os preços são os da época, sem ajuste por desdobramentos ou grupamentos.</p>')}
+${section('Para ler com calma', guideCards(['como-ler-uma-compra', 'como-ler-uma-venda', 'periodo-vedado']), { cls: 'areia' })}
+${peers.length ? section(`Outras empresas do setor`, cards(peers.map(p => ({ url: companyURL(p), name: p.short, text: p.tickers.join(', ') }))) + (s ? `<p><a class="botao" href="/setor/${s.id}">Comparar o setor inteiro</a></p>` : '')) : ''}`;
+  return layout({ path: companyURL(c), title, index: all.count >= 5, crumbs: s ? [['/setores', 'Setores'], ['/setor/' + s.id, s.name]] : [['/empresas', 'Empresas']],
+    description: `Quem compra e quem vende ações ${of(short)}${tickers(c)} por dentro: controladores, conselheiros e diretores, com valores, preço médio e histórico desde ${months.at(-1).month.slice(0, 4)}.`,
+    hero: cover(`Quem compra e quem vende ações ${esc(of(short))} por dentro`, lead, photo(s), `<p class="ficha">${c.tickers.map(t => `<b>${t}</b>`).join('')}${s ? `<a href="/setor/${s.id}">${icon(s.icon)} ${esc(s.name)}</a>` : ''}<span>${esc(c.name)}, CNPJ ${esc(c.cnpj)}</span></p>`), body });
+}
+
+export function sectorPage({ sector: s, companies, month }) {
+  const groups = companies.flatMap(c => c.groups), from = `${Number(month.slice(0, 4)) - 1}${month.slice(4)}`, year = groups.filter(g => g.month > from && g.month <= month), t = sum(year), rows = ranking(year);
+  const years = [...by(groups, g => g.month.slice(0, 4))].sort((a, b) => b[0].localeCompare(a[0])).map(([y, l]) => ({ label: y, url: '/ano/' + y, ...sum(l) }));
+  const body = `${rows.length ? section('Os maiores saldos em 12 meses', duel(rows)) + section('Todas as empresas com movimento', rankTable(rows), { cls: 'areia', lead: `Compras menos vendas nos 12 meses até ${monthYear(month)}.` }) : ''}
+${section('O setor, ano a ano', balance(years) + NOTE)}
+${section('Todas as empresas do setor', cards(companies.map(c => ({ url: companyURL(c), name: c.short, text: c.tickers.join(', ') }))), { cls: 'areia' })}`;
+  return layout({ path: '/setor/' + s.id, title: `${s.name}: onde os insiders compram e vendem ações`, crumbs: [['/setores', 'Setores']], index: groups.length >= 5,
+    description: `${companies.length} empresas de ${lower(s.name)}: compras e vendas de ações por controladores, conselheiros e diretores, com ranking de 12 meses e histórico.`,
+    hero: cover(`${esc(s.name)}: quem compra e quem vende por dentro`, rows.length ? `Nos 12 meses até ${monthYear(month)}, os insiders de ${rows.length} empresas do setor compraram ${reais(t.bought)} e venderam ${reais(t.sold)}.` : `Nenhuma operação nos 12 meses até ${monthYear(month)}.`, photo(s)), body });
+}
+
+export function monthPage({ month, groups, previous, next, partial }) {
+  const rows = ranking(groups), t = sum(groups), name = monthYear(month);
+  const bodies = [...by(groups, g => g.body)].map(([b, l]) => ({ label: plural(b), url: BODIES[b] ? '/grupo/' + BODIES[b][0] : null, ...sum(l) })).sort((a, b) => b.bought + b.sold - a.bought - a.sold);
+  const sectors = [...by(groups.filter(g => g.sector), g => g.sector.id)].map(([id, l]) => ({ label: l[0].sector.name, url: '/setor/' + id, ...sum(l) })).sort((a, b) => b.bought + b.sold - a.bought - a.sold).slice(0, 8);
+  const body = `${section('Os maiores saldos do mês', duel(rows))}${section('Quem se moveu: controladores, conselho ou diretoria', balance(bodies), { cls: 'areia' })}
+${sectors.length ? section('Os setores mais ativos', balance(sectors)) : ''}${section(`Todas as empresas de ${name}`, rankTable(rows) + NOTE, { cls: 'areia' })}
+<nav class="vizinhos in" aria-label="Outros meses">${previous ? `<a href="/mes/${previous}">Mês anterior: ${monthYear(previous)}</a>` : ''}${next ? `<a href="/mes/${next}">Mês seguinte: ${monthYear(next)}</a>` : ''}</nav>`;
+  return layout({ path: '/mes/' + month, title: `Insiders em ${name}: quem comprou e quem vendeu ações`, crumbs: [['/meses', 'Mês a mês'], ['/ano/' + month.slice(0, 4), month.slice(0, 4)]], index: !partial,
+    description: `Em ${name}, insiders de ${rows.length} empresas brasileiras compraram ${reais(t.bought)} e venderam ${reais(t.sold)} em ações. Ranking completo por empresa.`,
+    hero: cover(`Quem comprou e quem vendeu ações em ${name}`, `${rows.length} empresas, ${reais(t.bought)} em compras e ${reais(t.sold)} em vendas.${partial ? ' As entregas deste mês ainda estão chegando à CVM.' : ''}`, 'cidade'), body });
+}
+
+export function yearPage({ year, groups, all, month }) {
+  const rows = ranking(groups), t = sum(groups), open = year === month.slice(0, 4) && !month.endsWith('-12');
+  const list = [...by(groups, g => g.month)].sort((a, b) => a[0].localeCompare(b[0])).map(([m, l]) => ({ label: capital(monthName(m)), url: '/mes/' + m, ...sum(l) }));
+  const body = `${section(`Os maiores saldos de ${year}`, duel(rows))}${section('Mês a mês', balance(list), { cls: 'areia' })}${section('As 100 empresas com maior movimento', rankTable(rows.slice(0, 100)) + NOTE)}<nav class="linha-tempo in" aria-label="Outros anos">${all.map(y => `<a href="/ano/${y}"${y === year ? ' aria-current="page"' : ''}>${y}</a>`).join('')}</nav>`;
+  return layout({ path: '/ano/' + year, title: `Insiders em ${year}: as empresas com mais compras e vendas`, crumbs: [['/meses', 'Mês a mês']],
+    description: `Em ${year}, insiders de ${rows.length} empresas brasileiras compraram ${reais(t.bought)} e venderam ${reais(t.sold)} em ações. Ranking anual por empresa.`,
+    hero: cover(`As empresas em que os insiders mais compraram e venderam em ${year}`, `${reais(t.bought)} em compras e ${reais(t.sold)} em vendas, em ${rows.length} empresas.${open ? ` Dados até ${monthName(month)}.` : list.length < 12 ? ` A base pública só cobre ${list.length > 1 ? list.length + ' meses' : lower(list[0].label)} deste ano.` : ''}`, 'paulista'), body });
+}
+
+export function bodyPage({ body: b, groups, month }) {
+  const [id, name, text] = BODIES[b], from = `${Number(month.slice(0, 4)) - 1}${month.slice(4)}`, year = groups.filter(g => g.month > from && g.month <= month), rows = ranking(year), t = sum(year);
+  const years = [...by(groups, g => g.month.slice(0, 4))].sort((x, y) => y[0].localeCompare(x[0])).map(([y, l]) => ({ label: y, url: '/ano/' + y, ...sum(l) }));
+  return layout({ path: '/grupo/' + id, title: `${name} comprando e vendendo ações: ranking de 12 meses`, crumbs: [['/empresas', 'Empresas']],
+    description: `As empresas em que os ${lower(name)} mais compraram e mais venderam ações nos 12 meses até ${monthYear(month)}, segundo os formulários da CVM.`,
+    hero: cover(`Onde os ${lower(name)} mais compram e vendem ações`, `${text} Nos 12 meses até ${monthYear(month)}, eles compraram ${reais(t.bought)} e venderam ${reais(t.sold)}.`, 'paulista'),
+    body: section('Os maiores saldos em 12 meses', duel(rows)) + section('Ano a ano', balance(years) + NOTE, { cls: 'areia' }) + section('As 100 empresas com maior movimento', rankTable(rows.slice(0, 100))) });
+}
+
+export function personPage({ person: p, known }) {
+  const g = p.grouped, companies = [...new Set(g.map(t => t.company))], link = { company: t => known.has(slug(t.company)) ? '/empresa/' + slug(t.company) : null };
+  const where = companies.map(c => of(c)).join(' e ');
+  return layout({ path: p.url, title: `${p.name}: compras e vendas de ações ${where}`, crumbs: [['/pessoas', 'Com nome']],
+    description: `Negócios com ações ${where} declarados à SEC por ${p.name}, com data, quantidade, valor e link para o documento oficial.`,
+    hero: cover(`${esc(p.name)} e as ações ${esc(where)}`, `Declarações públicas entregues à SEC. Função informada: ${esc(g[0].role)}.`),
+    body: section('Resumo', tradeList(g, link)) + section('Cada negócio declarado', table(['Data', 'Tipo', 'Empresa', 'Quantidade', 'Declaração'], p.trades.map(t => [fullDay(t.date), `<span class="${t.sens > 0 ? 'b' : 'v'}">${t.sens > 0 ? 'Compra' : 'Venda'}</span>`, esc(t.company), num(t.shares), `<a href="${esc(t.url)}">${fullDay(t.filed)}</a>`]), 'tres')
+      + '<p class="nota">O documento não informa o motivo do negócio. Encontrou um erro? Veja <a href="/sobre">como pedir uma correção</a>.</p>', { cls: 'areia' }) + section('Para entender', guideCards(['formulario-4-empresas-brasileiras', 'como-ler-uma-venda', 'como-ler-uma-compra'])) });
+}
+
+export function guidePage(g) {
+  const rest = GUIDES.filter(x => x.id !== g.id).slice(0, 3);
+  return layout({ path: '/guia/' + g.id, title: g.title, description: g.lead, crumbs: [['/guias', 'Guias']], hero: cover(esc(g.title), esc(g.lead), 'patio'),
+    data: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.lead, inLanguage: 'pt-BR', image: SITE + '/midia/cartao.jpg', author: { '@type': 'Organization', name: 'Webjornal' }, publisher: { '@type': 'Organization', name: 'DeepSci Labs LLC' }, mainEntityOfPage: SITE + '/guia/' + g.id }],
+    body: section('', `<div class="leitura">${g.body.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join('')}<p class="nota">Texto informativo, não é aconselhamento jurídico nem recomendação de investimento. Fontes: ${g.sources.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('; ')}.</p></div>`) + section('Continue por aqui', cards(rest.map(x => ({ url: '/guia/' + x.id, icon: x.icon, name: x.title }))), { cls: 'areia' }) });
+}
+
+export function indexes({ companies, sectors, months, years, people, bodies }) {
+  const letters = by([...companies].sort((a, b) => slug(a.short).localeCompare(slug(b.short))), c => /[a-z]/.test(slug(c.short)[0]) ? slug(c.short)[0].toUpperCase() : '0 a 9');
+  return {
+    'empresas.html': layout({ path: '/empresas', title: 'Todas as empresas: ações compradas e vendidas por insiders', description: `De A a Z, ${companies.length} empresas brasileiras com compras e vendas de ações declaradas por controladores, conselheiros e diretores.`,
+      hero: cover('Todas as empresas, de A a Z', `${companies.length} companhias com pelo menos uma compra ou venda declarada.`, 'cidade'),
+      body: section('Por grupo interno', cards(bodies.map(b => BODIES[b]).map(([id, name, text]) => ({ url: '/grupo/' + id, icon: 'pessoas', name, text })))) + section('De A a Z', `<div class="alfabeto">${[...letters].map(([l, list]) => `<div><h3>${l}</h3><ul>${list.map(c => `<li>${companyLink(c)}${c.tickers.length ? ` <small>${c.tickers.join(', ')}</small>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>`, { cls: 'areia' }) }),
+    'setores.html': layout({ path: '/setores', title: 'Insiders por setor: bancos, energia, agro, varejo e mais', description: 'Compare as compras e vendas de ações por quem dirige as empresas de um mesmo setor.',
+      hero: cover('Escolha um setor', 'Em qual ramo quem está dentro está comprando mais? Compare antes de decidir.', 'paulista'), body: section('', cards(sectors.map(s => ({ url: '/setor/' + s.id, icon: s.icon, name: s.name, text: `${s.count} ${s.count > 1 ? 'empresas' : 'empresa'}` })))) }),
+    'meses.html': layout({ path: '/meses', title: 'Insiders mês a mês: o arquivo completo', description: `Compras e vendas de ações por insiders brasileiros, mês a mês, desde ${monthYear(months.at(-1))}.`,
+      hero: cover('O arquivo, mês a mês', `Cada mês desde ${monthYear(months.at(-1))}.`, 'baia'), body: years.map((y, i) => section(`<a href="/ano/${y}">${y}</a>`, `<div class="linha-tempo">${months.filter(m => m.startsWith(y)).reverse().map(m => `<a href="/mes/${m}">${capital(monthName(m))}</a>`).join('')}</div>`, { cls: i % 2 ? 'areia' : '' })).join('') }),
+    'pessoas.html': layout({ path: '/pessoas', title: 'Diretores e conselheiros brasileiros: compras e vendas com nome', description: 'Quem comprou e quem vendeu ações de empresas brasileiras registradas nos Estados Unidos, com nome, cargo e link para o documento oficial.',
+      hero: cover('Quem comprou e quem vendeu, com nome', 'Empresas brasileiras registradas nos Estados Unidos. Cada linha leva à declaração oficial.'), body: section('', people.length ? cards(people.map(p => ({ url: p.url, icon: p.grouped[0].sens > 0 ? 'compra' : 'venda', name: p.name, text: `${esc(p.grouped[0].company)}, ${esc(p.grouped[0].role)}` }))) : '<p>Nenhuma declaração no momento.</p>') + section('Para entender', guideCards(['formulario-4-empresas-brasileiras', 'cvm-ou-sec', 'o-que-e-um-insider']), { cls: 'areia' }) }),
+    'guias.html': layout({ path: '/guias', title: 'Guias: entender as compras e vendas dos insiders', description: 'Leituras curtas sobre insiders, período vedado, formulário 4 e como interpretar uma compra ou uma venda.',
+      hero: cover('Entenda em poucos minutos', 'Sem jargão, com o link para a regra oficial.', 'patio'), body: section('', cards(GUIDES.map(g => ({ url: '/guia/' + g.id, icon: g.icon, name: g.title, text: esc(g.lead) })))) }),
+  };
 }
 
 export function about(updated) {
-  const body = `<section class="band"><div class="in"><h1>Sobre o Webjornal</h1><p>O Webjornal mostra quem compra e quem vende ações por dentro das empresas brasileiras, a partir de documentos oficiais. Última atualização dos dados: ${fullDay(updated)}.</p><div class="how">
-<div><h3>Duas fontes oficiais</h3><p>A CVM cobre as companhias abertas do Brasil, uma vez por mês e por grupo interno. A SEC cobre as empresas listadas nos Estados Unidos, com nome e cargo.</p></div>
-<div><h3>O que entra no ranking</h3><p>Compras e vendas de ações e units da própria companhia. Ficam fora os planos de remuneração, empréstimos, derivativos e doações. Usamos a última versão de cada formulário. Um preço muito distante dos demais fica em verificação e fora dos totais.</p></div>
-<div><h3>O que o dado não diz</h3><p>Uma venda pode pagar impostos ou diversificar o patrimônio. Um grupo de controle também pode negociar entre seus próprios membros. Nada aqui é recomendação de investimento.</p></div>
-<div><h3>Quem publica</h3><p>DeepSci Labs LLC, empresa registrada em Wyoming, Estados Unidos. As páginas são geradas automaticamente a partir dos documentos. O Webjornal não tem vínculo com a CVM, a B3 ou a SEC.</p></div>
-<div><h3>Correções</h3><p>Encontrou um erro, ou é a pessoa citada em uma declaração? Escreva pelo <a href="https://deepscilabs.com/">formulário da DeepSci Labs</a> com o link da página. O documento oficial sempre prevalece.</p></div>
-<div><h3>Privacidade</h3><p>O site não usa cookies, cadastro nem publicidade. Os nomes publicados vêm de declarações públicas obrigatórias, limitados ao nome, ao cargo e à operação. A Cloudflare hospeda o site e trata os dados técnicos de acesso.</p></div></div></div></section>`;
-  return layout({ path: '/sobre', title: 'Sobre, método e privacidade | Webjornal', description: 'Quem publica o Webjornal, de onde vêm os dados, como são calculados e como pedir uma correção.', body });
+  const item = (i, h, t) => `<div>${icon(i)}<h2>${h}</h2><p>${t}</p></div>`;
+  return layout({ path: '/sobre', title: 'Sobre, método e privacidade', description: 'Quem publica o Webjornal, de onde vêm os dados, como são calculados e como pedir uma correção.',
+    hero: cover('Informação clara, fonte aberta', `O Webjornal mostra quem compra e quem vende ações por dentro das empresas brasileiras, a partir de documentos oficiais. Última atualização: ${fullDay(updated)}.`, 'baia'),
+    body: section('', `<div class="como">${[
+      ['documento', 'Duas fontes oficiais', 'A CVM cobre as companhias abertas do Brasil, uma vez por mês e por grupo interno. A SEC cobre as empresas registradas nos Estados Unidos, com nome e cargo.'],
+      ['lupa', 'O que entra na conta', 'Compras e vendas à vista de ações e units da própria companhia, inclusive em ofertas públicas. Ficam fora os planos de remuneração, empréstimos, derivativos e doações. Usamos a última versão de cada formulário.'],
+      ['equilibrio', 'Preços em verificação', 'Um preço mais de cinco vezes acima ou abaixo dos demais do mesmo mês, ou vinte vezes fora do habitual do ano, é mostrado, mas não entra nos totais. Um formulário com erro da própria companhia ainda pode passar: o documento oficial sempre prevalece.'],
+      ['grupo', 'Setores e códigos', 'O setor vem do cadastro da CVM, com ramos próximos reunidos. Os códigos de negociação vêm do formulário cadastral de cada companhia.'],
+      ['sol', 'O que o dado não diz', 'Uma venda pode pagar impostos ou diversificar o patrimônio. Um grupo de controle também pode negociar entre seus próprios membros. Nada aqui é recomendação de investimento.'],
+      ['pessoas', 'Quem publica', 'DeepSci Labs LLC, empresa registrada em Wyoming, Estados Unidos. As páginas de dados são geradas automaticamente. O Webjornal não tem vínculo com a CVM, a B3 ou a SEC.'],
+      ['calendario', 'Correções', 'Encontrou um erro, ou é a pessoa citada em uma declaração? Escreva pelo <a href="https://deepscilabs.com/">formulário da DeepSci Labs</a> com o link da página.'],
+      ['seguro', 'Privacidade', 'O site não usa cookies, cadastro nem publicidade. Os nomes publicados vêm de declarações públicas obrigatórias, limitados ao nome, ao cargo e à operação. A Cloudflare hospeda o site e trata os dados técnicos de acesso.'],
+      ['casa', 'Imagens', 'Fotos e vídeos do <a href="https://www.pexels.com/">Pexels</a>, usados como ambiente. As pessoas e os lugares mostrados não têm relação com as empresas ou os negócios citados.'],
+    ].map(x => item(...x)).join('')}</div>`) });
 }

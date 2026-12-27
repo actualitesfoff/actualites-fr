@@ -7,7 +7,9 @@ import { currency, groupTrades, role, secTrades } from '../webjornal/sec.mjs';
 import { of, shortName, slug } from '../webjornal/nomes.mjs';
 import { esc, money } from '../webjornal/paginas.mjs';
 import { build } from '../webjornal/gerar.mjs';
-import worker, { fileFor } from '../webjornal/worker.js';
+import worker, { fileFor, slice } from '../webjornal/worker.js';
+import { SECTORS, readSectors, readTickers, sector } from '../webjornal/cadastro.mjs';
+import { GUIDES } from '../webjornal/guias.mjs';
 
 function zip(files) {
   const parts = [], central = []; let offset = 0;
@@ -38,6 +40,22 @@ test('CVM : prix aberrant signalé et exclu des totaux', () => {
   const [g] = byBody(flagPrices(y.rows));
   assert.equal(g.bought, 3100); assert.equal(g.ops.filter(o => o.suspect).length, 1);
 });
+test('CVM : prix isolé, comparé à l’année quand le mois ne suffit pas', () => {
+  const r = (month, price) => ({ cnpj: '1', kind: 'ON', month, price });
+  const rows = [...[36, 37, 38, 39, 38].map((p, i) => r('2026-0' + (i + 1), p)), r('2026-06', 0.38), r('2026-07', 9)];
+  assert.deepEqual(flagPrices(rows).map(x => x.suspect), [false, false, false, false, false, true, false]);
+});
+test('Cadastro : secteurs regroupés, codes en vigueur de la dernière version', () => {
+  assert.equal(sector('Emp. Adm. Part. - Energia Elétrica').name, 'Energia elétrica'); assert.equal(sector('Bolsas de Valores/Mercadorias e Futuros').name, 'Bancos e serviços financeiros');
+  assert.equal(sector('Emp. Adm. Part. - Sem Setor Principal').name, 'Holdings e participações'); assert.equal(sector(''), null);
+  assert.equal(new Set(SECTORS.map(x => slug(x[1]))).size, SECTORS.length);
+  const s = readSectors(Buffer.from('CNPJ_CIA;SETOR_ATIV;SIT\n1;Bancos;ATIVO\n1;Alimentos;CANCELADA', 'latin1'));
+  assert.equal(s.get('1').icon, 'banco');
+  const line = (v, kind, code, end = '') => `1;${v};${kind};${code};B3;${end}`;
+  const t = readTickers(zip({ 'fca_cia_aberta_valor_mobiliario_2026.csv': ['CNPJ_Companhia;Versao;Valor_Mobiliario;Codigo_Negociacao;Sigla_Entidade_Administradora;Data_Fim_Negociacao',
+    line(1, 'Ações Ordinárias', 'OLDX3'), line(2, 'Ações Ordinárias', 'TEST3'), line(2, 'Ações Preferenciais', 'TEST4', '2026-02-01'), line(2, 'Debêntures', 'TEST11'), line(2, 'Units', 'n/a')].join('\n') }));
+  assert.deepEqual(t.get('1'), ['TEST3']);
+});
 test('CVM : un mois à peine commencé n’est pas affiché', () => {
   const f = (month, n) => Array.from({ length: n }, () => ({ month }));
   assert.equal(currentMonth([...f('2026-10', 100), ...f('2026-11', 90), ...f('2026-12', 8)]), '2026-11');
@@ -65,7 +83,7 @@ test('SEC : un titre partiel est cité, pas traduit', () => {
   assert.equal(role(['Dirigeant : See Remarks']), 'diretoria');
 });
 test('Textes : noms, montants et échappement', () => {
-  assert.equal(shortName('BANCO DO BRASIL S.A.'), 'Banco do Brasil'); assert.equal(of('Banco do Brasil'), 'do Banco do Brasil');
+  assert.equal(shortName('BANCO DO BRASIL S.A.'), 'Banco do Brasil'); assert.equal(of('Banco do Brasil'), 'do Banco do Brasil'); assert.equal(of('Itaú Unibanco'), 'do Itaú Unibanco'); assert.equal(of('Vale'), 'da Vale');
   assert.equal(slug('C&A Modas'), 'c-e-a-modas');
   assert.equal(money(1_600_000), '1,6 milhão'); assert.equal(money(80_661_759), '80,7 milhões'); assert.equal(money(999_960), '1,0 milhão');
   assert.equal(esc('<a "b">'), '&#60;a &#34;b&#34;&#62;');
@@ -75,13 +93,25 @@ test('Site : pages produites, contenu des sources échappé, mois vide refusé',
   const y = readYear(year(ids.map(i => `${i};2026-11-01;1;2026-12-09;`), ids.map(i => op(i, 1, i % 2 ? 'Compra à vista' : 'Venda à vista', i))));
   const files = build({ years: [y], insiders: [row({ owners: [{ cik: '1', name: '<script>x', roles: [] }] })], now: '2026-12-20T00:00:00Z' });
   assert.match(files['index.html'], /Controladores da Empresa 25 compraram/); assert.ok(!files['index.html'].includes('<script>x'));
-  assert.ok(files['empresa/empresa-1.html'] && files['sitemap.xml'].includes('/empresa/empresa-1<'));
+  assert.ok(files['empresa/empresa-1.html'] && files['sitemap.xml'].includes('/mes/2026-11<'));
   assert.ok(!Object.values(files).some(t => / style="/.test(t)));
+  assert.match(files['mes/2026-11.html'], /25 empresas/); assert.ok(files['ano/2026.html'] && files['grupo/controladores.html'] && files['pessoa/script-x.html'] && files['guia/' + GUIDES[0].id + '.html']);
+  // Page presque vide : consultable, mais ni indexée ni dans le plan du site. Un nom reçu d'une source reste échappé.
+  const many = readYear(year(ids.map(i => `${i};2026-11-01;1;2026-12-09;`), ids.flatMap(i => Array.from({ length: i === 1 ? 5 : 1 }, () => op(i, 1, 'Compra à vista', 10)))));
+  const site = build({ years: [many], insiders: [], now: '2026-12-20T00:00:00Z' });
+  assert.ok(site['sitemap.xml'].includes('/empresa/empresa-1<') && !site['sitemap.xml'].includes('/empresa/empresa-2<')); assert.match(site['empresa/empresa-2.html'], /noindex,follow/);
+  // Tous les liens internes mènent à une page produite.
+  const known = new Set(Object.keys(files));
+  for (const [name, html] of Object.entries(files)) if (name.endsWith('.html')) for (const [, url] of html.matchAll(/<a [^>]*href="(\/[^"#]*)"/g)) assert.ok(known.has(fileFor(url)), `${name} : ${url}`);
   const few = readYear(year(['1;2026-11-01;1;2026-12-09;'], [op(1, 1, 'Compra à vista', 5)]));
   assert.throws(() => build({ years: [few], insiders: [], now: '2026-12-20T00:00:00Z' }), /anormalement vide/);
 });
 test('Worker : chemins limités, adresse de test non indexée', async () => {
   assert.equal(fileFor('/empresa/vale'), 'empresa/vale.html'); assert.equal(fileFor('/empresa/../x'), null); assert.equal(fileFor('/autre'), null);
+  assert.equal(fileFor('/mes/2026-11'), 'mes/2026-11.html'); assert.equal(fileFor('/midia/rio.mp4'), 'midia/rio.mp4'); assert.equal(fileFor('/midia/x.svg'), null);
+  const bytes = new Uint8Array([0, 1, 2, 3, 4]).buffer, part = range => { const s = slice(bytes, range); return s && [s.status, s.body && [...new Uint8Array(s.body)], s.headers['content-range']]; };
+  assert.deepEqual(part('bytes=0-1'), [206, [0, 1], 'bytes 0-1/5']); assert.deepEqual(part('bytes=3-'), [206, [3, 4], 'bytes 3-4/5']); assert.deepEqual(part('bytes=-2'), [206, [3, 4], 'bytes 3-4/5']);
+  assert.deepEqual(part('bytes=9-'), [416, null, 'bytes */5']); assert.equal(part(null), null);
   const r = await worker.fetch(new Request('https://webjornal.exemplo.workers.dev/robots.txt'), {}, {});
   assert.match(await r.text(), /Disallow: \//);
   assert.equal((await worker.fetch(new Request('https://webjornal.com/nada'), {}, {})).status, 404);

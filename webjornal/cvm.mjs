@@ -61,7 +61,7 @@ export function readYear(zip) {
     if (x.Tipo_Ativo !== 'Ações' && x.Tipo_Ativo !== 'Units') continue;
     const quantity = Number(x.Quantidade) || 0, price = Number(x.Preco_Unitario) || 0;
     rows.push({ cnpj: x.CNPJ_Companhia, name: x.Nome_Companhia, month: x.Data_Referencia.slice(0, 7),
-      body: x.Tipo_Cargo.replace(/ ou Vinculado$/, ''), date: x.Data_Movimentacao, sens, quantity, price,
+      body: x.Tipo_Cargo.replace(/ ou Vinculado$/, '') || 'Grupo não informado', date: x.Data_Movimentacao, sens, quantity, price,
       value: Number(x.Volume) || quantity * price, kind: x.Caracteristica_Valor_Mobiliario });
   }
   const filings = [...forms.values()].map(d => ({ cnpj: d.CNPJ_Companhia, month: d.Data_Referencia.slice(0, 7),
@@ -70,17 +70,23 @@ export function readYear(zip) {
 }
 
 // Prix aberrant (plus de cinq fois au-dessus ou au-dessous de la médiane du même titre) : ligne gardée et
-// signalée, mais exclue des totaux et des classements.
+// signalée, mais exclue des totaux et des classements. Quand le mois n'a pas assez de prix, la référence est la
+// médiane de l'année, avec un seuil plus large (vingt fois) pour ne pas écarter une vraie variation de cours.
 export function flagPrices(rows) {
-  const groups = new Map();
+  const groups = new Map(), yearly = new Map();
   for (const r of rows) if (r.price) {
     const key = r.cnpj + '|' + r.kind + '|' + r.month;
     groups.set(key, [...(groups.get(key) || []), r.price]);
+    const year = key.slice(0, -3);
+    if (!yearly.has(year)) yearly.set(year, []);
+    yearly.get(year).push(r.price);
   }
+  for (const [key, prices] of yearly) yearly.set(key, prices.length >= 5 ? median(prices) : 0);
   for (const r of rows) {
     const prices = groups.get(r.cnpj + '|' + r.kind + '|' + r.month);
     const ratio = r.price && prices.length >= 3 ? r.price / median(prices) : 1;
-    r.suspect = ratio > 5 || ratio < 0.2;
+    const usual = yearly.get(r.cnpj + '|' + r.kind + '|' + r.month.slice(0, 4)), wide = r.price && usual ? r.price / usual : 1;
+    r.suspect = ratio > 5 || ratio < 0.2 || wide > 20 || wide < 0.05;
   }
   return rows;
 }
