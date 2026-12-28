@@ -1,0 +1,43 @@
+// Guides : règles vérifiées dans les textes officiels cités en bas de chaque page (lus le 27 décembre 2026).
+const R44 = ['Resolução CVM 44, texto consolidado', 'https://conteudo.cvm.gov.br/export/sites/cvm/legislacao/resolucoes/anexos/001/resol044consolid.pdf'];
+const VLMO = ['CVM, base Valores Mobiliários Negociados e Detidos', 'https://dados.cvm.gov.br/dataset/cia_aberta-doc-vlmo'];
+const SEC = ['Regra final da SEC no Federal Register, 3 de março de 2026', 'https://www.federalregister.gov/documents/2026/03/03/2026-04202/holding-foreign-insiders-accountable-act-disclosure'];
+
+export const GUIDES = [
+  { id: 'o-que-e-um-insider', icon: 'pessoas', title: 'O que é um insider, e por que suas compras e vendas são públicas',
+    lead: 'Insider não é sinônimo de crime. É quem está por dentro: o controlador, o conselheiro, o diretor.',
+    body: [['Quem são', 'São as pessoas que decidem ou fiscalizam os rumos da companhia: acionistas controladores, membros do conselho de administração, da diretoria e do conselho fiscal, e pessoas ligadas a eles.'],
+      ['Comprar e vender é permitido', 'Um conselheiro pode comprar ações da própria empresa, como qualquer pessoa. O que a regra proíbe é usar informação relevante que o mercado ainda não conhece para obter vantagem. Isso se chama uso de informação privilegiada, ou insider trading.'],
+      ['Por que tudo é declarado', 'Os administradores devem informar à companhia o que têm e o que negociam em ações dela. A companhia envia esses dados à CVM, que publica o movimento por grupo, sem o nome das pessoas. É essa base que o Webjornal lê.'],
+      ['Como usar essa informação', 'Olhe o conjunto, não uma operação isolada. Vários diretores comprando em meses diferentes dizem mais do que uma única venda. E o motivo de cada negócio quase nunca está no documento.']], sources: [R44, VLMO] },
+  { id: 'periodo-vedado', icon: 'calendario', title: 'Período vedado: quando os insiders não podem negociar',
+    lead: 'Antes de cada balanço existe uma janela de silêncio. Ela explica por que as compras se concentram em certos meses.',
+    body: [['A regra dos 15 dias', 'Nos 15 dias que antecedem a divulgação das informações trimestrais e das demonstrações financeiras anuais, a companhia, os controladores, os diretores e os membros dos conselhos não podem negociar as ações dela. A proibição vale mesmo que a pessoa não conheça o conteúdo do resultado.'],
+      ['E no dia do resultado?', 'O dia da divulgação não entra na conta dos 15 dias, mas nele só é possível negociar depois que os números forem publicados.'],
+      ['Há exceções', 'A norma prevê casos específicos, como obrigações assumidas antes do período. Por isso uma operação nessa janela não prova, sozinha, uma irregularidade.'],
+      ['O efeito nos dados', 'Quando a janela abre de novo, logo após os resultados, é comum ver várias operações próximas. Compare sempre com os mesmos meses de outros anos antes de concluir que algo mudou.']], sources: [R44] },
+  { id: 'como-ler-uma-venda', icon: 'equilibrio', title: 'Um diretor vendeu ações: devo me preocupar?',
+    lead: 'Uma venda chama a atenção e às vezes assusta. Antes de reagir, faça quatro perguntas simples.',
+    body: [['Quem vendeu?', 'Uma oferta do controlador, um fundo que encerra o investimento e um diretor que recebeu ações como parte do salário são situações muito diferentes. A página de cada empresa separa os grupos.'],
+      ['Quanto, perto do habitual?', 'Compare com o histórico: um valor alto em reais pode ser comum para aquele grupo. As barras por ano ajudam a ver isso em segundos.'],
+      ['Foi uma vez ou é uma sequência?', 'Uma única data costuma ser uma oferta ou uma necessidade pessoal. Vendas repetidas, por vários grupos, merecem mais atenção.'],
+      ['Existe outro motivo?', 'Pagar impostos, comprar uma casa, organizar a sucessão, diversificar o patrimônio: a vida acontece também para quem dirige empresas. O documento oficial raramente traz o motivo.']], sources: [VLMO] },
+  { id: 'como-ler-uma-compra', icon: 'compra', title: 'Insiders comprando ações: o que isso diz, e o que não diz',
+    lead: 'Há muitos motivos para vender e menos motivos para comprar. Ainda assim, uma compra não é uma promessa.',
+    body: [['O que ela mostra', 'Alguém que conhece a empresa colocou dinheiro próprio nela, àquele preço. É uma informação útil, sobretudo quando várias pessoas fazem o mesmo.'],
+      ['O que ela não mostra', 'Não mostra o prazo da pessoa, nem o tamanho do resto do patrimônio dela. Quem está dentro também erra sobre o preço.'],
+      ['Cuidado com as reorganizações', 'Um controlador pode comprar de outra empresa do mesmo grupo, ou em uma oferta de fechamento de capital. O valor é enorme, mas o sinal é outro. Verifique a data e o número de operações.'],
+      ['Um bom hábito', 'Anote o preço médio das compras e volte à página no mês seguinte. A pergunta útil não é se o insider comprou, mas se continua comprando.']], sources: [VLMO] },
+  { id: 'formulario-4-empresas-brasileiras', icon: 'documento', title: 'Formulário 4: a declaração com nome das empresas brasileiras nos EUA',
+    lead: 'Desde 18 de março de 2026, diretores e conselheiros de empresas estrangeiras registradas nos Estados Unidos declaram seus negócios com nome e cargo.',
+    body: [['O que mudou', 'Uma lei americana, a Holding Foreign Insiders Accountable Act, estendeu essa obrigação aos diretores e conselheiros de emissores estrangeiros com ações registradas nos Estados Unidos. É o caso de várias empresas brasileiras.'],
+      ['O que está no formulário', 'O nome, a função, a data, a quantidade, o preço e, quando existe, um plano de negociação programado com antecedência.'],
+      ['Quem fica de fora', 'Os acionistas com mais de 10% do capital de emissores estrangeiros foram excluídos dessa obrigação. Para os controladores, a fonte continua sendo a CVM.'],
+      ['Atenção à moeda', 'Algumas declarações trazem valores em reais e não em dólares. O Webjornal só mostra a moeda quando o documento permite confirmá-la.']], sources: [SEC, ['SEC EDGAR, busca de documentos', 'https://www.sec.gov/edgar/search/']] },
+  { id: 'cvm-ou-sec', icon: 'lupa', title: 'CVM ou SEC: qual fonte mostra o quê',
+    lead: 'As duas são oficiais e se completam. Uma cobre quase todo o mercado, a outra dá os nomes.',
+    body: [['CVM: ampla e mensal', 'Cobre as companhias abertas brasileiras. Mostra data, quantidade, preço e grupo interno, não a pessoa. A companhia informa o movimento até 10 dias depois do fim do mês em que ele ocorreu.'],
+      ['SEC: com nome e mais rápida', 'Cobre as empresas brasileiras com ações registradas nos Estados Unidos. O formulário 4 traz nome e cargo e deve ser entregue, em regra, em até dois dias úteis.'],
+      ['Por que os totais não batem', 'Os prazos, os títulos e as pessoas obrigadas a declarar são diferentes. Por isso o Webjornal nunca soma as duas fontes.'],
+      ['Qual abrir primeiro', 'Para a tendência de uma empresa, comece pela página dela, com o histórico da CVM. Para saber quem fez o quê nesta semana, veja as declarações com nome.']], sources: [R44, SEC, VLMO] },
+];

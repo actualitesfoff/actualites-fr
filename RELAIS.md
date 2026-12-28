@@ -4,6 +4,31 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Webjornal, contenu enrichi, pages juridiques et domaine (28 décembre 2026, Claude)
+- Demande du porteur du projet : plus de détail, de texte et de données, longue traîne rapide, toutes les pages juridiques dans le pied de page. Isolé dans webjornal/, aucun coût, aucune dépendance.
+- Domaine : https://www.webjornal.com répond (adresse canonique avec www). Une règle de la zone Cloudflare renvoie la racine vers www ; l'ancien Worker renvoyait www vers la racine, d'où une boucle, corrigée par le Worker déployé le 28 décembre.
+- Fait : comptes, actionnaires, rémunération et communiqués de la CVM ; 12 classements, faits marquants, glossaire, flux RSS, 17 pages institutionnelles et juridiques, formulaire de contact avec boîte privée, signalement IndexNow.
+- Constaté sur les fichiers réels : 2 029 pages dans le plan du site en production, signalées à IndexNow (HTTP 200, passage 52201868598), aucun lien interne cassé ni titre en double.
+- Défauts des sources écartés : positions comptées plusieurs fois (Petrobras, novembre 2025), flottant incompatible avec le contrôle, rémunération prévisionnelle de l'exercice en cours.
+- Tests : voir la PR 48 pour la sortie de CI ; `npm test` local 187 réussis, 0 échec ; `npm run build` réussi ; rendu contrôlé à 1360 et 390 px.
+- Reste : fusion de la PR 48 (sans elle, pas de mise à jour planifiée), Search Console, relecture du portugais par un Brésilien, lecture des pages juridiques par un avocat brésilien.
+
+## Webjornal, refonte visuelle et longue traîne (27 décembre 2026, Claude)
+- Demande du porteur du projet : photos, vidéos, animations et icônes animées, style brésilien haut de gamme, et longue traîne. Toujours isolé dans webjornal/, aucun coût, aucune dépendance.
+- Fait : vidéos et photos Pexels (numéros dans webjornal/README.md), polices servies par le site, icônes animées, vague de Copacabana ; animations coupées si la personne les limite, bouton de pause. Historique CVM complet depuis décembre 2018, secteurs et codes de négociation. Pages sociétés, secteurs, mois, années, groupes, personnes et six guides sourcés.
+- Constaté sur les fichiers réels du 27 décembre : 580 pages générées, 519 dans le plan du site ; les sociétés de moins de cinq opérations restent hors indexation.
+- Prix isolé aberrant (Petrobras, février 2025, 0,39 R$) : comparé à la médiane annuelle quand le mois compte trop peu de prix.
+- Tests : `npm test` 183 réussis après fusion de main, 0 échec ; `npm run build` réussi ; 580 pages sans lien interne cassé ; rendu contrôlé à 1360, 390 et 360 px sans débordement ni erreur.
+- Reste : fusion de la PR 48, relecture du portugais par un Brésilien, serveurs de noms de webjornal.com, puis Search Console. Aucun trafic possible avant.
+
+## Webjornal, version brésilienne (27 décembre 2026, Claude)
+- Demande du porteur du projet : adapter le site au Brésil sous webjornal.com, avec mise à jour automatique. Code isolé dans webjornal/, workflow webjornal.yml, branche orpheline webjornal-site relayée par le Worker Cloudflare webjornal (offre gratuite, aucun KV). Aucun fichier du site Actualites.fr modifié, aucune requête supplémentaire à la SEC.
+- Sources : CVM (jeu VLMO, ODbL, mensuel, par organe, sans nom) et formulaires 4 déjà collectés dans donnees.
+- Tests locaux : 175/175 après fusion de main, build réussi. Fixtures fictives, pour la logique seulement.
+- Devise et rectificatifs 4/A : traités dans webjornal/sec.mjs (Cosan en réaux, Santander Brasil 34 867 $ après rectification), vérifiés sur l'adresse de test le 27 décembre. Voir aussi les PR 46 et 47 pour Actualites.fr.
+- Constaté : passage du workflow Webjornal 52135897873 réussi sur la branche ; https://webjornal.thonetalexis.workers.dev répond (non indexé). Le passage planifié ne démarre qu'après fusion dans main.
+- Reste : relecture du portugais par un Brésilien, branchement du domaine webjornal.com.
+
 ## Formulaires 4 rectifiés (27 décembre 2026, Claude)
 - Constat : un 4/A s'ajoutait à la déclaration d'origine. L'accueil affichait une vente Star Bulk de 112,68 M$, rectifiée par le déclarant à 56 340 $ ; Santander Brasil 348 674 400 $ (34 867 $ rectifiés) ; Farmers & Merchants Bancshares 13 065 266 $ (prix de 18,67 $ et non 1 867 $).
 - Fait : `sansRemplacees` (`lib/form4.mjs`), appliqué aux pages, aux classements et à la lettre. Une ligne rectifiée remplace une seule ligne antérieure de même émetteur, déclarant, tableau, code, date, titre et quantité. L'état collecté garde tout. Le journal garde l'entrée d'origine sans son montant.
