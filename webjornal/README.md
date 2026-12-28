@@ -13,7 +13,7 @@ Images et vidéos de `midia/` : [Pexels](https://www.pexels.com/license/) (usage
 
 Contact : `worker.js` reçoit le formulaire et range les messages dans l'objet durable `Caixa` (SQLite, offre gratuite), effacés après douze mois. Lecture sur une adresse privée, `/caixa/<CAIXA_TOKEN>` ; le jeton est un secret du Worker, jamais écrit dans le dépôt. Aucun e-mail d'alerte. Après un changement de `worker.js`, le redéployer à la main sur Cloudflare (liaisons `CAIXA` et `CAIXA_TOKEN` à conserver).
 
-Référencement : `sitemap.xml`, `feed.xml`, `llms.txt`, et `avisar.mjs` qui signale à IndexNow les pages dont l'empreinte a changé (`paginas.json`). Google n'utilise pas IndexNow : il faut la Search Console.
+Référencement : `sitemap.xml`, `feed.xml`, `llms.txt`, et `avisar.mjs` qui signale à IndexNow les pages dont l'empreinte (`paginas.json`) diffère du dernier envoi accepté (`avisadas.json`). Google n'utilise pas IndexNow : il faut la Search Console.
 
 `gerar.mjs` produit les pages ; le workflow `webjornal.yml` les publie deux fois par jour sur la branche orpheline `webjornal-site`, que relaie `worker.js`. Si une source échoue, le workflow s'arrête et la version précédente reste en ligne.
 

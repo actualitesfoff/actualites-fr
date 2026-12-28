@@ -38,20 +38,29 @@ jobs:
           mkdir saida
           BASE="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/webjornal-site"
           curl -fsS -o saida/dados.json "$BASE/dados.json" || { rm -f saida/dados.json; echo "Première exécution."; }
-          curl -fsS -o antes.json "$BASE/paginas.json" || rm -f antes.json
+          curl -fsS -o saida/avisadas.json "$BASE/avisadas.json" || rm -f saida/avisadas.json
       - name: Génération
         run: node code/webjornal/gerar.mjs --estado donnees/state/records.json --saida saida
       - name: Publication sur la branche webjornal-site
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          cat > publier.sh <<'FIN'
+          set -e
           cd saida
+          rm -rf .git
           git init -q
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Webjornal du $(date -u +%Y-%m-%dT%H:%MZ)"
           AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push -q -f "https://github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/webjornal-site
           echo "Publié."
+          FIN
+          bash publier.sh
       - name: Signalement des pages nouvelles ou modifiées (IndexNow)
         continue-on-error: true
-        run: node code/webjornal/avisar.mjs antes.json saida/paginas.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node code/webjornal/avisar.mjs saida/avisadas.json saida/paginas.json
+          if cmp -s saida/avisadas.json saida/paginas.json; then bash publier.sh; fi
