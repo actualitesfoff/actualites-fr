@@ -89,7 +89,7 @@ test('Dassault Systèmes : deux cessions liées à un plan, regroupées en vente
 
 test('toutes les déclarations réelles se lisent sans erreur', () => {
   const files = readdirSync(dir).filter(f => f.endsWith('.txt'));
-  assert.equal(files.length, 11);
+  assert.equal(files.length, 15);
   for (const f of files) assert.ok(parseDeclarationText(readFileSync(new URL(f, dir), 'utf8')).transactions.length >= 1, f);
   assert.throws(() => parseDeclarationText('texte quelconque'));
 });
@@ -98,4 +98,19 @@ test('pdftotext : le PDF réel donne le texte de référence', { skip: !hasPdfto
   const pdf = readFileSync(new URL('2026DD1165147.pdf', dir));
   assert.equal(await pdfToText(pdf), text('2026DD1165147'));
   await assert.rejects(pdfToText(Buffer.from('pas un pdf')));
+});
+
+test('Déclarations de financement réelles : options, champs inversés, vente à terme', () => {
+  const lire = n => amfRows(parseDeclarationText(text(n)), { url: null, publishedAt: '2026-04-01T00:00:00.000Z' })[0];
+  const options = lire('2026DD1095783');
+  assert.deepEqual([options.direction, options.codeLabel, options.value], ['autre', 'Mise en place d’une couverture par options', null]);
+  const inverse = lire('2026DD1097729');
+  assert.deepEqual([inverse.shares, inverse.price, inverse.value], [5_000_000, 103.41, 517_050_000]);
+  assert.ok(inverse.flags.includes('prix_volume_inverses'));
+  const terme = lire('2026DD1104322');
+  assert.deepEqual([terme.direction, terme.codeLabel], ['autre', 'Vente à terme et nantissement (financement)']);
+  const achat = lire('2026DD1092347');
+  assert.deepEqual([achat.direction, achat.shares, achat.value, achat.owners[0].personneMorale.lieeA], ['achat', 182_882, 99_969_171.71, 'Bernard Arnault']);
+  assert.throws(() => listURL({ jeton: 'RS1&x=1' }));
+  assert.match(listURL({ jeton: 'RS00001689' }), /\?Jetons=RS00001689&TypesInformation=DD/);
 });

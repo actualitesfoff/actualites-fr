@@ -1,0 +1,57 @@
+2026DD1095783
+FR0013326246 - DD191127
+
+18 février 2026
+
+INFORMATION
+Déclaration individuelle relative aux opérations des personnes
+mentionnées à l’article L.621-18-2 du Code monétaire et financier sur les titres de la société
+
+LA PRESENTE NOTIFICATION N’A PAS FAIT L’OBJET D’UN CONTROLE DE L’AMF ET EST ETABLIE
+SOUS LA RESPONSABILITE EXCLUSIVE DU DECLARANT.
+
+NOM /FONCTION DE LA PERSONNE EXERCANT DES RESPONSABILITES DIRIGEANTES OU DE LA
+PERSONNE ETROITEMENT LIEE :
+ROCK INVESTMENT SAS personne morale liée à Xavier Niel, Membre du Conseil de Surveillance
+
+NOTIFICATION INITIALE / MODIFICATION:
+Notification initiale
+
+COORDONNEES DE L’EMETTEUR
+NOM : UNIBAIL-RODAMCO-WESTFIELD SE
+LEI : 969500SHQITWXSIS7N89
+
+DETAIL DE LA TRANSACTION
+DATE DE LA TRANSACTION : 13 février 2026
+LIEU DE LA TRANSACTION : Hors plateforme de négociation
+NATURE DE LA TRANSACTION : Acquisition
+DESCRIPTION DE L’INSTRUMENT FINANCIER : Action
+INFORMATION DETAILLEE PAR OPERATION
+
+PRIX UNITAIRE : 0.0000 Euro
+VOLUME : 5 000 000.0000
+
+INFORMATIONS AGREGEES
+
+PRIX : 0.0000 Euro
+VOLUME : 5 000 000.0000
+TRANSACTION LIEE A L’EXERCICE DE PROGRAMMES D’OPTIONS SUR ACTIONS OU SUR UNE ATTRIBUTION
+D’ACTIONS GRATUITES OU DE PERFORMANCES : NON
+DATE DE RECEPTION DE LA NOTIFICATION : 18 février 2026
+COMMENTAIRES :
+L’opération consiste en la mise en place un accord de type « collar » conclu entre Rock Investment SAS et un établissement
+financier au titre duquel l’établissement financier a consenti des options de vente à Rock Investment SAS et Rock Investment SAS a
+consenti à l’établissement financier des options d’achat portant sur un nombre maximum de 5.000.000 actions URW. Dans ce
+cadre, Rock Investment SAS a octroyé un nantissement au profit de l’établissement financier portant sur un nombre maximum de
+
+5.000.000 actions URW, ces actions nanties sont empruntées par l’établissement financier selon les modalités prévues par l’accord.
+Le nombre définitif d’options concernées ainsi que le prix unitaire et le montant de l’opération ne seront connus qu’à l’issue d’une
+période fixée dans ledit accord. Une déclaration individuelle modificative sera publiée dès que ces éléments auront été déterminés.
+"Les données à caractère personnel collectées par le biais de ce formulaire font l’objet d’un traitement informatique réservé à l’usage exclusif de
+l’AMF pour l’accomplissement de ses missions. En application du règlement (UE) n° 2016/679 du 27 avril 2016 et de la loi n° 78-17 du 6 janvier 1978,
+le droit d’accès et le cas échéant, de rectification, d’effacement, d’opposition ou de limitation du traitement des données personnelles des personnes
+physiques les concernant, peut être exercé par courrier à l’adresse suivante : AMF - Délégué à la protection des données - 17 place de la Bourse,
+75002 Paris ; et via le formulaire « données personnelles » accessible sur le site internet de l’AMF. Vous pouvez également introduire une
+réclamation au sujet du traitement de vos données auprès de la CNIL."
+
+
