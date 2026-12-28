@@ -1,0 +1,54 @@
+2026DD1097729
+FR0013326246 - DD191283
+
+27 février 2026
+
+INFORMATION
+Déclaration individuelle relative aux opérations des personnes
+mentionnées à l’article L.621-18-2 du Code monétaire et financier sur les titres de la société
+
+LA PRESENTE NOTIFICATION N’A PAS FAIT L’OBJET D’UN CONTROLE DE L’AMF ET EST ETABLIE
+SOUS LA RESPONSABILITE EXCLUSIVE DU DECLARANT.
+
+NOM /FONCTION DE LA PERSONNE EXERCANT DES RESPONSABILITES DIRIGEANTES OU DE LA
+PERSONNE ETROITEMENT LIEE :
+ROCK INVESTMENT SAS personne morale liée à Xavier Niel, Membre du Conseil de Surveillance
+
+NOTIFICATION INITIALE / MODIFICATION:
+Notification initiale
+
+COORDONNEES DE L’EMETTEUR
+NOM : UNIBAIL-RODAMCO-WESTFIELD SE
+LEI : 969500SHQITWXSIS7N89
+
+DETAIL DE LA TRANSACTION
+DATE DE LA TRANSACTION : 24 février 2026
+LIEU DE LA TRANSACTION : Hors plateforme de négociation
+NATURE DE LA TRANSACTION : Acquisition
+DESCRIPTION DE L’INSTRUMENT FINANCIER : Action
+INFORMATION DETAILLEE PAR OPERATION
+
+PRIX UNITAIRE : 5 000 000.0000 Euro
+VOLUME : 103.4100
+
+INFORMATIONS AGREGEES
+
+PRIX : 5 000 000.0000 Euro
+VOLUME : 103.4100
+TRANSACTION LIEE A L’EXERCICE DE PROGRAMMES D’OPTIONS SUR ACTIONS OU SUR UNE ATTRIBUTION
+D’ACTIONS GRATUITES OU DE PERFORMANCES : NON
+DATE DE RECEPTION DE LA NOTIFICATION : 27 février 2026
+COMMENTAIRES :
+Rock Investment a acquis 5.000.000 actions URW pour un montant total de 517 millions d'euros soit un prix par action de 103.41
+euros et a octroyé un nantissement sur ces actions au profit d'un établissement financier.
+Dans le même temps, Rock Investment a conclu un contrat de couverture avec un établissement financier portant sur l'acquisition
+
+de 5.000.000 options de vente et la vente de 5.000.000 options d'achat.
+"Les données à caractère personnel collectées par le biais de ce formulaire font l’objet d’un traitement informatique réservé à l’usage exclusif de
+l’AMF pour l’accomplissement de ses missions. En application du règlement (UE) n° 2016/679 du 27 avril 2016 et de la loi n° 78-17 du 6 janvier 1978,
+le droit d’accès et le cas échéant, de rectification, d’effacement, d’opposition ou de limitation du traitement des données personnelles des personnes
+physiques les concernant, peut être exercé par courrier à l’adresse suivante : AMF - Délégué à la protection des données - 17 place de la Bourse,
+75002 Paris ; et via le formulaire « données personnelles » accessible sur le site internet de l’AMF. Vous pouvez également introduire une
+réclamation au sujet du traitement de vos données auprès de la CNIL."
+
+

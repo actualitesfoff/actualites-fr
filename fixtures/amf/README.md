@@ -20,8 +20,16 @@ référence aux tests du lecteur. Documents publics ; usage limité aux tests, j
 | `2026DD1164982.pdf` | `https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1164982/08A531E5BA2B57F6DF1BD8012112BAAC4DE5321FF4BE672995CBE57F21D8326A.pdf` | `6fe211f4d9472d73643c84c3f6e9cbc9d370e73bfb0e49c2942abab9095308da` |
 | `2026DD1165147.pdf` | `https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1165147/A425F0191623734BB94BAE6F1DCD4EDED9D6F6C4EE266F43D0E0E92075AA7385.pdf` | `a7239cb6983ed0869044ebfbf1f9b90448e4d5bfc7a0aa7d173b3e1f3904b6d6` |
 | `2026DD1165220.pdf` | `https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1165220/08585306661CE2FF7E84218DB674E84960C90C60599368F7698031BBBB778319.pdf` | `6ffcf78863298363c99cdf4d169b8dcbd196538d46869156a74372353d9a38e9` |
+| `2026DD1092347.pdf` | `https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1092347/362CD82865F4454F0C7C846564E7773C55031E6FDD9CA616356DC6949C246164.pdf` | `60caaba846d9aea9aa9bd027c1ba6df4b25f0997655eb93c0fd2e88b475d22a6` |
+| `2026DD1095783.pdf` | `https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1095783/6D97D18A3D579203A50AC1365B7540740441F2A773C59509613691A3E5711235.pdf` | `4b30c412284f7097368c535cb0d079e4a06e3f7855a2d56923d7e67d3042879f` |
+| `2026DD1097729.pdf` | `https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1097729/5D8783818CE47D3CC1E8AED698454DEBEE82D37919E213582DDE9358FA14E083.pdf` | `e7cc2e41396c685c4e4357bf3e38e0c5dea1befa17b3aabff4bb78510a5961e6` |
+| `2026DD1104322.pdf` | `https://bdif.amf-france.org/back/api/v1/documents/2026/2026DD1104322/D618C1DB7E7DFBF89B47E966853B3BD4A8ED36DE1F785D2FA37D8E4FD3412024.pdf` | `471857561af510fa298113d9fbd28cfed8a08d1d9d3ecdc7265984de9387c652` |
+
+Les quatre derniers documents ont été téléchargés le 28 décembre 2026.
 
 Cas couverts : cession sur le marché (Air Liquide, Unibail-Rodamco-Westfield), cessions liées à un plan d'actions de
 performance (Dassault Systèmes, deux dirigeants le même jour), remises d'actions de performance (Wendel, AXA), achat
 sur le marché (Nexans), souscription (Eramet), acquisition hors marché par une personne morale liée (Ubisoft),
 parts de fonds d'actionnariat salarié (TotalEnergies), aller-retour du même jour déclaré tardivement (Elior).
+Ajouts du 28 décembre : achat par une société liée (Financière Agache sur LVMH) et trois déclarations de Rock Investment sur
+Unibail-Rodamco-Westfield (accord d'options sans prix, prix et volume inversés, vente à terme avec nantissement).

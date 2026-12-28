@@ -1,8 +1,10 @@
 // Registres croisés : données fictives, uniquement pour tester la logique de calcul et d'insertion.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { normName } from '../lib/identity.mjs';
 import { buildDirectory } from '../lib/pages.mjs';
-import { loadLinks, milliardairesData } from '../lib/milliardaires.mjs';
+import { groupList, loadLinks, milliardairesData } from '../lib/milliardaires.mjs';
 import { addCroisements, croiser, csv, prixDeclares, prixProche } from '../lib/croisements.mjs';
 import worker, { inserer } from '../site/_worker.js';
 
@@ -73,4 +75,27 @@ test('Worker : fragment inséré dans la fiche, montants en $ intacts, fiche inc
   assert.equal((await servir('sans')).headers.get('cache-control'), null);
   assert.ok((await lire('avec')).includes(bloc));
   assert.doesNotMatch(await lire('sans'), /croisement/);
+});
+
+test('France : achats par des sociétés liées, nantissements, autres déclarants à part', () => {
+  const f = { name: 'Fictif & family', display: 'Fictif et famille', rank: 1, netWorthUsdBn: 1, slug: 'fictif', url: 'https://actualites.fr/milliardaires/fictif/', groupes: [] };
+  const links = loadLinks({ sec: {}, amf: { 'Fictif & family': { emetteur: 'Groupe', motifEmetteur: '\\bgroupe test\\b', noms: ['fictif'] } }, groupes: [{ nom: 'Groupe Test', pays: 'FR', motif: '\\bgroupe test\\b', milliardaires: ['Fictif & family'] }] });
+  const dd = (nom, lieeA, x) => ({ ...op({ date: '2026-12-01', shares: 10, code: 'AMF', ...x }), source: 'amf', url: 'https://bdif.amf-france.org/x', currency: 'Euro',
+    issuer: { name: 'GROUPE TEST', lei: '969500SHQITWXSIS7N89', isin: null }, owners: [{ cik: nom, name: nom, roles: ['Président'], personneMorale: lieeA ? { lieeA } : null }] });
+  const rows = [dd('HOLDING société anonyme', 'Jean Fictif', { direction: 'achat', value: 2e6, codeLabel: 'Achat sur le marché' }), dd('Anne Fictif', null, { codeLabel: "Nantissement d'un compte-titres", value: null }),
+    dd('Autre Personne', null, { direction: 'vente', value: 5e6, codeLabel: 'Cession sur le marché' })];
+  const dir = buildDirectory(rows, {});
+  const [r] = croiser({ dir, links, state: {}, nowIso, md: milliardairesData(rows, { forbes: [f], links, portfolio: { companies: [] }, dir, nowIso }) }).fortunes;
+  assert.deepEqual([r.acquisitions.length, r.acquisitions[0].valeur, r.acquisitions[0].declarants], [1, 2e6, ['HOLDING']]);
+  assert.equal(r.nantis.n, 1);
+  assert.deepEqual(r.groupes[0].vendeurs.map(v => v.nom), ['Autre Personne']);
+  assert.equal(r.groupes[0].acheteurs.length, 0);
+});
+
+test('Configuration : chaque groupe français ne désigne qu’un émetteur (LVMH et Christian Dior séparés)', () => {
+  const lire = f => JSON.parse(readFileSync(new URL('../config/' + f, import.meta.url), 'utf8'));
+  const groupes = groupList({ portfolio: lire('portfolio.json'), config: lire('milliardaires.json') }).filter(g => g.motif);
+  for (const [nom, attendu] of [['LVMH MOET HENNESSY-LOUIS VUITTON', 'LVMH'], ['CHRISTIAN DIOR SE', 'Christian Dior'], ['UNIBAIL-RODAMCO-WESTFIELD SE', 'Unibail-Rodamco-Westfield']]) {
+    assert.deepEqual(groupes.filter(g => new RegExp(g.motif, 'i').test(normName(nom))).map(g => g.nom), [attendu]);
+  }
 });

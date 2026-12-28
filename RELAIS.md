@@ -185,6 +185,17 @@ PR #31 déployée. Collectes AMF et FSMA fonctionnelles au contrôle du 20 déce
 
 ## Journal
 
+### 2026-12-28 10:45 UTC, Claude (Opus 5.6) : fortunes françaises dans les registres croisés
+- Demande du porteur du projet (28 déc.). Branche claude/fortunes-francaises. L'API de l'AMF répond de nouveau (61 appels, 0 erreur au passage de 09:16 UTC).
+- Collecte : `config/milliardaires.json` porte les jetons BDIF de LVMH, Christian Dior, L'Oréal, Kering et Unibail-Rodamco-Westfield. Leur liste (paramètre `Jetons`) est relue une fois par jour sur 395 jours, dans le plafond AMF_MAX_DOCS. L'historique repris n'alimente ni le journal ni le compteur du jour.
+- Rattachement : nom de famille du déclarant ou de la personne à laquelle la société déclarante est liée. Ajout de Xavier Niel (Rock Investment sur Unibail-Rodamco-Westfield).
+- Lecteur AMF corrigé sur pièces réelles (quatre fixtures) : accord d'options sans prix (2026DD1095783) lu à tort comme remise d'actions, vente à terme avec nantissement (2026DD1104322) lue à tort comme cession, prix et volume inversés (2026DD1097729) remis en ordre et signalés.
+- Constaté sur une copie de `donnees`, AMF réelle et autres sources coupées : historique complet en deux passages (66 puis 60 appels, 0 erreur), puis un appel par passage. Lignes AMF : 460 puis 535.
+- Résultats : Arnault, 659,5 M€ d'achats LVMH en 18 déclarations du 28 janv. au 12 mars 2026 ; Niel, 675 M€ d'acquisitions Unibail avec couverture par options ; Pinault, nantissement de 1 600 000 titres Kering par Artémis ; L'Oréal, aucune opération de la famille Bettencourt Meyers, seulement celles d'autres déclarants.
+- Tests exécutés : `npm test`, 190 réussis, 0 échec. Build : 40 fiches enrichies, 3652/3652 fiches atteignables. Fiche Arnault et synthèse contrôlées dans Chrome (1280 et 390 px).
+- Rattrapage du journal : PR #45 fusionnée le 24 déc. (`2985766`, run 51556217609 réussi), fiche Buffett constatée à jour.
+- Reste : Wertheimer (Chanel) et Besnier (Lactalis) sans déclaration AMF trouvée par recherche de nom.
+
 ### 2026-12-24 09:30 UTC, Claude (Opus 5.6) : registres croisés en production, cache des fiches
 - PR #44 fusionnée `dd840d0` avec l'accord du porteur du projet ; run Pages 51555412766 réussi. Constaté : `/fortunes-croisees/` 200, présente au plan du site, CSV de 26 opérations ; bloc présent sur 35 fiches sur 36.
 - Fiche Warren Buffett : copie en cache sans le bloc (`s-maxage=86400` hérité de l'ancien site, `cf-cache-status: HIT`) ; bloc présent avec un paramètre d'adresse et sur pages.dev. Correctif proposé sur claude/cache-fiches : une heure de cache partagé pour les fiches enrichies. À fusionner après accord.
