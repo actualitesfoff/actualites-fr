@@ -17,7 +17,7 @@ const PATTERNS = [[/^BANCO SANTANDER \(BRASIL\)/, 'Santander Brasil'], [/^BANCO 
   [/^MULTIPLAN/, 'Multiplan'], [/^GOL LINHAS/, 'Gol'], [/^M\. ?DIAS BRANCO/, 'M. Dias Branco'], [/^BANESTES/, 'Banestes'],
   [/^HAGA/, 'Haga'], [/^ORANJEBTC/, 'OranjeBTC'], [/^BANCO MERCANTIL (DO )?BRASIL/, 'Banco Mercantil do Brasil'], [/^REDE D.OR/, "Rede D'Or"],
   [/COELBA$/, 'Coelba'], [/COELCE$/, 'Enel Ceará'], [/FERBASA$/, 'Ferbasa'], [/COMG[ÁA]S$/, 'Comgás'], [/^SMARTFIT/, 'Smart Fit'],
-  [/^PORTO SEGURO/, 'Porto Seguro'], [/^ULTRAPAR/, 'Ultrapar'], [/^MELIUZ/, 'Méliuz'], [/^PDG REALTY/, 'PDG'], [/^JBS/, 'JBS'],
+  [/^PORTO SEGURO/, 'Porto Seguro'], [/^ULTRAPAR/, 'Ultrapar'], [/^MELIUZ/, 'Méliuz'], [/^PDG REALTY/, 'PDG'], [/^JBS N/, 'JBS N.V.'], [/^JBS/, 'JBS'], [/^PPLA/, 'PPLA'],
   // Noms sous lesquels le public cherche ces sociétés.
   [/SANEPAR$/, 'Sanepar'], [/SANEAMENTO DE MINAS GERAIS/, 'Copasa'], [/BANCO DO ESTADO DO RIO GRANDE DO SUL/, 'Banrisul'], [/BANCO DO ESTADO DO PARÁ/, 'Banpará'],
   [/BANCO DO ESTADO DE SERGIPE/, 'Banese'], [/BANCO DO NORDESTE/, 'Banco do Nordeste'], [/^PET CENTER/, 'Petz'], [/^UNIÃO PET/, 'Petz Cobasi'], [/PAGUE MENOS/, 'Pague Menos'], [/^DIMED/, 'Panvel'],
@@ -45,6 +45,7 @@ export function shortName(legal, long = false) {
     bare = bare.replace(/^(.+?)\s+S\.?\/?A\.?\s*(?=[\s-]).*$/i, '$1').replace(/ - EM LIQUIDAÇÃO$/i, '');
     bare = bare.replace(/^(.+?),?( EMPREENDIMENTOS IMOBILI[ÁA]RIOS| EMPREENDIMENTOS E PARTICIPA[ÇC][ÕO]ES| INCORPORADORA E CONSTRUTORA| PARTICIPA[ÇC][ÕO]ES( E EMPREENDIMENTOS| E INVESTIMENTOS)?)$/i, '$1');
   }
+  if (!long) bare = bare.replace(/\s+(E|DE|DA|DO|EM)$/, '');
   return bare.split(/\s+/).map((w, i) => UPPER.has(w) ? w : i && LOWER.has(w) ? w.toLowerCase()
     : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
 }

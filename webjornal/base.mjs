@@ -3,10 +3,15 @@ import { icon, wave } from './icones.mjs';
 import { of } from './nomes.mjs';
 import { capital, day, esc, fullDay, json, money, num } from './formatos.mjs';
 
-export const SITE = 'https://webjornal.com';
+export const SITE = 'https://www.webjornal.com';
 // Version des fichiers de style et de script, fixée par gerar.mjs pour contourner le cache après un changement.
 export const assets = { v: '1' };
-const NAV = [['/empresas', 'Empresas'], ['/setores', 'Setores'], ['/meses', 'Mês a mês'], ['/pessoas', 'Com nome'], ['/guias', 'Guias']];
+const NAV = [['/empresas', 'Empresas'], ['/setores', 'Setores'], ['/meses', 'Mês a mês'], ['/rankings', 'Rankings'], ['/guias', 'Guias']];
+// Pied de page : quatre colonnes. Les pages juridiques sont décrites dans legal.mjs.
+const FOOTER = [['Explorar', [...NAV.slice(0, 4), ['/pessoas', 'Declarações com nome'], ['/fatos-relevantes', 'Fatos relevantes'], ['/mapa-do-site', 'Mapa do site']]],
+  ['Entender', [['/guias', 'Guias'], ['/glossario', 'Glossário'], ['/sobre', 'Quem somos'], ['/metodologia', 'Metodologia'], ['/fontes-e-licencas', 'Fontes e licenças'], ['/politica-editorial', 'Política editorial'], ['/automacao-e-ia', 'Automação e IA'], ['/publicidade-e-conflitos', 'Publicidade e conflitos']]],
+  ['Ajuda', [['/contato', 'Contato'], ['/correcoes', 'Correções'], ['/direito-de-resposta', 'Direito de resposta'], ['/acessibilidade', 'Acessibilidade'], ['/seguranca', 'Segurança']]],
+  ['Legal', [['/aviso-legal', 'Aviso ao investidor'], ['/termos-de-uso', 'Termos de uso'], ['/privacidade', 'Privacidade'], ['/seus-direitos', 'Seus direitos (LGPD)'], ['/cookies', 'Cookies'], ['/propriedade-intelectual', 'Propriedade intelectual'], ['/creditos', 'Créditos de imagens']]]];
 
 export function layout({ path, title, description, body, crumbs = [], hero = '', index = true, data = [] }) {
   const ld = [...data];
@@ -15,11 +20,11 @@ export function layout({ path, title, description, body, crumbs = [], hero = '',
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | Webjornal</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${SITE}${path}">${index ? '' : '<meta name="robots" content="noindex,follow">'}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/midia/cartao.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#07382f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307382f'/%3E%3Cpath d='M4 12q6-7 12 0t12 0M4 21q6-7 12 0t12 0' fill='none' stroke='%23f7c331' stroke-width='3.500'/%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Webjornal" href="/feed.xml"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307382f'/%3E%3Cpath d='M4 12q6-7 12 0t12 0M4 21q6-7 12 0t12 0' fill='none' stroke='%23f7c331' stroke-width='3.500'/%3E%3C/svg%3E">
 <link rel="preload" href="/midia/titulo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/estilo.css?v=${assets.v}"><script src="/webjornal.js?v=${assets.v}" defer></script>${ld.map(d => `<script type="application/ld+json">${json(d)}</script>`).join('')}</head>
 <body${hero ? ' class="com-capa"' : ''}><a class="pular" href="#conteudo">Ir para o conteúdo</a><header class="topo"><a class="logo" href="/">webjornal</a><nav aria-label="Principal">${NAV.map(([url, name]) => `<a href="${url}"${path === url ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav></header>
 ${hero}<main id="conteudo">${crumbs.length ? `<nav class="trilha" aria-label="Caminho"><p class="in"><a href="/">Início</a>${crumbs.map(([url, name]) => ` <span>/</span> <a href="${url}">${esc(name)}</a>`).join('')}</p></nav>` : ''}${body}</main>
-${wave('rodape-onda')}<footer><div class="in"><div><p class="logo">webjornal</p><p>Quem compra e quem vende por dentro das empresas brasileiras, a partir de documentos oficiais.</p></div><nav aria-label="Rodapé">${NAV.map(([url, name]) => `<a href="${url}">${name}</a>`).join('')}<a href="/sobre">Quem publica, método e privacidade</a></nav><p class="fonte">Fontes: <a href="https://dados.cvm.gov.br/dataset/cia_aberta-doc-vlmo">CVM, Valores Mobiliários Negociados e Detidos</a> e cadastro de companhias (licença <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>, seleção e cálculos do Webjornal, <a href="/dados.json">base derivada sob a mesma licença</a>), e SEC EDGAR, formulários 4. Informação, não recomendação de investimento.</p></div></footer></body></html>`;
+${wave('rodape-onda')}<footer><div class="in"><div><p class="logo">webjornal</p><p>Quem compra e quem vende por dentro das empresas brasileiras, a partir de documentos oficiais.</p></div><nav aria-label="Rodapé">${FOOTER.map(([title, links]) => `<div><h2>${title}</h2>${links.map(([url, name]) => `<a href="${url}">${name}</a>`).join('')}</div>`).join('')}</nav><p class="fonte">© 2026 DeepSci Labs LLC. Fontes: <a href="https://dados.cvm.gov.br/">CVM, Portal Dados Abertos</a> (licença <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>, seleção e cálculos do Webjornal, <a href="/dados.json">base derivada sob a mesma licença</a>), e SEC EDGAR, formulários 4. <a href="/aviso-legal">Informação, não recomendação de investimento</a>.</p></div></footer></body></html>`;
 }
 
 // Bandeau des pages intérieures : photo d'ambiance, jamais liée à une personne citée.

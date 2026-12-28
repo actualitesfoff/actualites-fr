@@ -7,7 +7,11 @@ import { currency, groupTrades, role, secTrades } from '../webjornal/sec.mjs';
 import { of, shortName, slug } from '../webjornal/nomes.mjs';
 import { esc, money } from '../webjornal/paginas.mjs';
 import { build } from '../webjornal/gerar.mjs';
-import worker, { fileFor, slice } from '../webjornal/worker.js';
+import worker, { INDEXNOW_KEY, fileFor, readForm, slice } from '../webjornal/worker.js';
+import { readAccounts, readNews, readReference } from '../webjornal/fundamentos.mjs';
+import { rankings } from '../webjornal/dossie.mjs';
+import { LEGAL } from '../webjornal/legal.mjs';
+import { changed } from '../webjornal/avisar.mjs';
 import { SECTORS, readSectors, readTickers, sector } from '../webjornal/cadastro.mjs';
 import { GUIDES } from '../webjornal/guias.mjs';
 
@@ -102,18 +106,60 @@ test('Site : pages produites, contenu des sources échappé, mois vide refusé',
   assert.ok(site['sitemap.xml'].includes('/empresa/empresa-1<') && !site['sitemap.xml'].includes('/empresa/empresa-2<')); assert.match(site['empresa/empresa-2.html'], /noindex,follow/);
   // Tous les liens internes mènent à une page produite.
   const known = new Set(Object.keys(files));
-  for (const [name, html] of Object.entries(files)) if (name.endsWith('.html')) for (const [, url] of html.matchAll(/<a [^>]*href="(\/[^"#]*)"/g)) assert.ok(known.has(fileFor(url)), `${name} : ${url}`);
+  for (const [name, html] of Object.entries(files)) if (name.endsWith('.html')) for (const [, url] of html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)) assert.ok(known.has(fileFor(url)), `${name} : ${url}`);
   const few = readYear(year(['1;2026-11-01;1;2026-12-09;'], [op(1, 1, 'Compra à vista', 5)]));
   assert.throws(() => build({ years: [few], insiders: [], now: '2026-12-20T00:00:00Z' }), /anormalement vide/);
 });
 test('Worker : chemins limités, adresse de test non indexée', async () => {
-  assert.equal(fileFor('/empresa/vale'), 'empresa/vale.html'); assert.equal(fileFor('/empresa/../x'), null); assert.equal(fileFor('/autre'), null);
+  assert.equal(fileFor('/empresa/vale'), 'empresa/vale.html'); assert.equal(fileFor('/empresa/../x'), null); assert.equal(fileFor('/a/b/c'), null); assert.equal(fileFor('/.well-known/security.txt'), 'security.txt');
   assert.equal(fileFor('/mes/2026-11'), 'mes/2026-11.html'); assert.equal(fileFor('/midia/rio.mp4'), 'midia/rio.mp4'); assert.equal(fileFor('/midia/x.svg'), null);
   const bytes = new Uint8Array([0, 1, 2, 3, 4]).buffer, part = range => { const s = slice(bytes, range); return s && [s.status, s.body && [...new Uint8Array(s.body)], s.headers['content-range']]; };
   assert.deepEqual(part('bytes=0-1'), [206, [0, 1], 'bytes 0-1/5']); assert.deepEqual(part('bytes=3-'), [206, [3, 4], 'bytes 3-4/5']); assert.deepEqual(part('bytes=-2'), [206, [3, 4], 'bytes 3-4/5']);
   assert.deepEqual(part('bytes=9-'), [416, null, 'bytes */5']); assert.equal(part(null), null);
   const r = await worker.fetch(new Request('https://webjornal.exemplo.workers.dev/robots.txt'), {}, {});
   assert.match(await r.text(), /Disallow: \//);
-  assert.equal((await worker.fetch(new Request('https://webjornal.com/nada'), {}, {})).status, 404);
-  assert.equal((await worker.fetch(new Request('https://www.webjornal.com/sobre'), {}, {})).headers.get('location'), 'https://webjornal.com/sobre');
+  assert.equal((await worker.fetch(new Request('https://www.webjornal.com/nada.php'), {}, {})).status, 404);
+  assert.equal((await worker.fetch(new Request('https://webjornal.com/sobre'), {}, {})).headers.get('location'), 'https://www.webjornal.com/sobre');
+  assert.equal(await (await worker.fetch(new Request(`https://www.webjornal.com/${INDEXNOW_KEY}.txt`), {}, {})).text(), INDEXNOW_KEY);
+});
+const ficha = (o = {}) => { const f = new FormData(); for (const [k, v] of Object.entries({ assunto: 'correcao', nome: 'Ana <b>', email: 'ana@exemplo.com.br', mensagem: 'O valor desta página parece errado.', aceite: 'sim', ...o })) f.set(k, v); return f; };
+test('Contact : champs vérifiés, robots ignorés, origine contrôlée, protocole affiché', async () => {
+  assert.equal(readForm(ficha()).message.subject, 'correcao'); assert.equal(readForm(ficha({ site: 'x' })).spam, true);
+  for (const o of [{ assunto: 'x' }, { nome: '' }, { email: 'ana@' }, { mensagem: 'curta' }, { aceite: '' }]) assert.ok(readForm(ficha(o)).error);
+  const sent = [], env = { CAIXA_TOKEN: 'segredo', CAIXA: { idFromName: n => n, get: () => ({ fetch: async (_, init) => { sent.push(JSON.parse(init.body)); return new Response('WJ-1'); } }) } };
+  const post = (origin, body = ficha()) => worker.fetch(new Request('https://www.webjornal.com/contato', { method: 'POST', body, headers: { origin, 'cf-connecting-ip': '192.0.2.1' } }), env, {});
+  assert.equal((await post('https://outro.exemplo')).status, 400); assert.equal(sent.length, 0);
+  const ok = await post('https://www.webjornal.com'); assert.equal(ok.status, 200); assert.match(await ok.text(), /WJ-1/);
+  assert.equal(sent.length, 1); assert.ok(!JSON.stringify(sent).includes('192.0.2.1'));
+  assert.equal((await post('https://www.webjornal.com', ficha({ site: 'x' }))).status, 200); assert.equal(sent.length, 1);
+});
+const csv = (head, ...lines) => [head, ...lines].join('\n');
+test('Comptes : consolidé, dernière version, échelle et durée d’exercice', () => {
+  const head = 'CNPJ_CIA;DT_REFER;VERSAO;MOEDA;ESCALA_MOEDA;DT_INI_EXERC;DT_FIM_EXERC;CD_CONTA;DS_CONTA;VL_CONTA', bpp = 'CNPJ_CIA;DT_REFER;VERSAO;MOEDA;ESCALA_MOEDA;DT_FIM_EXERC;CD_CONTA;DS_CONTA;VL_CONTA';
+  const l = (v, ini, code, name, value) => `1;2025-12-31;${v};REAL;MIL;${ini};2025-12-31;${code};${name};${value}`;
+  const z = zip({ 'dfp_cia_aberta_DRE_con_2025.csv': csv(head, l(1, '2025-01-01', '3.01', 'Receita', 5), l(2, '2025-01-01', '3.01', 'Receita', 9), l(2, '2025-01-01', '3.11', 'Lucro/Prejuízo Consolidado do Período', -2), l(2, '2025-07-01', '3.01', 'Receita', 4)),
+    'dfp_cia_aberta_DRE_ind_2025.csv': csv(head, l(2, '2025-01-01', '3.01', 'Receita', 1)), 'dfp_cia_aberta_BPP_con_2025.csv': csv(bpp, '1;2025-12-31;2;REAL;MIL;2025-12-31;2.03;Patrimônio Líquido Consolidado;7'), 'dfp_cia_aberta_BPP_ind_2025.csv': bpp });
+  const a = readAccounts(z).get('1').get('2025-12-31');
+  assert.deepEqual([a.revenue, a.profit, a.equity, a.scope], [9000, -2000, 7000, 'con']);
+});
+test('Référence et communiqués : aucune personne physique nommée, prévision à part, lien officiel exigé', () => {
+  const f = (name, head, ...lines) => ({ [`fre_cia_aberta_${name}_2026.csv`]: csv('CNPJ_Companhia;Versao;' + head, ...lines) });
+  const r = readReference(zip({ ...f('capital_social', 'Tipo_Capital;Quantidade_Acoes_Ordinarias;Quantidade_Acoes_Preferenciais;Quantidade_Total_Acoes', '1;1;Capital Integralizado;1;0;1', '1;2;Capital Integralizado;100;0;100'),
+    ...f('distribuicao_capital', 'Quantidade_Acionistas_PF;Quantidade_Acionistas_PJ;Quantidade_Acionistas_Investidores_Institucionais;Percentual_Total_Acoes_Circulacao;Data_Ultima_Assembleia', '1;2;5000;2;1;100;2026-04-01'),
+    ...f('posicao_acionaria', 'Acionista;Tipo_Pessoa_Acionista;ID_Acionista_Relacionado;Percentual_Total_Acoes_Circulacao;Percentual_Acao_Ordinaria_Circulacao;Percentual_Acao_Preferencial_Circulacao;Acionista_Controlador', '1;2;FULANO FICTÍCIO;PF;;30;30;0;S', '1;2;HOLDING FICTÍCIA S.A.;PJ;;20;20;0;N', '1;2;SÓCIO INDIRETO LTDA;PJ;9;50;50;0;N'),
+    ...f('remuneracao_total_orgao', 'Data_Referencia;Data_Fim_Exercicio_Social;Orgao_Administracao;Total_Remuneracao_Orgao;Numero_Membros_Remunerados;Salario;Bonus;Participacao_Resultados;Baseada_Acoes', '1;2;2026-12-31;2025-12-31;Diretoria Estatutária;900;3;0;0;0;0', '1;2;2026-12-31;2026-12-31;Diretoria Estatutária;990;3;0;0;0;0'),
+    ...f('administrador_declaracao_genero', 'Orgao_Administracao;Quantidade_Feminino;Quantidade_Masculino;Quantidade_Nao_Binario;Quantidade_Outros;Quantidade_Sem_Resposta', '1;2;Conselho de Administração - Efetivos;2;3;0;0;0') })).get('1');
+  assert.ok(!JSON.stringify(r).includes('Fulano')); assert.deepEqual(r.holders.map(h => [h.name, h.total]), [['Pessoas físicas', 30], ['Holding Fictícia S.A.', 20]]);
+  assert.equal(r.shares.total, 100); assert.equal(r.base.free, 0); assert.deepEqual(r.pay.map(p => [p.average, p.forecast]), [[300, false], [330, true]]); assert.equal(r.women.women, 2);
+  const doc = (v, text, url) => `1;Fato Relevante;${text};2026-12-01;P${v};${v};${url}`;
+  const n = readNews(zip({ 'ipe_cia_aberta_2026.csv': csv('CNPJ_Companhia;Categoria;Assunto;Data_Entrega;Protocolo_Entrega;Versao;Link_Download', doc(1, 'Oferta fictícia', 'https://www.rad.cvm.gov.br/1'), doc(2, 'Oferta fictícia', 'https://www.rad.cvm.gov.br/2'), doc(1, 'Outro assunto', 'javascript:x')) })).get('1');
+  assert.deepEqual(n.map(x => x.url), ['https://www.rad.cvm.gov.br/2']);
+});
+test('Classements sans émetteur étranger, pages juridiques complètes, signalement limité aux changements', () => {
+  const c = (i, name) => ({ id: 'e' + i, short: 'E' + i, name, tickers: ['TEST3'], groups: [{ month: '2026-11', body: 'Diretor', bought: i, sold: 0, ops: [] }], accounts: [], news: [], ref: null });
+  const list = rankings([...Array.from({ length: 12 }, (_, i) => c(i + 1, 'EMPRESA S.A.')), c(99, 'ESTRANGEIRA N.V.')], '2026-11');
+  assert.ok(list.some(r => r.id === 'diretores-que-mais-compram') && !JSON.stringify(list).includes('e99'));
+  for (const id of ['termos-de-uso', 'privacidade', 'seus-direitos', 'cookies', 'aviso-legal', 'direito-de-resposta', 'correcoes', 'acessibilidade', 'seguranca']) assert.ok(LEGAL.some(p => p.id === id), id);
+  assert.ok(!LEGAL.some(p => /[\w.]+@[\w.]+|\u2014/.test(JSON.stringify(p))));
+  assert.deepEqual(changed({ '/a': '1', '/b': '1' }, { '/a': '1', '/b': '2', '/c': '3' }), ['/b', '/c']);
 });

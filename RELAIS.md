@@ -4,6 +4,15 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Webjornal, contenu enrichi, pages juridiques et domaine (28 décembre 2026, Claude)
+- Demande du porteur du projet : plus de détail, de texte et de données, longue traîne rapide, toutes les pages juridiques dans le pied de page. Isolé dans webjornal/, aucun coût, aucune dépendance.
+- Domaine : https://www.webjornal.com répond (adresse canonique avec www). Une règle de la zone Cloudflare renvoie la racine vers www ; l'ancien Worker renvoyait www vers la racine, d'où une boucle, corrigée par le Worker déployé le 28 décembre.
+- Fait : comptes, actionnaires, rémunération et communiqués de la CVM ; 12 classements, faits marquants, glossaire, flux RSS, 17 pages institutionnelles et juridiques, formulaire de contact avec boîte privée, signalement IndexNow.
+- Constaté sur les fichiers réels : 2 024 pages HTML, 1 944 dans le plan du site, aucun lien interne cassé ni titre en double.
+- Défauts des sources écartés : positions comptées plusieurs fois (Petrobras, novembre 2025), flottant incompatible avec le contrôle, rémunération prévisionnelle de l'exercice en cours.
+- Tests : voir la PR 48 pour la sortie de CI ; `npm test` local 187 réussis, 0 échec ; `npm run build` réussi ; rendu contrôlé à 1360 et 390 px.
+- Reste : fusion de la PR 48 (sans elle, pas de mise à jour planifiée), Search Console, relecture du portugais par un Brésilien, lecture des pages juridiques par un avocat brésilien.
+
 ## Webjornal, refonte visuelle et longue traîne (27 décembre 2026, Claude)
 - Demande du porteur du projet : photos, vidéos, animations et icônes animées, style brésilien haut de gamme, et longue traîne. Toujours isolé dans webjornal/, aucun coût, aucune dépendance.
 - Fait : vidéos et photos Pexels (numéros dans webjornal/README.md), polices servies par le site, icônes animées, vague de Copacabana ; animations coupées si la personne les limite, bouton de pause. Historique CVM complet depuis décembre 2018, secteurs et codes de négociation. Pages sociétés, secteurs, mois, années, groupes, personnes et six guides sourcés.

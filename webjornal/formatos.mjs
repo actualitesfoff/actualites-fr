@@ -16,3 +16,5 @@ export const reais = v => 'R$\u00a0' + money(v);
 export const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 export const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
 export const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+export const pct = (v, d = 1) => num(v, d) + '%';
+export const signed = v => (v < 0 ? 'menos ' : '') + reais(Math.abs(v));

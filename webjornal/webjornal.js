@@ -42,4 +42,8 @@
     $('mais').addEventListener('click', () => { full = true; draw(); });
     draw();
   }
+
+  // Formulaire : sujet choisi d'avance par le lien (/contato?assunto=correcao).
+  const subject = $('assunto'), wanted = new URLSearchParams(location.search).get('assunto');
+  if (subject && [...subject.options].some(o => o.value && o.value === wanted)) subject.value = wanted;
 }
