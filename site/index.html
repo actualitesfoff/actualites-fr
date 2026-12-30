@@ -102,6 +102,16 @@ h1{font:600 38px/1.06 var(--didone);margin:0 0 18px;letter-spacing:-.015em;color
 .radar-box svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
 .radar-box figcaption{font-size:13px;color:#9FB7AA;margin-top:8px}
 .radar-box figcaption b{color:#E4ECE7;font-weight:600}
+.scan .entity-link{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#D4AF37}
+.scan .entity-link:hover,.scan .entity-link:focus-visible{color:var(--or)}
+.radar-point{cursor:pointer;outline:none}
+.radar-point:focus-visible,.radar-point[aria-pressed="true"]{stroke:#fff;stroke-width:3}
+.radar-detail{margin:12px 0 0;padding:12px;border-top:1px solid rgba(212,175,55,.28);font-size:14px;color:#E4ECE7;overflow-wrap:anywhere}
+.radar-detail p{margin:4px 0}
+.radar-operations{margin-top:5px;font-size:13px;color:#E4ECE7}
+.radar-operations summary{cursor:pointer;color:#E4ECE7;padding:8px 0}
+.radar-operations ol{list-style:none;padding:0;margin:0;max-height:300px;overflow:auto}
+.radar-operations li{padding:7px 0;border-top:1px solid rgba(212,175,55,.18);overflow-wrap:anywhere}
 .sweep{transform-origin:200px 200px;animation:balayage 6s linear infinite}
 @keyframes balayage{to{transform:rotate(360deg)}}
 .journal{border:1px solid rgba(212,175,55,.28);border-radius:2px;padding:16px 18px;background:rgba(255,255,255,.03)}
@@ -364,10 +374,12 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
     </div>
     <div class="scan-grid">
       <figure class="radar-box">
-        <svg id="radar" viewBox="0 0 400 400" role="img" aria-labelledby="radar-t">
+        <svg id="radar" viewBox="0 0 400 400" role="group" aria-labelledby="radar-t">
           <title id="radar-t">Radar des opérations déclarées sur 7 jours, Wall Street à droite, Paris à gauche</title>
         </svg>
         <figcaption id="radar-cap"><b>Radar des 7 derniers jours.</b> Chaque point est une vente (rose) ou un achat (vert) déclaré par un dirigeant : plus il est près du centre, plus il est récent ; sa taille suit le montant. Wall Street à droite, Paris à gauche.</figcaption>
+        <div class="radar-detail" id="radar-detail" aria-live="polite">Sélectionnez un point pour consulter les fiches disponibles.</div>
+        <details class="radar-operations"><summary>Voir toutes les opérations du radar</summary><ol id="radar-operations"></ol></details>
       </figure>
       <div class="journal">
         <h3>Journal du scan</h3>

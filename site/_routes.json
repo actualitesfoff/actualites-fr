@@ -26,6 +26,7 @@
     "/assets/pages.css",
     "/assets/fiches.css",
     "/assets/salle.mjs",
+    "/assets/liens-scan.mjs",
     "/assets/marches.mjs",
     "/assets/consentement.js",
     "/assets/fonts/*",

@@ -4,6 +4,11 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Scan en direct et journal : liens vers les fiches (30 décembre 2026, Codex)
+- Demande du porteur du projet : liens société et personne dans le scan et son journal sur l'accueil. Les deux rendus, statique et rafraîchi dans le navigateur, utilisent les mêmes liens issus du build. Rapprochement par identifiant de document SEC/AMF, avec contrôle du nom affiché pour la personne, sans slug deviné ; homonymes et proches masqués préservés. Un lien absent ou ambigu reste en texte. Les nouveaux documents non encore présents dans le build restent sans lien jusqu'au prochain déploiement.
+- Radar : points sélectionnables à la souris ou au clavier, détail avec deux liens, liste accessible de toutes les opérations. Journal : liens directs sur les noms, lien officiel préservé. L'index de correspondances ne couvre que les documents affichés ; fichier statique, aucune collecte ni requête payante supplémentaire. Devise déclarée conservée dans le détail radar.
+- Tests locaux sur copie des fichiers nécessaires : node --test test/liens-scan.test.mjs test/accueil-statique.test.mjs test/site.test.mjs test/seo.test.mjs test/seo-cycle.test.mjs test/maillage.test.mjs test/fortunes-emergentes.test.mjs : 28 réussis, 0 échec ; npm run build sans données réussi. Exemples réels vérifiés sur les JSON publiés du passage du 30 décembre à 19:02 UTC (identifiants SEC et AMF présents). CI complète, build avec données et production à confirmer. Coût supplémentaire 0 €.
+
 ## Fortunes émergentes : Gurhan Kiziloz (30 décembre 2026, Codex)
 - Demande du porteur du projet : créer une fiche et fournir son URL. Nouvelle rubrique du dépôt officiel, hors classement Forbes ; aucune modification du dépôt historique ni de la branche donnees.
 - Dossier /fortunes-emergentes/gurhan-kiziloz/ et index /fortunes-emergentes/, intégrés au sitemap et reliés depuis les pages Milliardaires et Analyses. Sources : Companies House, FCA, ministère des Finances brésilien, Nexus International, Gulf News, TechRound et communiqué DailyCoin. Fortune de 1,7 Md$ non vérifiée ; divergence entre revenus et flux entrants explicitée, mesures réglementaires contextualisées. Aucun portrait sans licence établie.
