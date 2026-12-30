@@ -4,6 +4,11 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Fortunes émergentes : Gurhan Kiziloz (30 décembre 2026, Codex)
+- Demande du porteur du projet : créer une fiche et fournir son URL. Nouvelle rubrique du dépôt officiel, hors classement Forbes ; aucune modification du dépôt historique ni de la branche donnees.
+- Dossier /fortunes-emergentes/gurhan-kiziloz/ et index /fortunes-emergentes/, intégrés au sitemap et reliés depuis les pages Milliardaires et Analyses. Sources : Companies House, FCA, ministère des Finances brésilien, Nexus International, Gulf News, TechRound et communiqué DailyCoin. Fortune de 1,7 Md$ non vérifiée ; divergence entre revenus et flux entrants explicitée, mesures réglementaires contextualisées. Aucun portrait sans licence établie.
+- Tests locaux sur copie des fichiers nécessaires et deux PDF réels : node --test test/fortunes-emergentes.test.mjs test/site.test.mjs test/seo.test.mjs test/seo-cycle.test.mjs test/maillage.test.mjs : 21 réussis, 0 échec. npm run build réussi sans données ; sortie : Maillage : 0/0 fiches indexables atteignables depuis les annuaires ; 0 orphelines. Les deux nouvelles URL figurent dans sitemap-site.xml. CI complète et production à confirmer. Coût supplémentaire : 0 €.
+
 ## Webjornal, contenu enrichi, pages juridiques et domaine (28 décembre 2026, Claude)
 - Demande du porteur du projet : plus de détail, de texte et de données, longue traîne rapide, toutes les pages juridiques dans le pied de page. Isolé dans webjornal/, aucun coût, aucune dépendance.
 - Domaine : https://www.webjornal.com répond (adresse canonique avec www). Une règle de la zone Cloudflare renvoie la racine vers www ; l'ancien Worker renvoyait www vers la racine, d'où une boucle, corrigée par le Worker déployé le 28 décembre.
