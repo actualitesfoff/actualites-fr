@@ -3,6 +3,7 @@
 // le contenu statique vérifié reste affiché. Aucun innerHTML pour les données : textContent et nœuds créés un à un ;
 // liens externes limités aux documents officiels (sec.gov, bdif.amf-france.org).
 import { duree, etatMarche, prochaineLettre, prochainScan } from './marches.mjs';
+import { scanLinks, scanOperations, scanOwner } from './liens-scan.mjs';
 
 const BASE = 'https://raw.githubusercontent.com/actualitesfoff/actualites-fr/donnees/public/';
 const DAY = 86_400_000;
@@ -98,6 +99,24 @@ const RADAR_SECOURS = [
   { market: 'fr', name: 'Eramet', value: 585816, currency: 'EUR', date: '2026-12-04', direction: 'achat' },
   { market: 'fr', name: 'Freelance.com', value: 368369, currency: 'EUR', date: '2026-12-08', direction: 'achat' },
 ];
+function entityNode(href, name) {
+  const node = el(href ? 'a' : 'span', href ? 'entity-link' : '', name);
+  if (href) node.href = href;
+  return node;
+}
+function renderScanOperation(node, o) {
+  const links = scanLinks(pages, o.id, o.declarant);
+  node.textContent = '';
+  const company = el('strong');
+  company.appendChild(entityNode(links.societe, o.name));
+  node.appendChild(company);
+  if (o.declarant) {
+    node.appendChild(document.createTextNode(' · '));
+    node.appendChild(entityNode(links.declarant, o.declarant));
+  }
+  node.appendChild(el('br'));
+  node.appendChild(document.createTextNode(`${o.direction === 'vente' ? 'Vente' : 'Achat'} · ${money(o.value, o.currency)} · ${jourCourt(o.date)}`));
+}
 function drawRadar(ops, nowMs, live) {
   const root = $('radar'); if (!root) return;
   [...root.childNodes].forEach(n => { if (n.nodeName !== 'title') root.removeChild(n); });
@@ -130,24 +149,40 @@ function drawRadar(ops, nowMs, live) {
     const r = rOf(days);
     return { ...o, x: C + r * Math.cos(a), y: C + r * Math.sin(a), size: 3.5 + 10 * Math.sqrt((o.value || 0) / max) };
   }).filter(o => Number.isFinite(o.x));
+  const detail = $('radar-detail');
+  const list = $('radar-operations');
+  const points = [];
+  function select(o, dot) {
+    for (const p of points) p.setAttribute('aria-pressed', String(p === dot));
+    if (detail) renderScanOperation(detail, o);
+  }
+  if (live && list) list.textContent = '';
   for (const o of placed.sort((a, b) => b.size - a.size)) {
-    const dot = svg('circle', { cx: o.x.toFixed(1), cy: o.y.toFixed(1), r: o.size.toFixed(1), fill: o.direction === 'vente' ? '#F08B9B' : '#5FD3A5', 'fill-opacity': '.82', stroke: '#062619', 'stroke-width': 1 });
-    dot.appendChild(svg('title', {}, `${o.name} · ${o.direction === 'vente' ? 'vente' : 'achat'} ${money(o.value, o.currency)} · ${jourCourt(o.date)}`));
+    const label = `${o.name}${o.declarant ? ' · ' + o.declarant : ''} · ${o.direction === 'vente' ? 'vente' : 'achat'} ${money(o.value, o.currency)} · ${jourCourt(o.date)}`;
+    const dot = svg('circle', { cx: o.x.toFixed(1), cy: o.y.toFixed(1), r: o.size.toFixed(1), fill: o.direction === 'vente' ? '#F08B9B' : '#5FD3A5', 'fill-opacity': '.82', stroke: '#062619', 'stroke-width': 1, ...(live ? {class:'radar-point', role:'button', tabindex:'0', 'aria-label':label, 'aria-pressed':'false'} : {}) });
+    dot.appendChild(svg('title', {}, label));
+    if (live) {
+      points.push(dot);
+      dot.addEventListener('click', () => select(o, dot));
+      dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(o, dot); } });
+      if (list) { const li = el('li'); renderScanOperation(li, o); list.appendChild(li); }
+    }
     root.appendChild(dot);
   }
+  if (live && placed.length) select(placed[0], points[0]);
   for (const o of [...placed].sort((a, b) => (b.value || 0) - (a.value || 0)).slice(0, 4)) {
     const label = o.name.length > 22 ? o.name.slice(0, 21) + '…' : o.name;
     const w = label.length * 6.6;
     let right = o.x >= C;
     if (right && o.x + o.size + 4 + w > 396) right = false;
     if (!right && o.x - o.size - 4 - w < 4) right = true;
-    root.appendChild(svg('text', { x: (o.x + (right ? 1 : -1) * (o.size + 4)).toFixed(1), y: (o.y + 4).toFixed(1), fill: '#fff', 'font-size': 12, 'font-family': 'Archivo, sans-serif', 'text-anchor': right ? 'start' : 'end', 'paint-order': 'stroke', stroke: '#062619', 'stroke-width': 4 }, label));
+    root.appendChild(svg('text', { x: (o.x + (right ? 1 : -1) * (o.size + 4)).toFixed(1), y: (o.y + 4).toFixed(1), fill: '#fff', 'font-size': 12, 'font-family': 'Archivo, sans-serif', 'text-anchor': right ? 'start' : 'end', 'paint-order': 'stroke', stroke: '#062619', 'stroke-width': 4, 'pointer-events': 'none' }, label));
   }
   const cap = $('radar-cap');
   if (cap && live) {
     cap.textContent = '';
     cap.appendChild(el('b', '', `${placed.length} opérations sur 7 jours. `));
-    cap.appendChild(document.createTextNode('Ventes en rose, achats en vert ; plus un point est près du centre, plus l’opération est récente ; sa taille suit le montant déclaré. Wall Street à droite, Paris à gauche. Survolez un point pour le détail.'));
+    cap.appendChild(document.createTextNode('Ventes en rose, achats en vert ; plus un point est près du centre, plus l’opération est récente ; sa taille suit le montant déclaré. Wall Street à droite, Paris à gauche. Sélectionnez un point pour accéder aux fiches disponibles.'));
   }
 }
 
@@ -159,9 +194,15 @@ function journalItem(e) {
   li.appendChild(el('time', '', today ? heure(t) : `${new Date(t).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short' })} ${heure(t)}`));
   const who = el('div', 'who');
   who.appendChild(el('span', 'srcb', e.source));
-  const name = el('b', '', e.societe || 'Émetteur');
+  const declarant = scanOwner(e.declarant);
+  const links = scanLinks(pages, e.id, declarant);
+  const name = el('b');
+  name.appendChild(entityNode(links.societe, e.societe || 'Émetteur'));
   who.appendChild(name);
-  if (e.declarant) who.appendChild(document.createTextNode(' · ' + proche(e.declarant)));
+  if (declarant) {
+    who.appendChild(document.createTextNode(' · '));
+    who.appendChild(entityNode(links.declarant, declarant));
+  }
   who.appendChild(el('br'));
   who.appendChild(el('span', 'verdict v-' + (e.type || 'autre'), e.texte || ''));
   for (const a of (e.alertes || []).slice(0, 2)) who.appendChild(el('span', 'alerte', a));
@@ -295,14 +336,6 @@ function drawToday(d) {
     new Date(d.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'medium', timeStyle: 'short' }) + '.';
 }
 
-function radarOps(d) {
-  const fr = d.france || {};
-  const map = (rows, market) => (rows || []).filter(r => typeof r.value === 'number' && effDate(r)).map(r => ({
-    market, name: r.issuer?.name || 'Émetteur', value: r.value, currency: market === 'fr' ? 'EUR' : 'USD', date: effDate(r), direction: r.direction,
-  }));
-  return [...map(d.ventes, 'us'), ...map(d.achats, 'us'), ...map(fr.ventes, 'fr'), ...map(fr.achats, 'fr')];
-}
-
 // ---------------------------------------------------------------- élus américains et milliardaires (pages construites)
 const clerk = u => typeof u === 'string' && /^https:\/\/disclosures-clerk\.house\.gov\/public_disc\//.test(u);
 const nf = new Intl.NumberFormat('fr-FR');
@@ -387,18 +420,19 @@ const capital = t => (t ? t[0].toUpperCase() + t.slice(1) : t);
 // ---------------------------------------------------------------- démarrage et rafraîchissement
 async function charger(premier) {
   const local = name => fetchJSON(name + '?t=' + Math.floor(Date.now() / 300_000));
-  const [st, d, j, idx, elus, mil] = await Promise.all([donnee('status.json'), donnee('dirigeants.json'), donnee('journal.json'), pages ? pages : fetchJSON('societes/index.json'), local('elus/index.json'), local('milliardaires/index.json')]);
+  const [st, d, j, idx, elus, mil] = await Promise.all([donnee('status.json'), donnee('dirigeants.json'), donnee('journal.json'), local('societes/index.json'), local('elus/index.json'), local('milliardaires/index.json')]);
   if (st) status = st;
+  const indexChanged = !!idx && (!pages || idx.generatedAt !== pages.generatedAt);
   if (idx) pages = idx;
   if (d && Array.isArray(d.ventes)) {
     drawToday(d);
     drawRanks(d);
-    const ops = radarOps(d);
+    const ops = scanOperations(d);
     if (ops.length) drawRadar(ops, Date.now(), true);
   } else if (premier) {
     drawRadar(RADAR_SECOURS, Date.parse('2026-12-09T20:00:00Z'), false);
   }
-  if (j) { if (premier || j.generatedAt !== charger.vu) { drawJournal(j); drawTicker(j); } charger.vu = j.generatedAt; }
+  if (j) { if (premier || indexChanged || j.generatedAt !== charger.vu) { drawJournal(j); drawTicker(j); } charger.vu = j.generatedAt; }
   drawElus(elus);
   drawMilliardaires(mil);
   tick();

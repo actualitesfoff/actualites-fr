@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSite } from '../lib/site.mjs';
 import { accueilStatique } from '../lib/accueil-statique.mjs';
+import { scanDocumentIds } from '../lib/liens-scan.mjs';
 import { entete, footer } from '../lib/gabarit.mjs';
 import { loadForbes } from '../lib/milliardaires.mjs';
 import { loadBillionaires } from '../lib/pipeline.mjs';
@@ -70,7 +71,7 @@ if (DATA) {
   }
 }
 const { files, stats, discoveryHtml } = buildSite({
-  state, letters, nowIso, status,
+  state, letters, nowIso, status, scanIds: scanDocumentIds(releve),
   // Adresse du Worker du formulaire de contact (variable du dépôt CONTACT_ENDPOINT, voir .github/workflows/contact.yml).
   contactEndpoint: process.env.CONTACT_ENDPOINT || null,
   portfolio: json(path.join(ROOT, 'config/portfolio.json')),
