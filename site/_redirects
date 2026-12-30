@@ -6,3 +6,7 @@
 /societe/ https://actualites.fr/societes/ 301
 /dirigeant https://actualites.fr/dirigeants/ 301
 /dirigeant/ https://actualites.fr/dirigeants/ 301
+/rss.xml https://actualites.fr/analyses.xml 301
+/politique-de-confidentialite https://actualites.fr/confidentialite/ 301
+/politique-de-confidentialite/ https://actualites.fr/confidentialite/ 301
+/apple-touch-icon-precomposed.png https://actualites.fr/apple-touch-icon.png 301
