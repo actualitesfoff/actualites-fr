@@ -4,6 +4,10 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Accueil : rétention P0–P2 (31 décembre 2026, ChatGPT)
+- Demande : diminuer le rebond de la home, rendre les données financières explorables. Bloc HTML statique avant le radar, recherche instantanée, classements de dépôts sur 7 jours EUR/USD séparés, liens vers fiches, comparaison de transactions et fortunes datées, veille locale sans compte ni e-mail, accès au flux Atom. Le rapport GA4 gratuit du 19 au 30 décembre n'a pas assez de lecteurs pour classer les articles ; aucune popularité inventée. Voir docs/retention-accueil.md.
+- Tests ciblés réels : node --test test/retention.test.mjs : 5 pass, 0 fail ; node --check site/assets/retention.mjs, scripts/build.mjs et lib/site.mjs : succès. Clone HTTPS indisponible (certificat non reconnu), tests sur copie partielle via GitHub. CI complète, rendu navigateur, build réel et production restent à confirmer. DymDom/GA4 par landing page tous canaux non disponible ; aucun changement GTM, aucun trafic de test. Budget supplémentaire 0 €.
+
 ## Webjornal : guides signés, dates et export graphique (31 décembre 2026, ChatGPT)
 - Six guides historiques complétés et signés Redação Webjornal ; première présence attestée au 28/12/2026 UTC (workflow 52201868598, job 161425298302, source b508016e07b8b324035653d824d8ffec6bcc907c identique pour guias.mjs), sans inventer datePublished. Version éditoriale fixe 31/12/2026 ; pas de date modifiée par le cron. Trois nouveaux guides de datajournalisme (apurer, comparer, citer) datés du 31/12, publication à vérifier. Article JSON-LD, sources, lien équipe et IA. RSS ne confond plus date des données et publication, sitemap indique la version éditoriale des guides.
 - Salle de presse : liens vers les trois guides, export PNG des dix plus grands soldes, produit côté navigateur avec source, période, licence et valeurs arrondies dans le graphique. CSV exact conservé. Aucun paiement, nouvelle collecte, changement Worker ou envoi de presse.
@@ -154,6 +158,8 @@ Journal (entrée la plus récente en premier).
 - Tests locaux sur copie partielle : `npm test` : 15 tests, 15 réussis, 0 échec ; `npm run build` : succès, sans données collectées (0 sociétés, 0 déclarants). CI complète et production à confirmer avant déclaration de mise en ligne. Aucun nouveau service ni coût demandé.
 
 ## État courant (21 décembre 2026, Codex)
+
+- 31 décembre : chantier rétention dans codex/retention-accueil-p0-p2, en attente des contrôles de CI et de validation de publication.
 
 En revue sur codex/historiques-montants-justificatifs : montants mensuels et justificatifs sur les fiches. Aucun déploiement.
 

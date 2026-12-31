@@ -70,7 +70,8 @@ if (DATA) {
     }
   }
 }
-const { files, stats, discoveryHtml } = buildSite({
+const { files, stats, discoveryHtml, retentionHtml } = buildSite({
+  popularity: json(path.join(ROOT, 'config/retention-popularite.json')),
   state, letters, nowIso, newsNowIso: new Date().toISOString(), status, scanIds: scanDocumentIds(releve),
   // Adresse du Worker du formulaire de contact (variable du dépôt CONTACT_ENDPOINT, voir .github/workflows/contact.yml).
   contactEndpoint: process.env.CONTACT_ENDPOINT || null,
@@ -90,7 +91,7 @@ if (releve.dirigeants || releve.journal) {
   renderedHome = accueilStatique(renderedHome.replace(/<!-- Maquette v3[\s\S]*?-->\n/, ''), { ...releve, elus: JSON.parse(files['elus/index.json']), milliardaires: JSON.parse(files['milliardaires/index.json']), pages: JSON.parse(files['societes/index.json']) });
 }
 if (!renderedHome.includes(anchor)) throw new Error('Emplacement des dossiers absent');
-writeFileSync(home, renderedHome.replace(anchor, () => discoveryHtml + anchor)
+writeFileSync(home, renderedHome.replace('<section id="scan"', () => retentionHtml + '<section id="scan"').replace(anchor, () => discoveryHtml + anchor)
   .replace('</head>', '<link rel="alternate" type="application/atom+xml" title="Analyses Actualites.fr" href="/analyses.xml">\n</head>'));
 for (const [rel, content] of Object.entries(files)) {
   const file = path.join(OUT, rel);
