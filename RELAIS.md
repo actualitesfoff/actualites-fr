@@ -4,6 +4,11 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Webjornal : guides signés, dates et export graphique (31 décembre 2026, ChatGPT)
+- Six guides historiques complétés et signés Redação Webjornal ; première présence attestée au 28/12/2026 UTC (workflow 52201868598, job 161425298302, source b508016e07b8b324035653d824d8ffec6bcc907c identique pour guias.mjs), sans inventer datePublished. Version éditoriale fixe 31/12/2026 ; pas de date modifiée par le cron. Trois nouveaux guides de datajournalisme (apurer, comparer, citer) datés du 31/12, publication à vérifier. Article JSON-LD, sources, lien équipe et IA. RSS ne confond plus date des données et publication, sitemap indique la version éditoriale des guides.
+- Salle de presse : liens vers les trois guides, export PNG des dix plus grands soldes, produit côté navigateur avec source, période, licence et valeurs arrondies dans le graphique. CSV exact conservé. Aucun paiement, nouvelle collecte, changement Worker ou envoi de presse.
+- Tests locaux : node --test test/webjornal.test.mjs, 19 pass, 0 fail ; node --check webjornal/webjornal.js : succès. Vérification du téléchargement PNG et du rendu navigateur encore à faire. CI et production à confirmer. Cycle précédent : PR 59, CI 52894337103 et branche main 52894419896 vertes ; pages publiques vérifiées le 31/12 et générateur 52894419800 a publié.
+
 ## Webjornal : outils journalistes et dates éditoriales (31 décembre 2026, ChatGPT)
 - Deux pages : /imprensa/explorador, filtre compagnie/mois/secteur, tri et export CSV local ; /imprensa/pautas, graphique des plus grands soldes et comparaison sur compagnies présentes aux deux périodes. Données CVM, sociétés agrégées, pas de personnes inventées, limites et sources affichées. Aucun nouveau Worker ni service payant.
 - Signature rédaction Webjornal et lien équipe, mois de référence et dernière remise CVM séparés ; date de première publication UTC vérifiée au cycle précédent pour les trois études comparatives. Dataset datePublished cohérent. Concentration avec export CSV. Pas de validation personnelle déclarée sans trace.
