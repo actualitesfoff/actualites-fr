@@ -8,9 +8,9 @@ export const SITE = 'https://www.webjornal.com';
 export const assets = { v: '1' };
 const NAV = [['/empresas', 'Empresas'], ['/setores', 'Setores'], ['/meses', 'Mês a mês'], ['/rankings', 'Rankings'], ['/guias', 'Guias']];
 // Pied de page : quatre colonnes. Les pages juridiques sont décrites dans legal.mjs.
-const FOOTER = [['Explorar', [...NAV.slice(0, 4), ['/pessoas', 'Declarações com nome'], ['/fatos-relevantes', 'Fatos relevantes'], ['/estudos/concentracao', 'Concentração de compras e vendas'], ['/mapa-do-site', 'Mapa do site']]],
+const FOOTER = [['Explorar', [...NAV.slice(0, 4), ['/pessoas', 'Declarações com nome'], ['/fatos-relevantes', 'Fatos relevantes'], ['/estudos', 'Estudos'], ['/estudos/concentracao', 'Concentração de compras e vendas'], ['/mapa-do-site', 'Mapa do site']]],
   ['Entender', [['/guias', 'Guias'], ['/glossario', 'Glossário'], ['/sobre', 'Quem somos'], ['/metodologia', 'Metodologia'], ['/fontes-e-licencas', 'Fontes e licenças'], ['/politica-editorial', 'Política editorial'], ['/automacao-e-ia', 'Automação e IA'], ['/publicidade-e-conflitos', 'Publicidade e conflitos']]],
-  ['Ajuda', [['/contato', 'Contato'], ['/correcoes', 'Correções'], ['/direito-de-resposta', 'Direito de resposta'], ['/acessibilidade', 'Acessibilidade'], ['/seguranca', 'Segurança']]],
+  ['Ajuda', [['/imprensa', 'Sala de imprensa'], ['/contato', 'Contato'], ['/correcoes', 'Correções'], ['/direito-de-resposta', 'Direito de resposta'], ['/acessibilidade', 'Acessibilidade'], ['/seguranca', 'Segurança']]],
   ['Legal', [['/aviso-legal', 'Aviso ao investidor'], ['/termos-de-uso', 'Termos de uso'], ['/privacidade', 'Privacidade'], ['/seus-direitos', 'Seus direitos (LGPD)'], ['/cookies', 'Cookies'], ['/propriedade-intelectual', 'Propriedade intelectual'], ['/creditos', 'Créditos de imagens']]]];
 
 const PUBLISHER = { '@type': 'Organization', '@id': SITE + '/sobre#webjornal', name: 'Webjornal', url: SITE + '/sobre', parentOrganization: { '@type': 'Organization', name: 'DeepSci Labs LLC' } };
