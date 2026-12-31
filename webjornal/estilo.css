@@ -81,3 +81,11 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:12px 0}.v
 @media(max-width:700px){footer nav{grid-template-columns:repeat(2,minmax(0,1fr))}footer nav a{padding:8px 0}.barras div{grid-template-columns:46px minmax(0,1fr);gap:2px 10px}.barras b{grid-column:2;grid-row:1}.barras i{grid-column:1/-1}.barras.largas div{grid-template-columns:minmax(0,1fr) auto}.avisos li{grid-template-columns:minmax(0,1fr)}.numeros{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.numeros b{font-size:24px}.onda-faixa{height:32px}.onda-faixa path{stroke-width:10}body{font-size:16px}.topo{padding-block:14px}.topo nav{gap:0 15px;flex-wrap:nowrap;width:100%;justify-content:space-between}.topo nav a{padding:10px 0;font-size:14px;white-space:nowrap}.abertura{padding-top:130px}.capa{padding-top:140px}.negocios li{grid-template-columns:32px minmax(0,1fr);align-items:start}.negocios .ico{width:28px;height:28px}.valor{grid-column:2;font-size:24px}.atalhos{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}.atalhos a{padding:14px;grid-template-columns:minmax(0,1fr)}.convite .atalhos{grid-template-columns:minmax(0,1fr)}.convite .atalhos a{grid-template-columns:auto minmax(0,1fr)}
 .saldo-topo,.saldo-linha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px}.saldo-topo span:nth-child(2){display:none}.meio{grid-row:1;grid-column:1/-1}.lado,.lado.esq{grid-template-columns:minmax(0,1fr);gap:4px}.lado b{font-size:14px}.lado i{height:14px}.lado.dir b{grid-row:1}.saldo-linha{padding:12px 0}th,td{padding:10px 8px}table{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* Sala de imprensa */
+.press-byline{border-left:3px solid var(--mata2);padding:10px 16px;background:var(--areia);border-radius:0 6px 6px 0}
+.press-byline p{margin:0 0 6px;max-width:none}.press-byline p:last-child{margin:0}
+.press-filters:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 20px}
+.press-filters label{display:grid;gap:6px;font-weight:600}.press-filters input,.press-filters select{width:100%;min-height:44px;background:white;border:1px solid var(--linha);border-radius:5px;padding:8px;font:inherit;color:var(--tinta)}
+#press-table tr[hidden]{display:none}
