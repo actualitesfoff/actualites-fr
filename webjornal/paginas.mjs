@@ -182,10 +182,17 @@ export function concentrationPage({ groups, month, delivered }) {
 }
 
 export function guidePage(g) {
-  const rest = GUIDES.filter(x => x.id !== g.id).slice(0, 3);
+  const rest = g.related ? GUIDES.filter(x=>g.related.includes(x.id)) : GUIDES.filter(x => x.id !== g.id).slice(0, 3);
+  const author={'@type':'Organization',name:'Redação Webjornal',url:SITE+'/sobre'};
+  const byline='<div class="press-byline"><p><strong>Redação Webjornal</strong> · <a href="/sobre">Equipe editorial e responsabilidades</a></p>' +
+    (g.firstSeen?'<p>Disponibilidade pública documentada desde pelo menos <time datetime="'+esc(g.firstSeen)+'">'+fullDay(g.firstSeen)+'</time> (UTC).</p>':'')+
+    (g.published?'<p>Publicação: <time datetime="'+esc(g.published)+'">'+fullDay(g.published)+'</time> (UTC).</p>':'')+
+    '<p>Versão editorial: <time datetime="'+esc(g.edition)+'">'+fullDay(g.edition)+'</time> (UTC).</p><p class="nota">Texto preparado com auxílio de IA; <a href="/politica-editorial">política editorial</a> · <a href="/automacao-e-ia">como usamos IA</a> · <a href="/correcoes">pedir correção</a>.</p></div>';
   return layout({ path: '/guia/' + g.id, title: g.title, description: g.lead, crumbs: [['/guias', 'Guias']], hero: cover(esc(g.title), esc(g.lead), 'patio'),
-    data: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.lead, inLanguage: 'pt-BR', image: SITE + '/midia/cartao.jpg', author: { '@type': 'Organization', name: 'Webjornal' }, publisher: { '@type': 'Organization', name: 'DeepSci Labs LLC' }, mainEntityOfPage: SITE + '/guia/' + g.id }],
-    body: section('', `<div class="leitura">${g.body.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join('')}<p class="nota">Texto informativo, não é aconselhamento jurídico nem recomendação de investimento. Fontes: ${g.sources.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('; ')}.</p></div>`) + section('Continue por aqui', cards(rest.map(x => ({ url: '/guia/' + x.id, icon: x.icon, name: x.title }))), { cls: 'areia' }) });
+    data: [{ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.lead, inLanguage: 'pt-BR', image: SITE + '/midia/cartao.jpg', author, publisher: { '@type': 'Organization', name: 'DeepSci Labs LLC' }, mainEntityOfPage: SITE + '/guia/' + g.id, ...(g.published?{datePublished:g.published}:{}),dateModified:g.edition,citation:g.sources.map(([name,url])=>({'@type':'CreativeWork',name,url})) }],
+    body: section('',byline + `<div class="leitura">${g.body.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join('')}<h2>Fontes</h2><ul>${g.sources.map(([n, u]) => `<li><a href="${esc(u)}">${esc(n)}</a></li>`).join('')}</ul><p class="nota">Texto informativo, não é aconselhamento jurídico nem recomendação de investimento.</p></div>`) +
+    section('Pratique com os dados',cards([{url:'/imprensa/explorador',name:'Explorador CVM',text:'Filtros e exportação CSV.'},{url:'/estudos',name:'Estudos comparativos',text:'Séries, setores, cobertura e método.'},{url:'/imprensa',name:'Sala de imprensa',text:'Recursos para apuração e citação.'}]))+
+    section('Continue por aqui', cards(rest.map(x => ({ url: '/guia/' + x.id, icon: x.icon, name: x.title }))), { cls: 'areia' }) });
 }
 
 export function indexes({ companies, sectors, months, years, people, bodies, news = [] }) {
@@ -203,8 +210,9 @@ export function indexes({ companies, sectors, months, years, people, bodies, new
     'fatos-relevantes.html': layout({ path: '/fatos-relevantes', title: 'Fatos relevantes de hoje: o que as empresas da bolsa divulgaram', index: news.length > 0, description: 'Os fatos relevantes mais recentes das empresas brasileiras, com data, empresa e link para o documento oficial na CVM.',
       hero: cover('Fatos relevantes das empresas da bolsa', news.length ? `Os ${news.length} mais recentes. O último é de ${fullDay(news[0].date)}.` : '', 'cidade'),
       body: section('', (news.length ? newsList(news) : '<p>Nenhum documento no momento.</p>') + '<p class="nota">Títulos escritos pelas próprias companhias. Os documentos completos ficam no sistema da CVM.</p>') + section('Procure uma empresa', '<p>Cada empresa tem uma página com os seus comunicados, avisos e fatos relevantes.</p><p><a class="botao" href="/empresas">Empresas de A a Z</a></p>', { cls: 'areia' }) }),
-    'guias.html': layout({ path: '/guias', title: 'Guias: entender as compras e vendas dos insiders', description: 'Leituras curtas sobre insiders, período vedado, formulário 4 e como interpretar uma compra ou uma venda.',
+    'guias.html': layout({ path: '/guias', title: 'Guias: entender as compras e vendas dos insiders', description: 'Guias sobre insiders, fontes CVM e SEC, análise de negociações, comparação de períodos e apuração jornalística.',
       hero: cover('Entenda em poucos minutos', 'Sem jargão, com o link para a regra oficial.', 'patio'), body: section('', cards(GUIDES.map(g => ({ url: '/guia/' + g.id, icon: g.icon, name: g.title, text: esc(g.lead) }))) + '<p><a class="botao" href="/glossario">Abrir o glossário</a></p>') }),
   };
 }
+
 
