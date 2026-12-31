@@ -15,3 +15,5 @@ test('HTML sans JS, texte échappé et signalement des données limitées',()=>{
 test('état vide et fiche inexistante',()=>{const empty=retentionData(dir,[],{},'2026-12-30T12:00:00Z');assert.equal(empty.entries.length,0);assert.match(retentionHome(empty),/Aucun dépôt admissible/);});
 
 test('popularité GA4 : seuil de confidentialité et fraîcheur, pas de classement fictif',()=>{const p={provider:'ga4',property:'properties/571069193',complete:true,start:'2026-12-19',end:'2026-12-30',rows:[{path:'/analyses/exemple/',views:5,users:3},{path:'/analyses/faible/',views:9,users:1}]};const fs={'analyses/exemple/index.html':'<h1>Exemple</h1>','analyses/faible/index.html':'<h1>Faible</h1>'};assert.equal(popularArticles(p,fs,'2026-12-31').length,1);assert.equal(popularArticles(p,fs,'2027-01-10').length,0);assert.equal(popularArticles({...p,complete:false},fs,'2026-12-31').length,0);});
+
+test('identifiants de veille opaques, sans nom de déclarant brut',()=>{assert.match(d.recent[0].id,/^[a-f0-9]{64}$/);assert.ok(!d.recent[0].id.includes('Personne Test'));});
