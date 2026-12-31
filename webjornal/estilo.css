@@ -89,3 +89,5 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:12px 0}.v
 .press-filters:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 20px}
 .press-filters label{display:grid;gap:6px;font-weight:600}.press-filters input,.press-filters select{width:100%;min-height:44px;background:white;border:1px solid var(--linha);border-radius:5px;padding:8px;font:inherit;color:var(--tinta)}
 #press-table tr[hidden]{display:none}
+
+#press-png[hidden]{display:none}
