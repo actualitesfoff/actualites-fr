@@ -1,0 +1,48 @@
+name: Rédaction programmée
+on:
+  schedule:
+    # Heure d'été et heure d'hiver; le module vérifie la fenêtre Europe/Paris.
+    - cron: '30 4,5,9,10,15,16 * * *'
+    - cron: '0 6,7 * * *'
+    - cron: '30 11,17 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/redaction.yml'
+      - 'scripts/editorial-schedule.mjs'
+      - 'lib/editorial-schedule.mjs'
+      - 'worker/editorial/schema.sql'
+permissions:
+  contents: read
+concurrency:
+  group: redaction-privee
+  cancel-in-progress: false
+jobs:
+  editorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifications
+        run: node --test test/editorial*.test.mjs
+      - name: Collecte existante (lecture seule)
+        run: |
+          git fetch --depth=1 origin donnees
+          mkdir data-redaction
+          git archive FETCH_HEAD state/records.json public/status.json | tar -x -C data-redaction
+      - name: File privée D1
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = schedule ]; then
+            node scripts/editorial-schedule.mjs data-redaction
+          else
+            node scripts/editorial-schedule.mjs data-redaction --probe
+          fi

@@ -1,0 +1,7 @@
+# Rédaction programmée — exploitation
+
+Horaires Europe/Paris (identiques à Bruxelles) : rédaction 06:30, 11:30, 17:30, échéance 08:00, 12:30, 18:30. Deux jeux de déclencheurs UTC et contrôle interne de l'heure locale; GitHub Actions peut retarder un déclenchement. La collecte horaire n'est pas modifiée.
+
+Le workflow redaction.yml lit la branche donnees sans l'écrire. Il utilise uniquement le secret Cloudflare déjà installé, vérifie le projet Pages officiel, puis utilise une base D1 isolée actualites-fr-editorial. Au premier passage sur main il vérifie/provisionne le schéma (pas de brouillon inséré). Les exécutions programmées contrôlent la fraîcheur SEC/AMF (3 h), excluent les déclarations ambiguës ou à plusieurs lignes, évitent les doublons et limitent la rédaction à trois candidats par créneau, sans quota forcé. Aucun contenu privé n'apparaît dans les logs, résumés, artefacts ou branches. Les corrections sont historisées avec CAS et déclencheurs SQL.
+
+État de livraison : le planificateur peut rédiger et enregistrer des candidats, et les passer à « prêt » après contrôle; il ne publie jamais. Le Worker de relecture reste fermé jusqu'à configuration de l'Access du vrai compte de production. Il reste à lier cette base, à configurer l'identité autorisée et à tester l'accès réel, puis à raccorder et vérifier la publication sur le site, les données structurées et le sitemap News. Aucun nom de relecteur n'est attribué par défaut. Ne pas activer un accès public en contournant ces contrôles.
