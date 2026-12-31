@@ -71,7 +71,7 @@ if (DATA) {
   }
 }
 const { files, stats, discoveryHtml } = buildSite({
-  state, letters, nowIso, status, scanIds: scanDocumentIds(releve),
+  state, letters, nowIso, newsNowIso: new Date().toISOString(), status, scanIds: scanDocumentIds(releve),
   // Adresse du Worker du formulaire de contact (variable du dépôt CONTACT_ENDPOINT, voir .github/workflows/contact.yml).
   contactEndpoint: process.env.CONTACT_ENDPOINT || null,
   portfolio: json(path.join(ROOT, 'config/portfolio.json')),
