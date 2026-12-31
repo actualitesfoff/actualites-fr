@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://actualites.fr/sitemap.xml
 Sitemap: https://actualites.fr/sitemap-site.xml
+Sitemap: https://actualites.fr/sitemap-news.xml
