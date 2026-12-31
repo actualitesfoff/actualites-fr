@@ -4,6 +4,10 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Publication groupée : contrôle de continuité et origine Pages (31 décembre 2026, Codex)
+- PR 63 fusionnée 8b64ed28 ; CI 52973701908 : 235 tests, 235 réussis, 0 échec. Build réel 52973801651 : 1189 sociétés, 2134 déclarants, 17 lettres, 3323/3323 fiches atteignables, 0 orpheline, 6965 fichiers. Déploiement suspendu avant téléversement par le HTTP 403 du domaine public sur sitemap-site.xml depuis le runner.
+- Contrôle indépendant à 13:33 UTC : les sitemaps publics actualites.fr et actualites-fr.pages.dev sont identiques octet pour octet (SHA-256 0bb362c0dadafc0d895812dda507187fba5854042888ae773a6c206bebf6d1f2, 3323 fiches chacun). Fallback uniquement vers l'origine Pages officielle si lecture du domaine impossible ; vérification des canoniques et des pertes conservée, aucun contournement de connexion ni modification de WAF. CI et publication à confirmer.
+
 ## Livraison groupée Actualites.fr (31 décembre 2026, Codex)
 - Autorisation explicite de publier les changements prêts. Intégration de PR 53 (continuité, rétention, icônes), 55 (équipe Actualites.fr, Webjornal déjà identique), 57 (Google Actualités), 61 (code rédaction isolé et inactif), 62 (accueil exploratoire). Conflits de navigation et build résolus en préservant les deux lots. PR 33 également intégrée : retrait des anciens compteurs statiques et navigation du Radar vérifiée sur le main actuel. PR 34 laissée en attente (workflow de suivi en échec).
 - Aucun déploiement du Worker éditorial, aucune invitation ni publication automatique des brouillons ; le compte Cloudflare correct doit encore être autorisé. CI complète de la livraison et production à vérifier. Budget supplémentaire 0 €.

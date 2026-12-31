@@ -75,7 +75,12 @@ jobs:
       - name: Continuité des fiches financières indexables
         if: steps.cf.outputs.ready == 'true'
         run: |
-          curl -fsS --retry 2 --max-time 20 https://actualites.fr/sitemap-site.xml -o "$RUNNER_TEMP/sitemap-public.xml"
+          # Le domaine public peut renvoyer un défi Cloudflare au serveur CI. L’origine Pages du même site
+          # est une seconde source autorisée du sitemap publié (canoniques actualites.fr). Le contrôle reste bloquant.
+          if ! curl -fsS --retry 2 --max-time 20 https://actualites.fr/sitemap-site.xml -o "$RUNNER_TEMP/sitemap-public.xml"; then
+            echo "::warning::Sitemap public indisponible depuis le runner, lecture de l’origine Pages vérifiée."
+            curl -fsS --retry 2 --max-time 20 https://actualites-fr.pages.dev/sitemap-site.xml -o "$RUNNER_TEMP/sitemap-public.xml"
+          fi
           node scripts/controle-continuite.mjs "$RUNNER_TEMP/sitemap-public.xml" dist/sitemap-site.xml dist
       - name: Projet Cloudflare Pages (création si absent)
         if: steps.cf.outputs.ready == 'true'
