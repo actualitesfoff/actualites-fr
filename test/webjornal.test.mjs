@@ -14,6 +14,7 @@ import { LEGAL } from '../webjornal/legal.mjs';
 import { changed } from '../webjornal/avisar.mjs';
 import { SECTORS, readSectors, readTickers, sector } from '../webjornal/cadastro.mjs';
 import { GUIDES } from '../webjornal/guias.mjs';
+import { csv as pressCsv, researchPages } from '../webjornal/imprensa.mjs';
 
 function zip(files) {
   const parts = [], central = []; let offset = 0;
@@ -171,4 +172,17 @@ test('Classements sans émetteur étranger, pages juridiques complètes, signale
   for (const id of ['termos-de-uso', 'privacidade', 'seus-direitos', 'cookies', 'aviso-legal', 'direito-de-resposta', 'correcoes', 'acessibilidade', 'seguranca']) assert.ok(LEGAL.some(p => p.id === id), id);
   assert.ok(!LEGAL.some(p => /[\w.]+@[\w.]+|\u2014/.test(JSON.stringify(p))));
   assert.deepEqual(changed({ '/a': '1', '/b': '1' }, { '/a': '1', '/b': '2', '/c': '3' }), ['/b', '/c']);
+});
+
+test('Imprensa : séries, couverture, CSV et données de période', () => {
+  const g=(month,cnpj,bought,sold,sector=null)=>({month,cnpj,id:'e'+cnpj,short:'E'+cnpj,bought,sold,sector});
+  const groups=[g('2026-10','1',100,20),g('2026-10','2',5,5),g('2026-11','1',10,20),g('2026-11','1',30,0),g('2026-11','2',0,50),g('2026-12','3',999,0)];
+  const pages=researchPages({groups,month:'2026-11',delivered:'2026-12-10'});
+  assert.equal(Object.keys(pages).length,5);
+  assert.match(pages['/estudos/amplitude'],/1 companhias tiveram compras superiores às vendas, 1 tiveram vendas superiores às compras e 0 tiveram totais iguais/);
+  const encoded=pages['/estudos/barometro'].match(/data:text\/csv;charset=utf-8,([^"]+)/)[1];
+  const data=decodeURIComponent(encoded); assert.match(data,/"2026-11",40,70,2/); assert.ok(!data.includes('999'));
+  assert.ok(pages['/estudos/setores'].includes('Sem classificação setorial'));
+  assert.match(pressCsv([['=HYPERLINK("x")',-10]]),/^"'=HYPERLINK\(""x""\)",-10/);
+  assert.match(pages['/imprensa'],/contato\?assunto=imprensa/);
 });
