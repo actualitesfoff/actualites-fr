@@ -5,7 +5,7 @@ Journal (entrée la plus récente en premier).
 
 
 ## Livraison groupée Actualites.fr (31 décembre 2026, Codex)
-- Autorisation explicite de publier les changements prêts. Intégration de PR 53 (continuité, rétention, icônes), 55 (équipe Actualites.fr, Webjornal déjà identique), 57 (Google Actualités), 61 (code rédaction isolé et inactif), 62 (accueil exploratoire). Conflits de navigation et build résolus en préservant les deux lots. PR 33 et 34 anciennes laissées en attente de vérification ; PR 34 a un workflow de suivi en échec.
+- Autorisation explicite de publier les changements prêts. Intégration de PR 53 (continuité, rétention, icônes), 55 (équipe Actualites.fr, Webjornal déjà identique), 57 (Google Actualités), 61 (code rédaction isolé et inactif), 62 (accueil exploratoire). Conflits de navigation et build résolus en préservant les deux lots. PR 33 également intégrée : retrait des anciens compteurs statiques et navigation du Radar vérifiée sur le main actuel. PR 34 laissée en attente (workflow de suivi en échec).
 - Aucun déploiement du Worker éditorial, aucune invitation ni publication automatique des brouillons ; le compte Cloudflare correct doit encore être autorisé. CI complète de la livraison et production à vérifier. Budget supplémentaire 0 €.
 
 ## Google Actualités : audit de publication et diffusion (31 décembre 2026, Codex)
