@@ -4,6 +4,12 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Rédaction programmée : stockage et accès privé (31 décembre 2026, Codex)
+- Lot 2 sur PR 61 : worker/editorial (API privée, interface de correction, D1 isolée via schema.sql, versions immuables par triggers SQL, verrou optimiste, authentification Access RS256 et adresse exacte configurée hors dépôt, jeton machine distinct). Contrôles de fraîcheur et borne par cycle, statut prêt jamais assimilé à une publication.
+- Tests locaux exécutés : node --test test/editorial*.test.mjs : 15 pass, 0 fail (SQLite réel en mémoire, signature RSA réelle, contrôle d'origine et de version, génération et blocage). Node 24.24.0 ; node --check index.mjs, auth.mjs, store.mjs : succès. Pas de test réseau D1 ni de navigateur. Aucun secret ou adresse privée committé.
+- Blocage Cloudflare : la lecture du compte 02e01f5b7cc77c08edc2e377d371e50d par le connecteur Actualites retourne 401, compte absent de la session ; aucun changement effectué sur le compte partagé. Configuration et déploiement non effectués. Aucune invitation envoyée. Coût supplémentaire 0 €.
+- Raccordements à terminer : accès au bon compte, Access réelle, adaptateur vérifié de collecte, ordonnanceur sérialisé, publication atomique et vérification, sitemap News. Voir worker/editorial/README.md. Pas de route de publication publique dans ce lot.
+
 ## Rédaction programmée et relecture facultative (31 décembre 2026, Codex)
 - Demande du porteur du projet : Max Wog supervise et peut corriger/bloquer, mais son silence ne retarde pas une publication contrôlée. Horaire Paris/Bruxelles 06:30, 11:30, 17:30 pour les rédactions ; échéances 08:00, 12:30, 18:30. Cible 5–10 articles originaux seulement si l'actualité le justifie.
 - Lot 1 : lib/editorial.mjs, machine d'état et candidats factuels sourcés ; refus des doublons, absence ou modification de preuve, devise inconnue, rédaction tardive ; statut prêt séparé de publication réelle ; correction conserve date publiée et journalise intervention effective. Pas d'attribution fictive à Max.
