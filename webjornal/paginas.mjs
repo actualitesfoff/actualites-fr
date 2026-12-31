@@ -53,7 +53,7 @@ ${section('Com nome e cargo', (trades.length ? tradeList(trades, { person: t => 
 ${section(`Ranking de ${name}, empresa por empresa`, `<div class="filtros"><button type="button" data-f="0" aria-pressed="true">Todos</button><button type="button" data-f="1" aria-pressed="false">Compraram</button><button type="button" data-f="-1" aria-pressed="false">Venderam</button></div><div id="rk" aria-live="polite">${rankTable(rows)}</div><button id="mais" class="botao" type="button" hidden>Mostrar todas</button>`, { id: 'ranking', lead: `${rows.length} companhias com negócios declarados: ${reais(all.bought)} em compras e ${reais(all.sold)} em vendas.` })}
 ${news.length ? section('Fatos relevantes que acabaram de sair', newsList(news.slice(0, 6)) + '<p><a class="botao" href="/fatos-relevantes">Ver todos</a></p>', { cls: 'areia', lead: 'O que as companhias foram obrigadas a contar ao mercado, com o documento oficial.' }) : ''}
 <section class="faixa cidade"><video muted loop playsinline preload="none" poster="/midia/sp.webp" data-src="/midia/sp.mp4" aria-hidden="true" tabindex="-1"></video><div class="in"><h2>Escolha o seu setor</h2><p class="abre">Bancos, energia, agro, varejo: compare o movimento de quem dirige as empresas de um mesmo ramo.</p>${cards(sectors.map(x => ({ url: '/setor/' + x.id, icon: x.icon, name: x.name })))}</div></section>
-${rankings.length ? section('A bolsa em rankings', cards(rankings.slice(0, 8).map(r => ({ url: '/ranking/' + r.id, icon: r.icon, name: r.title }))) + '<p><a class="botao" href="/rankings">Todos os rankings</a></p>') : ''}
+${rankings.length ? section('A bolsa em rankings', cards(rankings.slice(0, 8).map(r => ({ url: '/ranking/' + r.id, icon: r.icon, name: r.title }))) + '<p><a class="botao" href="/rankings">Todos os rankings</a> · <a href="/estudos/concentracao">Estudo: concentração das compras e vendas</a></p>') : ''}
 ${section('Volte no tempo', `<div class="linha-tempo">${years.map(y => `<a href="/ano/${y}">${y}</a>`).join('')}</div>${cards(months.slice(0, 6).map(m => ({ url: '/mes/' + m, icon: 'calendario', name: capital(monthYear(m)) })))}`, { lead: `São ${num(months.length)} meses de declarações, desde ${monthYear(months.at(-1))}.` })}
 <section class="faixa convite"><div class="in"><img src="/midia/janela.webp" alt="Pessoa de terno caminhando diante de uma grande janela com vista para a cidade" width="1000" height="1500" loading="lazy"><div><h2>Finanças sem pressa e sem susto</h2><p class="abre">Seis leituras curtas para entender o que uma compra diz, o que uma venda esconde e quando os insiders precisam ficar quietos.</p>${cards(GUIDES.map(g => ({ url: '/guia/' + g.id, icon: g.icon, name: g.title })))}</div></div></section>
 <script type="application/json" id="d">${json(companies.map(c => { const r = rows.find(x => x.id === c.id); return r ? [c.id, c.short, c.tickers.join(' '), Math.round(r.net), r.count, r.doubtful ? 1 : 0] : [c.id, c.short, c.tickers.join(' ')]; }))}</script>`;
@@ -103,6 +103,7 @@ ${section('Para ler com calma', guideCards(['como-ler-uma-compra', 'como-ler-uma
 ${peers.length ? section(`Outras empresas do setor`, cards(peers.map(p => ({ url: companyURL(p), name: p.short, text: p.tickers.join(', ') }))) + (s ? `<p><a class="botao" href="/setor/${s.id}">Comparar o setor inteiro</a></p>` : '')) : ''}`;
   return layout({ path: companyURL(c), title, index: all.count >= 5, crumbs: s ? [['/setores', 'Setores'], ['/setor/' + s.id, s.name]] : [['/empresas', 'Empresas']],
     description: `Quem compra e quem vende ações ${of(short)}${tickers(c)} por dentro: controladores, conselheiros e diretores, com valores, preço médio e histórico desde ${months.at(-1).month.slice(0, 4)}.`,
+    about: { '@type': 'Organization', name: c.name, identifier: { '@type': 'PropertyValue', propertyID: 'CNPJ', value: c.cnpj } },
     hero: cover(`Quem compra e quem vende ações ${esc(of(short))} por dentro`, lead, photo(s), `<p class="ficha">${c.tickers.map(t => `<b>${t}</b>`).join('')}${s ? `<a href="/setor/${s.id}">${icon(s.icon)} ${esc(s.name)}</a>` : ''}<span>${esc(c.name)}, CNPJ ${esc(c.cnpj)}</span></p>`), body });
 }
 
@@ -156,9 +157,26 @@ export function personPage({ person: p, known }) {
   const where = companies.map(c => of(c)).join(' e ');
   return layout({ path: p.url, title: `${p.name}: compras e vendas de ações ${where}`, crumbs: [['/pessoas', 'Com nome']],
     description: `Negócios com ações ${where} declarados à SEC por ${p.name}, com data, quantidade, valor e link para o documento oficial.`,
-    hero: cover(`${esc(p.name)} e as ações ${esc(where)}`, `Declarações públicas entregues à SEC. Função informada: ${esc(g[0].role)}.`),
+    about: { '@type': 'Person', name: p.name },
+    hero: cover(`${esc(p.name)} e as ações ${esc(where)}`, `Declarações públicas entregues à SEC. Função informada na declaração mais recente: ${esc(g[0].role)}. Documento entregue em ${fullDay(p.trades[0].filed)}.`),
     body: section('Resumo', tradeList(g, link)) + section('Cada negócio declarado', table(['Data', 'Tipo', 'Empresa', 'Quantidade', 'Declaração'], p.trades.map(t => [fullDay(t.date), `<span class="${t.sens > 0 ? 'b' : 'v'}">${t.sens > 0 ? 'Compra' : 'Venda'}</span>`, esc(t.company), num(t.shares), `<a href="${esc(t.url)}">${fullDay(t.filed)}</a>`]), 'tres')
       + '<p class="nota">O documento não informa o motivo do negócio. Encontrou um erro? Veja <a href="/correcoes">como pedir uma correção</a>.</p>', { cls: 'areia' }) + section('Para entender', guideCards(['formulario-4-empresas-brasileiras', 'como-ler-uma-venda', 'como-ler-uma-compra'])) });
+}
+
+// Étude descriptive originale : concentration par compagnie, jamais par personne.
+export function concentrationPage({ groups, month }) {
+  const from = `${Number(month.slice(0, 4)) - 1}${month.slice(4)}`;
+  const selected = groups.filter(g => g.month > from && g.month <= month);
+  const rows = ranking(selected), t = sum(selected);
+  const side = (field, label, total) => {
+    const leaders = rows.filter(r => r[field] > 0).sort((a,b) => b[field] - a[field] || a.id.localeCompare(b.id)).slice(0,5);
+    const share = total ? leaders.reduce((v,r) => v + r[field], 0) / total * 100 : null;
+    return section(label, share === null ? '<p>Sem valor declarado elegível no período.</p>' : '<p class="abre">As cinco maiores (ou menos, se houver) representam ' + pct(share, 1) + ' do total de ' + reais(total) + '.</p>' + table(['Empresa', 'Valor declarado', 'Participação'], leaders.map(r => [companyLink(r), reais(r[field]), pct(r[field] / total * 100, 1)])));
+  };
+  return layout({ path: '/estudos/concentracao', title: 'Concentração das compras e vendas de insiders na bolsa brasileira', index: t.bought > 0 || t.sold > 0,
+    description: `Nos 12 meses até ${monthYear(month)}, as operações declaradas à CVM em ${rows.length} companhias totalizaram ${reais(t.bought)} em compras e ${reais(t.sold)} em vendas.`,
+    hero: cover('Onde se concentram as compras e vendas de insiders?', `Nos 12 meses até ${monthYear(month)}, foram registrados ${reais(t.bought)} em compras e ${reais(t.sold)} em vendas em ${rows.length} companhias.`, 'paulista'),
+    body: side('bought', 'Maiores compras', t.bought) + side('sold', 'Maiores vendas', t.sold) + section('Como calculamos', '<p>Somamos os valores elegíveis por companhia e dividimos os cinco maiores totais pelo total de cada sentido, separadamente. A base inclui grupos internos, não pessoas identificadas; excluímos preços em verificação dos valores. Não somamos dados da SEC, não inferimos coordenação e não medimos retorno de investimento.</p>' + NOTE + '<p><a href="/dados.json">Dados derivados (JSON, ODbL)</a> · <a href="/mes/' + month + '">Último mês completo</a> · <a href="/rankings">Outros rankings</a></p>') });
 }
 
 export function guidePage(g) {
