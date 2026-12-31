@@ -1,6 +1,6 @@
 {
-  "enabled": false,
+  "enabled": true,
   "origin": "https://redaction.actualites.fr",
   "issuer": "https://ancient-flower-c5aa.cloudflareaccess.com",
-  "audience": ""
+  "audience": "daad6037cdbf14bbe9df667de79c43fc8358d79c0dd3b605d77bda94393177d8"
 }

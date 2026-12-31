@@ -3,6 +3,9 @@
 Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État courant, Décisions en attente, Priorités,
 Journal (entrée la plus récente en premier).
 
+## Activation de l’accès rédactionnel (31 décembre 2026)
+- Accord explicite du porteur reçu. Nouvel Access `redaction.actualites.fr` sur Garderi ; politique réutilisable Allow strictement limitée à l’adresse de Max, vérifiée après création. Code par email existant, session 8 h ; ancien atelier inchangé. Pas d’invitation ni d’envoi de code déclenché. Aucune modification du plan Cloudflare. Audience non secrète configurée pour le Worker D1 sur le compte Pages, déploiement et tests réseau à confirmer. Le relais ne devra être attaché au domaine qu’après le refus anonyme de l’origine.
+
 ## Rédaction programmée et accès inter-comptes (31 décembre 2026)
 - PR 65 fusionnée 8b6911c ; premier passage 52975833901 : mode probe, sourceFresh=true, eligibleRows=91, drafts=0, decisions=0, published=0, privateStore=true ; 17 tests réussis, base D1 isolée accessible via GitHub. Créneaux automatiques 06:30/11:30/17:30, contrôles d’échéance 08:00/12:30/18:30.
 - Compte Garderi confirmé : domaine actualites.fr et Worker actualites-domaine, équipe Access existante ; ancien atelier réservé au propriétaire, inchangé. Le compte Pages distinct reste accessible via le secret GitHub existant. Préparation du relais dédié et du déploiement de l’origine privée ; politique Access individuelle, aucun email privé en dépôt, vérification RS256 et AUD, refus anonyme et inter-origine, machine non exposée. Configuration désactivée en attente de l’autorisation ciblée pour le nouveau sous-domaine sur le compte partagé.
