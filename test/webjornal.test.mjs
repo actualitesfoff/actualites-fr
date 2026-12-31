@@ -178,11 +178,22 @@ test('Imprensa : séries, couverture, CSV et données de période', () => {
   const g=(month,cnpj,bought,sold,sector=null)=>({month,cnpj,id:'e'+cnpj,short:'E'+cnpj,bought,sold,sector});
   const groups=[g('2026-10','1',100,20),g('2026-10','2',5,5),g('2026-11','1',10,20),g('2026-11','1',30,0),g('2026-11','2',0,50),g('2026-12','3',999,0)];
   const pages=researchPages({groups,month:'2026-11',delivered:'2026-12-10'});
-  assert.equal(Object.keys(pages).length,5);
+  assert.equal(Object.keys(pages).length,7);
   assert.match(pages['/estudos/amplitude'],/1 companhias tiveram compras superiores às vendas, 1 tiveram vendas superiores às compras e 0 tiveram totais iguais/);
   const encoded=pages['/estudos/barometro'].match(/data:text\/csv;charset=utf-8,([^"]+)/)[1];
   const data=decodeURIComponent(encoded); assert.match(data,/"2026-11",40,70,2/); assert.ok(!data.includes('999'));
   assert.ok(pages['/estudos/setores'].includes('Sem classificação setorial'));
   assert.match(pressCsv([['=HYPERLINK("x")',-10]]),/^"'=HYPERLINK\(""x""\)",-10/);
   assert.match(pages['/imprensa'],/contato\?assunto=imprensa/);
+});
+
+
+test('Presse : outils, dates de référence distinctes et sélection sans mois partiel',()=>{
+  const g=(month,cnpj,bought,sold,sector=null)=>({month,cnpj,id:'e'+cnpj,short:'E'+cnpj,bought,sold,sector});
+  const groups=[g('2025-11','1',100,20),g('2026-10','1',1,5),g('2026-11','1',30,20),g('2026-11','1',10,0),g('2026-11','2',5,0),g('2026-12','3',999,0)];
+  const p=researchPages({groups,month:'2026-11',delivered:'2026-12-10'}), explorer=p['/imprensa/explorador'], leads=p['/imprensa/pautas'];
+  assert.match(explorer,/id="press-filters"/); assert.match(explorer,/data-month="2026-11"[^>]+data-bought="40"/); assert.doesNotMatch(explorer,/data-month="2026-12"/);
+  assert.match(leads,/1 companhias com registros nos dois meses/); assert.match(leads,/Redação Webjornal/);
+  assert.match(p['/estudos/barometro'],/datetime="2026-12-10"/); assert.match(p['/estudos/barometro'],/datePublished":"2026-12-31/); assert.match(p['/estudos/barometro'],/Primeira publicação:/);
+  assert.match(p['/imprensa'],/imprensa\/explorador/);
 });
