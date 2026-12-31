@@ -4,6 +4,10 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Équipe éditoriale commune (31 décembre 2026, ChatGPT)
+- Demande du porteur du projet : présenter Pierre Thoney (supervision éditoriale du groupe) et Max Wog (équipe éditoriale), avec les liens LinkedIn fournis. Ajout sur les pages À propos d’Actualites.fr et Quem somos de Webjornal, dans les générateurs sources. Aucune signature individuelle ni qualification financière ou médicale attribuée sans preuve. Auteur organisationnel existant conservé.
+- Webjornal : page publique modifiée sur la branche de distribution et présence des deux noms constatée le 31 décembre ; la modification du générateur vise à la préserver au prochain build. CI et production du présent lot à confirmer ; aucun test local annoncé, aucun coût supplémentaire.
+
 ## Google Actualités : sitemap dédié (31 décembre 2026, Codex)
 - Demande du porteur du projet : accélérer la découverte des publications financières par Google Actualités. Sitemap statique `/sitemap-news.xml`, généré à chaque build, annoncé dans robots.txt et l'index de sitemaps. Seules les lettres définitives, sourcées et âgées de moins de 48 heures depuis leur arrêté, présentes dans le build avec canonique et NewsArticle. Les éditions restent dans le sitemap général ; aucun contenu ancien, futur, non vérifié ou fiche de base de données ajouté au sitemap News.
 - Schema NewsArticle, titre explicite avec émetteurs cités et auteur organisationnel existant, date d'édition visible. Date de publication civile originale conservée ; l'heure d'arrêté est connue mais pas l'heure exacte de première mise en ligne HTML, elle sert seulement de borne conservatrice. Pas de date ni image inventée. Les titres sont issus des éditions, pas de rapprochement de personnes.
