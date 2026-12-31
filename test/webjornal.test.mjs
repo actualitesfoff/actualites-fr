@@ -99,6 +99,15 @@ test('Site : pages produites, contenu des sources échappé, mois vide refusé',
   assert.match(files['index.html'], /Controladores da Empresa 25 compraram/); assert.ok(!files['index.html'].includes('<script>x'));
   assert.ok(files['empresa/empresa-1.html'] && files['sitemap.xml'].includes('/mes/2026-11<'));
   assert.ok(!Object.values(files).some(t => / style="/.test(t)));
+  assert.match(files['mes/2026-11.html'], /Fontes e como citar/);
+  assert.match(files['pessoa/script-x.html'], /SEC EDGAR: declarações públicas/);
+  assert.match(files['estudos/concentracao.html'], /Maiores compras/);
+  assert.match(files['estudos/concentracao.html'], /Maiores vendas/);
+  assert.match(files['llms.txt'], /estudos\/concentracao/);
+  assert.match(files['sitemap.xml'], /estudos\/concentracao</);
+  const schema = html => Array.from(html.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g), m => JSON.parse(m[1]));
+  assert.ok(schema(files['mes/2026-11.html']).some(s => s['@type'] === 'WebPage' && s.citation[0].url.endsWith('vlmo')));
+  assert.ok(schema(files['pessoa/script-x.html']).some(s => s.about?.['@type'] === 'Person'));
   assert.match(files['mes/2026-11.html'], /25 empresas/); assert.ok(files['ano/2026.html'] && files['grupo/controladores.html'] && files['pessoa/script-x.html'] && files['guia/' + GUIDES[0].id + '.html']);
   // Page presque vide : consultable, mais ni indexée ni dans le plan du site. Un nom reçu d'une source reste échappé.
   const many = readYear(year(ids.map(i => `${i};2026-11-01;1;2026-12-09;`), ids.flatMap(i => Array.from({ length: i === 1 ? 5 : 1 }, () => op(i, 1, 'Compra à vista', 10)))));
