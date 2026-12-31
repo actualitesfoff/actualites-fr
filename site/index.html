@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://actualites.fr/">
 <script defer src="/assets/consentement.js"></script>
 <meta charset="utf-8">
@@ -271,6 +273,7 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
 @keyframes monte{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes resserre{from{transform:scale(1.14)}to{transform:scale(1)}}
 </style>
+<link rel="stylesheet" href="/assets/retention.css">
 </head>
 <body>
 
@@ -317,9 +320,11 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
       <h1>L’actualité financière des cessions, achats et intentions de vente des dirigeants</h1>
       <p class="lead"><strong>Pour les banquiers privés, CGP et family offices.</strong> Plusieurs fois par jour, nous lisons les déclarations des dirigeants à Wall Street (SEC) et à Paris (AMF) : cessions, achats, intentions de vente. Pas une liste brute : le montant, la fonction, les ventes groupées, les ventes programmées et les déclarations tardives, avec le lien vers le document officiel.</p>
       <div class="cta">
-        <a class="btn btn-or" href="#lettre">Recevoir la lettre du matin</a>
+        <a class="btn btn-or" href="#explorer">Explorer les achats et ventes</a>
+        <a class="btn btn-line" href="/mes-societes/">Mes sociétés</a>
         <a class="btn btn-line" href="#scan">Voir le scan en direct</a>
       </div>
+      <div class="retention-searchbar"><form action="/recherche/" method="get" id="retention-search"><label for="retention-q">Société, dirigeant ou fortune</label><input id="retention-q" name="q" type="search" maxlength="80" autocomplete="off" placeholder="Nom, ticker, ISIN"><button type="submit">Rechercher</button></form><ul id="retention-results" aria-live="polite"></ul></div>
       <p class="small note">Gratuit pour les lecteurs. Aucun conseil en investissement. Aucune coordonnée personnelle : uniquement les déclarations publiques et la fonction.</p>
     </div>
 
@@ -596,6 +601,7 @@ ol.rank li>span:first-child small{font-size:13px;white-space:nowrap}
   </div>
 </footer>
 
+<script type="module" src="/assets/retention.mjs"></script>
 <script type="module" src="assets/salle.mjs"></script>
 <script type="module" src="assets/email.js"></script>
 <script type="module" src="assets/mouvement.mjs"></script>

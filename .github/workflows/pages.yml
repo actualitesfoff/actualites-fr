@@ -11,7 +11,7 @@ name: Site de prévisualisation
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'lib/**', 'scripts/build.mjs', 'config/**', 'data/**', 'worker/**', '.github/workflows/pages.yml', '.github/workflows/contact.yml']
+    paths: ['site/**', 'lib/**', 'scripts/build.mjs', 'scripts/controle-continuite.mjs', 'config/**', 'data/**', 'worker/**', '.github/workflows/pages.yml', '.github/workflows/contact.yml']
   workflow_run:
     workflows: ['Collecte horaire']
     types: [completed]
@@ -60,7 +60,9 @@ jobs:
           node scripts/build.mjs --data "$RUNNER_TEMP/donnees"
           # Index de recherche (Pagefind, licence MIT, récupéré par npx : aucune dépendance ajoutée au dépôt).
           npm run recherche
-          echo "Fichiers : $(find dist -type f | wc -l) (limite de l'offre gratuite Pages : 20 000)"
+          count=$(find dist -type f | wc -l)
+          echo "Fichiers : $count (limite de l'offre gratuite Pages : 20 000)"
+          if [ "$count" -gt 20000 ]; then echo "::error::Plafond Pages dépassé."; exit 1; fi
       - name: Jeton présent ?
         id: cf
         run: |
@@ -70,6 +72,11 @@ jobs:
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Continuité des fiches financières indexables
+        if: steps.cf.outputs.ready == 'true'
+        run: |
+          curl -fsS --retry 2 --max-time 20 https://actualites.fr/sitemap-site.xml -o "$RUNNER_TEMP/sitemap-public.xml"
+          node scripts/controle-continuite.mjs "$RUNNER_TEMP/sitemap-public.xml" dist/sitemap-site.xml dist
       - name: Projet Cloudflare Pages (création si absent)
         if: steps.cf.outputs.ready == 'true'
         run: |

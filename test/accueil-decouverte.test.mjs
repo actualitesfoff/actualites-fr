@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { buildSite } from '../lib/site.mjs';
 import { discovery } from '../lib/accueil-decouverte.mjs';
 
@@ -29,14 +29,32 @@ test('Accueil : ne pas exposer de destination absente, future ou non sourcée',(
 test('Anciennes adresses : redirections exactes uniquement, flux et annuaires disponibles',()=>{
   const {files}=site([]);
   const rules=readFileSync(new URL('../site/_redirects',import.meta.url),'utf8').trim().split('\n');
+  const expected = new Map([
+    ['/feed','/analyses.xml'], ['/feed/','/analyses.xml'],
+    ['/rss','/analyses.xml'], ['/rss/','/analyses.xml'], ['/rss.xml','/analyses.xml'],
+    ['/societe','/societes/'], ['/societe/','/societes/'],
+    ['/dirigeant','/dirigeants/'], ['/dirigeant/','/dirigeants/'],
+    ['/politique-de-confidentialite','/confidentialite/'],
+    ['/politique-de-confidentialite/','/confidentialite/'],
+    ['/apple-touch-icon-precomposed.png','/apple-touch-icon.png'],
+  ]);
+  assert.equal(rules.length, expected.size);
   for(const line of rules){
     const [from,to,status]=line.split(' ');
-    assert.match(from,/^\/(feed|rss|societe|dirigeant)\/?$/);
+    assert.ok(expected.has(from), 'Source inattendue : '+from);
     assert.equal(status,'301');
     const url=new URL(to);
     assert.equal(url.origin,'https://actualites.fr');
-    assert.ok(files[url.pathname.slice(1)+(to.endsWith('/')?'index.html':'')]);
+    assert.equal(url.pathname, expected.get(from));
+    expected.delete(from);
+    const file = url.pathname.slice(1)+(to.endsWith('/')?'index.html':'');
+    assert.ok(files[file] || existsSync(new URL('../site/'+file, import.meta.url)));
   }
+  assert.equal(expected.size, 0);
+  for (const name of ['favicon.png', 'apple-touch-icon.png']) {
+    assert.equal(readFileSync(new URL('../site/'+name, import.meta.url)).subarray(0,8).toString('hex'), '89504e470d0a1a0a');
+  }
+  assert.equal(readFileSync(new URL('../site/favicon.ico', import.meta.url)).subarray(0,4).toString('hex'), '00000100');
   const robots=readFileSync(new URL('../site/robots.txt',import.meta.url),'utf8');
   for(const name of ['sitemap.xml','sitemap-site.xml']) assert.ok(robots.includes('Sitemap: https://actualites.fr/'+name+'\n'));
 });
