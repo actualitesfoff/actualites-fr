@@ -107,7 +107,7 @@ export function build({ years, insiders, previousTrades = [], sectors = new Map(
   const bodies = Object.keys(BODIES).filter(b => groups.some(g => g.body === b));
   for (const b of bodies) { const list = groups.filter(g => g.body === b); add('/grupo/' + BODIES[b][0], bodyPage({ body: b, groups: list, month }), deliveredIn.get(month)); }
   for (const p of persons) add(p.url, personPage({ person: p, known }), p.trades[0].filed);
-  for (const g of GUIDES) add('/guia/' + g.id, guidePage(g));
+  for (const g of GUIDES) add('/guia/' + g.id, guidePage(g), g.edition);
   for (const [name, html] of Object.entries(indexes({ companies, sectors: sectorList, months: done, years: yearList, people: persons, bodies, news: facts }))) add('/' + name.replace('.html', ''), html);
   for (const r of ranks) add('/ranking/' + r.id, rankingPage(r, ranks, companies.length, month));
   if (ranks.length) add('/rankings', rankingIndex(ranks));
@@ -123,8 +123,8 @@ export function build({ years, insiders, previousTrades = [], sectors = new Map(
     cvm: groups.map(g => [g.cnpj, g.short, g.month, g.body, Math.round(g.bought * 100) / 100, Math.round(g.sold * 100) / 100, g.ops.length]), sec: trades.map(({ personURL, ...t }) => t) });
   files['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`;
   files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([p, d]) => `<url><loc>${SITE}${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('')}</urlset>`;
-  const latest = [...done.slice(0, 6).map(m => ({ url: '/mes/' + m, title: files[`mes/${m}.html`].match(/<title>(.*?) \| Webjornal/)[1], date: deliveredIn.get(m) })), ...persons.map(p => ({ url: p.url, title: esc(`${p.name}: declaração de compra ou venda de ações`), date: p.trades[0].filed })), ...GUIDES.map(g => ({ url: '/guia/' + g.id, title: esc(g.title), date: '2026-12-27' }))].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
-  files['feed.xml'] = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Webjornal</title><link>${SITE}/</link><description>Quem compra e quem vende ações por dentro das empresas brasileiras.</description><language>pt-br</language>${latest.map(x => `<item><title>${x.title}</title><link>${SITE}${x.url}</link><guid>${SITE}${x.url}</guid><pubDate>${new Date(x.date).toUTCString()}</pubDate></item>`).join('')}</channel></rss>`;
+  const latest = [...done.slice(0, 6).map(m => ({ url: '/mes/' + m, title: files[`mes/${m}.html`].match(/<title>(.*?) \| Webjornal/)[1], date: deliveredIn.get(m) })), ...persons.map(p => ({ url: p.url, title: esc(`${p.name}: declaração de compra ou venda de ações`), date: p.trades[0].filed })), ...GUIDES.map(g => ({ url: '/guia/' + g.id, title: esc(g.title), date: g.edition, published: g.published }))].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
+  files['feed.xml'] = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Webjornal</title><link>${SITE}/</link><description>Quem compra e quem vende ações por dentro das empresas brasileiras.</description><language>pt-br</language>${latest.map(x => `<item><title>${x.title}</title><link>${SITE}${x.url}</link><guid>${SITE}${x.url}</guid>${x.published ? `<pubDate>${new Date(x.published).toUTCString()}</pubDate>` : ''}</item>`).join('')}</channel></rss>`;
   files['llms.txt'] = `# Webjornal\n\n> Compras e vendas de ações por insiders de ${companies.length} companhias brasileiras, com resultados, acionistas, remuneração e comunicados, a partir de dados oficiais da CVM e da SEC. Último mês completo: ${month}.\n\n${[['/empresas', 'Empresas de A a Z'], ['/setores', 'Setores'], ['/meses', 'Arquivo mensal'], ['/rankings', 'Rankings'], ['/estudos', 'Estudos comparativos'], ['/imprensa', 'Sala de imprensa'], ['/imprensa/explorador', 'Explorador de dados CVM'], ['/imprensa/pautas', 'Pautas para jornalistas'], ['/estudos/concentracao', 'Estudo de concentração das compras e vendas'], ['/fatos-relevantes', 'Fatos relevantes'], ['/pessoas', 'Declarações com nome'], ['/guias', 'Guias'], ['/glossario', 'Glossário'], ['/metodologia', 'Metodologia'], ['/fontes-e-licencas', 'Fontes e licenças (ODbL)'], ['/dados.json', 'Base derivada em JSON']].map(([u, n]) => `- [${n}](${SITE}${u})`).join('\n')}\n\nCite o Webjornal e a CVM. Informação, não recomendação de investimento.\n`;
   files['security.txt'] = `Contact: ${SITE}/contato?assunto=seguranca\nExpires: ${new Date(Date.parse(now) + 180 * 86_400_000).toISOString()}\nPreferred-Languages: pt, en, fr\nCanonical: ${SITE}/.well-known/security.txt\nPolicy: ${SITE}/seguranca\n`;
   // Empreinte de chaque page indexable : le workflow ne signale aux moteurs que les pages nouvelles ou modifiées.
@@ -169,4 +169,5 @@ async function main() {
   console.log(`${Object.keys(files).length} arquivos gerados, ${files['sitemap.xml'].split('<url>').length - 1} páginas no sitemap`);
 }
 if (process.argv[1]?.endsWith('gerar.mjs')) await main();
+
 

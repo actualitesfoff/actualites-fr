@@ -98,6 +98,10 @@ test('Site : pages produites, contenu des sources échappé, mois vide refusé',
   const y = readYear(year(ids.map(i => `${i};2026-11-01;1;2026-12-09;`), ids.map(i => op(i, 1, i % 2 ? 'Compra à vista' : 'Venda à vista', i))));
   const files = build({ years: [y], insiders: [row({ owners: [{ cik: '1', name: '<script>x', roles: [] }] })], now: '2026-12-20T00:00:00Z' });
   assert.match(files['index.html'], /Controladores da Empresa 25 compraram/); assert.ok(!files['index.html'].includes('<script>x'));
+  assert.match(files['sitemap.xml'], /guia\/como-apurar-dados-cvm<\/loc><lastmod>2026-12-31/);
+  const items=files['feed.xml'].match(/<item>[^]*?<\/item>/g);
+  assert.equal(items.filter(x=>x.includes('<pubDate>')).length,3);
+  assert.ok(items.filter(x=>x.includes('<pubDate>')).every(x=>x.includes('/guia/')));
   assert.ok(files['empresa/empresa-1.html'] && files['sitemap.xml'].includes('/mes/2026-11<'));
   assert.ok(!Object.values(files).some(t => / style="/.test(t)));
   assert.match(files['mes/2026-11.html'], /Fontes e como citar/);
@@ -196,4 +200,24 @@ test('Presse : outils, dates de référence distinctes et sélection sans mois p
   assert.match(leads,/1 companhias com registros nos dois meses/); assert.match(leads,/Redação Webjornal/);
   assert.match(p['/estudos/barometro'],/datetime="2026-12-10"/); assert.match(p['/estudos/barometro'],/datePublished":"2026-12-31/); assert.match(p['/estudos/barometro'],/Primeira publicação:/);
   assert.match(p['/imprensa'],/imprensa\/explorador/);
+});
+
+test('Attribution et dates éditoriales : guides historiques et nouveaux articles', async()=>{
+  const {guidePage}=await import('../webjornal/paginas.mjs');
+  assert.equal(GUIDES.length,9);
+  for(const g of GUIDES){
+    const html=guidePage(g), schema=[...html.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(x=>x['@type']==='Article');
+    assert.equal(schema.author.name,'Redação Webjornal');assert.equal(schema.author.url,'https://www.webjornal.com/sobre');
+    assert.equal(schema.dateModified,'2026-12-31');assert.equal(schema.citation.length,g.sources.length);assert.match(html,/Versão editorial:/);
+    if(g.firstSeen){assert.match(html,/desde pelo menos/);assert.equal(schema.datePublished,undefined);}
+    else {assert.equal(schema.datePublished,'2026-12-31');assert.match(html,/Publicação:/);}
+    assert.match(html,/imprensa\/explorador/);
+  }
+});
+test('Presse : graphique exportable, données exactes et noms échappés',()=>{
+  const groups=[{month:'2026-11',cnpj:'1',id:'e1',short:'X </script>',bought:10.12,sold:1.04,sector:null}];
+  const html=researchPages({groups,month:'2026-11',delivered:'2026-12-10'})['/imprensa/pautas'];
+  const m=html.match(/<script type="application\/json" id="press-chart-data">([^]*?)<\/script>/);
+  assert.deepEqual(JSON.parse(m[1]),{month:'2026-11',rows:[['X </script>',10.12,1.04]]});assert.doesNotMatch(m[1],/<\/script>/);
+  assert.match(html,/id="press-png"/);
 });
