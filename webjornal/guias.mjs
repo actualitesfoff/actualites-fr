@@ -3,13 +3,13 @@ const R44 = ['Resolução CVM 44, texto consolidado', 'https://conteudo.cvm.gov.
 const VLMO = ['CVM, base Valores Mobiliários Negociados e Detidos', 'https://dados.cvm.gov.br/dataset/cia_aberta-doc-vlmo'];
 const SEC = ['Regra final da SEC no Federal Register, 3 de março de 2026', 'https://www.federalregister.gov/documents/2026/03/03/2026-04202/holding-foreign-insiders-accountable-act-disclosure'];
 
-export const GUIDES = [
+const legacy = [
   { id: 'o-que-e-um-insider', icon: 'pessoas', title: 'O que é um insider, e por que suas compras e vendas são públicas',
     lead: 'Insider não é sinônimo de crime. É quem está por dentro: o controlador, o conselheiro, o diretor.',
     body: [['Quem são', 'São as pessoas que decidem ou fiscalizam os rumos da companhia: acionistas controladores, membros do conselho de administração, da diretoria e do conselho fiscal, e pessoas ligadas a eles.'],
       ['Comprar e vender é permitido', 'Um conselheiro pode comprar ações da própria empresa, como qualquer pessoa. O que a regra proíbe é usar informação relevante que o mercado ainda não conhece para obter vantagem. Isso se chama uso de informação privilegiada, ou insider trading.'],
       ['Por que tudo é declarado', 'Os administradores devem informar à companhia o que têm e o que negociam em ações dela. A companhia envia esses dados à CVM, que publica o movimento por grupo, sem o nome das pessoas. É essa base que o Webjornal lê.'],
-      ['Como usar essa informação', 'Olhe o conjunto, não uma operação isolada. Vários diretores comprando em meses diferentes dizem mais do que uma única venda. E o motivo de cada negócio quase nunca está no documento.']], sources: [R44, VLMO] },
+      ['Como usar essa informação', 'Olhe o conjunto, não uma operação isolada. A repetição de compras de um grupo ao longo dos meses é uma informação diferente de uma venda isolada. Ela não demonstra quantos indivíduos participaram nem permite atribuir uma intenção.']], sources: [R44, VLMO] },
   { id: 'periodo-vedado', icon: 'calendario', title: 'Período vedado: quando os insiders não podem negociar',
     lead: 'Antes de cada balanço existe uma janela de silêncio. Ela explica por que as compras se concentram em certos meses.',
     body: [['A regra dos 15 dias', 'Nos 15 dias que antecedem a divulgação das informações trimestrais e das demonstrações financeiras anuais, a companhia, os controladores, os diretores e os membros dos conselhos não podem negociar as ações dela. A proibição vale mesmo que a pessoa não conheça o conteúdo do resultado.'],
@@ -20,14 +20,14 @@ export const GUIDES = [
     lead: 'Uma venda chama a atenção e às vezes assusta. Antes de reagir, faça quatro perguntas simples.',
     body: [['Quem vendeu?', 'Uma oferta do controlador, um fundo que encerra o investimento e um diretor que recebeu ações como parte do salário são situações muito diferentes. A página de cada empresa separa os grupos.'],
       ['Quanto, perto do habitual?', 'Compare com o histórico: um valor alto em reais pode ser comum para aquele grupo. As barras por ano ajudam a ver isso em segundos.'],
-      ['Foi uma vez ou é uma sequência?', 'Uma única data costuma ser uma oferta ou uma necessidade pessoal. Vendas repetidas, por vários grupos, merecem mais atenção.'],
+      ['Foi uma vez ou é uma sequência?', 'Uma única data pode coincidir com uma oferta ou outra operação específica. Vendas repetidas permitem investigar o contexto em vários períodos, sem demonstrar um motivo.'],
       ['Existe outro motivo?', 'Pagar impostos, comprar uma casa, organizar a sucessão, diversificar o patrimônio: a vida acontece também para quem dirige empresas. O documento oficial raramente traz o motivo.']], sources: [VLMO] },
   { id: 'como-ler-uma-compra', icon: 'compra', title: 'Insiders comprando ações: o que isso diz, e o que não diz',
     lead: 'Há muitos motivos para vender e menos motivos para comprar. Ainda assim, uma compra não é uma promessa.',
-    body: [['O que ela mostra', 'Alguém que conhece a empresa colocou dinheiro próprio nela, àquele preço. É uma informação útil, sobretudo quando várias pessoas fazem o mesmo.'],
+    body: [['O que ela mostra', 'Um grupo interno declarou uma compra elegível. O registro informa uma negociação, mas não permite identificar quantas pessoas distintas negociaram, a origem dos recursos ou a motivação.'],
       ['O que ela não mostra', 'Não mostra o prazo da pessoa, nem o tamanho do resto do patrimônio dela. Quem está dentro também erra sobre o preço.'],
       ['Cuidado com as reorganizações', 'Um controlador pode comprar de outra empresa do mesmo grupo, ou em uma oferta de fechamento de capital. O valor é enorme, mas o sinal é outro. Verifique a data e o número de operações.'],
-      ['Um bom hábito', 'Anote o preço médio das compras e volte à página no mês seguinte. A pergunta útil não é se o insider comprou, mas se continua comprando.']], sources: [VLMO] },
+      ['Um bom hábito', 'Compare quantidades e valores declarados, observando o grupo, o mês e eventuais retificações. O preço médio histórico não é preço-alvo nem previsão de desempenho.']], sources: [VLMO] },
   { id: 'formulario-4-empresas-brasileiras', icon: 'documento', title: 'Formulário 4: a declaração com nome das empresas brasileiras nos EUA',
     lead: 'Desde 18 de março de 2026, diretores e conselheiros de empresas estrangeiras registradas nos Estados Unidos declaram seus negócios com nome e cargo.',
     body: [['O que mudou', 'Uma lei americana, a Holding Foreign Insiders Accountable Act, estendeu essa obrigação aos diretores e conselheiros de emissores estrangeiros com ações registradas nos Estados Unidos. É o caso de várias empresas brasileiras.'],
@@ -41,3 +41,43 @@ export const GUIDES = [
       ['Por que os totais não batem', 'Os prazos, os títulos e as pessoas obrigadas a declarar são diferentes. Por isso o Webjornal nunca soma as duas fontes.'],
       ['Qual abrir primeiro', 'Para a tendência de uma empresa, comece pela página dela, com o histórico da CVM. Para saber quem fez o quê nesta semana, veja as declarações com nome.']], sources: [R44, SEC, VLMO] },
 ];
+
+
+// Primeira presença comprovada pelo workflow 52201868598 (28/12/2026 UTC).
+// Não representa necessariamente a primeira publicação. A revisão editorial abaixo tem data fixa.
+const firstSeen='2026-12-28', edition='2026-12-31';
+const additions={
+  'o-que-e-um-insider':['Como citar sem atribuir um nome','Se um documento VLMO informa compras do grupo Diretoria, a redação deve escrever que o grupo declarou compras. Não transforme isso no nome de um diretor. O número de operações também não é o número de pessoas. Para verificar uma declaração nominal, consulte o documento correspondente da SEC quando houver.'],
+  'periodo-vedado':['Como apurar uma data','Registre a data de negociação, a data efetiva de divulgação do resultado e a referência da declaração. São datas diferentes. Consulte o calendário e os comunicados oficiais da companhia e leia as exceções no texto consolidado da norma antes de tirar conclusões.'],
+  'como-ler-uma-venda':['Exemplo hipotético para conferir o contexto','Uma companhia pode registrar vendas de R$ 10 milhões em um mês e R$ 1 milhão no outro. A diferença é observável; a razão da diferença não é. Verifique se houve uma oferta pública, retificação ou mudança nos grupos que registraram operações.'],
+  'como-ler-uma-compra':['Valores brutos e saldo','Em um exemplo hipotético, compras de R$ 3 milhões e vendas de R$ 2 milhões totalizam R$ 5 milhões de volume bruto e R$ 1 milhão de saldo comprador. Esses números não são capital novo da companhia, lucro ou uma indicação de retorno.'],
+  'formulario-4-empresas-brasileiras':['Conferência antes de citar','Abra o documento original, confirme o emissor, o código da operação, a moeda, a data e se há uma declaração retificadora. A data de entrega não é necessariamente a da negociação. Não some registros SEC ao agregado mensal CVM: eles podem se referir às mesmas operações.'],
+  'cvm-ou-sec':['Como evitar uma dupla contagem','Organize as duas fontes em tabelas distintas, com moeda e período identificados. O mesmo emissor pode aparecer em ambas. Uma coincidência de data e valor não basta para concluir que duas linhas representam a mesma pessoa ou transação. Não converta nem consolide valores sem metodologia documentada.']
+};
+const newGuides=[
+  {id:'como-apurar-dados-cvm',icon:'lupa',title:'Como apurar negociações de insiders na CVM: guia para jornalistas',lead:'Um roteiro para encontrar uma companhia, conferir números e citar a declaração sem atribuir ao indivíduo o que só consta por grupo.',body:[
+    ['1. Delimite a pergunta','Antes de procurar um número, defina companhia, intervalo e sentido da negociação. Uma redação que investiga vendas em novembro precisa de uma seleção diferente de uma que investiga todas as compras de um setor durante um ano. Anote o critério para que outro jornalista possa repetir o recorte.'],
+    ['2. Identifique a fonte e o grupo','A base VLMO da CVM reúne dados por companhia e grupo interno. No explorador Webjornal, selecione o mês e a empresa. Abra a página da companhia para entender quais grupos declararam operações. Não confunda CNPJ do emissor com identidade de quem negociou. Se a informação for nominal, a fonte deve identificá-la explicitamente.'],
+    ['3. Confira o que compõe o total','Os valores exibidos pelo Webjornal somam compras e vendas elegíveis de ações e units da própria companhia. Operações com preços em verificação ficam fora dos totais monetários. Uma oferta pública pode concentrar um volume grande. Confira os documentos pertinentes e o critério de inclusão antes de usar um número como manchete.'],
+    ['4. Preserve uma cópia','Exporte o CSV da seleção, registre o endereço da página e a data em que você consultou os dados. Retificações posteriores podem modificar a série. Para reproduzir o total, filtre o mesmo mês e agrupe pelo identificador da companhia; some compras e vendas separadamente. Não some linhas repetidas de uma mesma versão.'],
+    ['5. Escreva o que a evidência demonstra','Um exemplo hipotético: o grupo Diretoria declarou R$ 2 milhões em compras elegíveis no mês. Essa frase não afirma que um determinado diretor fez a compra nem que considera a ação barata. Se a empresa publicar um comunicado relacionado, leia o documento completo e solicite esclarecimento quando a causa permanecer incerta.'],
+    ['Antes de fechar a pauta','Confira unidade monetária, data de referência, última entrega, versão da fonte, cobertura e metodologia. Se a informação for incompleta, descreva o limite. Um leitor deve conseguir localizar os dados que sustentam a matéria.']
+  ],sources:[VLMO],related:['cvm-ou-sec','como-citar-dados-webjornal','como-comparar-insiders-mes']},
+  {id:'como-comparar-insiders-mes',icon:'equilibrio',title:'Como comparar compras e vendas de insiders entre meses',lead:'Compare o mesmo conjunto de companhias, separe valores de contagens e preserve os meses sem registro.',body:[
+    ['Escolha o denominador','O total de todos os registros disponíveis responde quanto apareceu na base em um mês. Uma comparação pareada responde quanto mudou entre as companhias com registros em ambos os meses. As duas medidas podem divergir quando a cobertura muda. Nenhuma delas mede, sozinha, a totalidade do mercado.'],
+    ['Calcule compras, vendas e saldo separadamente','Compras e vendas são grandezas positivas no arquivo de exportação. Saldo é compras menos vendas. Exemplo hipotético: compras de R$ 10 milhões e vendas de R$ 15 milhões resultam em saldo de menos R$ 5 milhões e volume bruto de R$ 25 milhões. Um saldo igual entre períodos pode esconder volumes muito diferentes.'],
+    ['Compare a mesma companhia em dois períodos','No CSV, a unidade do explorador é companhia-mês; na base JSON, companhia-mês-grupo. Agrupe o JSON antes de comparar. Use o identificador CNPJ quando estiver disponível e não una empresas apenas porque têm nomes parecidos. Para comparação pareada, mantenha somente os identificadores presentes nos dois períodos.'],
+    ['Trate ausência como ausência','Uma empresa que não aparece no mês não deve receber automaticamente compras ou vendas iguais a zero. Uma linha existente com totais iguais pode corresponder a valores excluídos, indisponíveis ou efetivamente iguais. Documente o critério antes de calcular percentuais.'],
+    ['Evite percentuais enganosos','Se o valor inicial for zero, a taxa de crescimento relativa não é definida. Mostre os dois montantes e a diferença absoluta. Uma comparação nominal em reais não está ajustada pela inflação. Não misture reais e dólares nem adicione formulários SEC ao total CVM.'],
+    ['Concentração e distribuição','Uma operação grande pode dominar a soma. Mostre quantas companhias têm saldo comprador ou vendedor e, separadamente, a participação das maiores operações no conjunto. O barômetro, a amplitude e o estudo de concentração oferecem recortes complementares, sem inferir motivos ou retornos.']
+  ],sources:[VLMO],related:['como-apurar-dados-cvm','como-citar-dados-webjornal','como-ler-uma-compra']},
+  {id:'como-citar-dados-webjornal',icon:'documento',title:'Como citar dados CVM e Webjornal em reportagens e gráficos',lead:'Formato de crédito, período, licença e arquivo para reprodução de uma análise.',body:[
+    ['Crédito junto ao número','Indique Webjornal, a fonte CVM/VLMO, o intervalo de referência e o endereço permanente da página. Não apresente o Webjornal como fonte governamental. Quando a informação vier de um documento SEC, identifique o documento SEC e o emissor em vez de usar a atribuição CVM.'],
+    ['Um modelo de citação','Fonte: Webjornal, cálculos sobre os dados públicos CVM/VLMO; período: [mês/ano]; consulta: [data]; [URL]. Substitua os campos pela seleção realmente utilizada. Se o gráfico resultar de um recorte próprio, explique o filtro e que a elaboração do gráfico é sua.'],
+    ['Guarde a evidência','Baixe a tabela CSV ou a base JSON e conserve a cópia utilizada. Anote se o número vem da série mensal, da comparação pareada ou de um ranking. Se o valor for recalculado, registre a fórmula, a unidade monetária, a seleção e o tratamento de registros ausentes.'],
+    ['Reutilização de dados','A página Fontes e licenças identifica a ODbL 1.0 para a base derivada CVM. Consulte o texto da licença para as condições de atribuição e compartilhamento de bases derivadas; fotografias, logotipos e outros materiais possuem condições próprias. Não trate uma licença de dados como autorização geral sobre imagens ou marcas.'],
+    ['O que não se pode concluir','O VLMO por grupo não identifica a pessoa que comprou ou vendeu. Um total de compras não mede confiança individual, rentabilidade ou um ilícito. Não use um ranking como prova de motivação. Apresente limitações e procure os documentos específicos quando disponíveis.'],
+    ['Quando um número mudar','A CVM pode receber retificações. Compare a data e a versão da fonte, sinalize a mudança na matéria e use o formulário de correções se houver divergência. O arquivo guardado mostra qual versão embasou a publicação original.']
+  ],sources:[VLMO,['Open Database License 1.0','https://opendatacommons.org/licenses/odbl/1-0/']],related:['como-apurar-dados-cvm','como-comparar-insiders-mes','cvm-ou-sec']}
+];
+export const GUIDES=[...legacy.map(g=>({...g,firstSeen,edition,body:[...g.body,additions[g.id]]})),...newGuides.map(g=>({...g,edition,published:edition}))];
