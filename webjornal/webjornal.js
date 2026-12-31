@@ -47,3 +47,29 @@
   const subject = $('assunto'), wanted = new URLSearchParams(location.search).get('assunto');
   if (subject && [...subject.options].some(o => o.value && o.value === wanted)) subject.value = wanted;
 }
+
+
+// Explorador da imprensa: filtros e exportação local, sem novas requisições.
+{
+  const filters=document.getElementById('press-filters'), table=document.getElementById('press-table');
+  if(filters && table){
+    const $=id=>document.getElementById(id), rows=[...table.tBodies[0].rows];
+    const month=$('press-month'), sector=$('press-sector'), search=$('press-search'), sort=$('press-sort'), exp=$('press-export');
+    const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const cell=s=>'"'+(/^[\s]*[=+@-]/.test(s)?"'":"")+s.replace(/"/g,'""')+'"';
+    const value=(r,k)=>k==='volume'?Math.abs(+r.dataset.net):k==='negative'?-r.dataset.net:+r.dataset[k];
+    month.value=rows[0]?.dataset.month||'';
+    const draw=()=>{
+      const q=plain(search.value.trim()), visible=rows.filter(r=>(!month.value||r.dataset.month===month.value)&&(!sector.value||r.dataset.sector===sector.value)&&plain(r.cells[1].textContent).includes(q));
+      visible.sort((a,b)=>value(b,sort.value)-value(a,sort.value)||b.dataset.month.localeCompare(a.dataset.month)||a.cells[1].textContent.localeCompare(b.cells[1].textContent,'pt-BR'));
+      const set=new Set(visible);
+      for(const r of rows)r.hidden=!set.has(r);
+      for(const r of visible)table.tBodies[0].append(r);
+      $('press-count').textContent=visible.length.toLocaleString('pt-BR')+' registros companhia-mês. '+(!visible.length?'Nenhum dado com estes filtros.':'');
+      const lines=['mes,companhia,setor,compras_brl,vendas_brl,saldo_brl,fonte',...visible.map(r=>[cell(r.dataset.month),cell(r.cells[1].textContent),cell(r.dataset.sector),r.dataset.bought,r.dataset.sold,r.dataset.net,cell(r.cells[1].querySelector('a').href)].join(','))];
+      exp.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+lines.join('\r\n')+'\r\n');
+    };
+    for(const input of [month,sector,search,sort])input.addEventListener(input===search?'input':'change',draw);
+    filters.hidden=false;draw();
+  }
+}

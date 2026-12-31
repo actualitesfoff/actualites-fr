@@ -4,6 +4,11 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Webjornal : outils journalistes et dates éditoriales (31 décembre 2026, ChatGPT)
+- Deux pages : /imprensa/explorador, filtre compagnie/mois/secteur, tri et export CSV local ; /imprensa/pautas, graphique des plus grands soldes et comparaison sur compagnies présentes aux deux périodes. Données CVM, sociétés agrégées, pas de personnes inventées, limites et sources affichées. Aucun nouveau Worker ni service payant.
+- Signature rédaction Webjornal et lien équipe, mois de référence et dernière remise CVM séparés ; date de première publication UTC vérifiée au cycle précédent pour les trois études comparatives. Dataset datePublished cohérent. Concentration avec export CSV. Pas de validation personnelle déclarée sans trace.
+- Tests locaux : node --test test/webjornal.test.mjs : 17 pass, 0 fail ; node --check webjornal/webjornal.js : succès. Test Chromium local non exécuté (binaire manquant) ; CI et production à vérifier. Toutes propositions presse uniquement en brouillon, aucun envoi.
+
 ## Webjornal : salle de presse et études comparatives (31 décembre 2026, ChatGPT)
 - Ajout des pages /imprensa, /estudos, /estudos/barometro, /estudos/setores et /estudos/amplitude : tableaux issus des agrégats CVM existants, périodes explicites, couverture, limites, Dataset JSON-LD, export CSV téléchargeable dans le HTML et lien JSON existant, licence ODbL. Les pages de séries n'annoncent pas une date de publication fictive. Page accueil, pied de page, sitemap et llms.txt raccordés. Aucun changement Worker, Analytics, sécurité ni collecte externe.
 - Tests locaux : node --test test/webjornal.test.mjs, 16 pass, 0 fail ; le test presse couvre les agrégats par compagnie, exclusion du mois partiel, classement inconnu, CSV et lien contact ; le test existant vérifie les liens internes. CI et production à confirmer.

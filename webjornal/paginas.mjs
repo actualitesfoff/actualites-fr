@@ -1,3 +1,4 @@
+import { editorial, download } from './imprensa.mjs';
 // Pages statiques du Webjornal (portugais du Brésil).
 import { GUIDES } from './guias.mjs';
 import { icon, wave } from './icones.mjs';
@@ -165,7 +166,7 @@ export function personPage({ person: p, known }) {
 }
 
 // Étude descriptive originale : concentration par compagnie, jamais par personne.
-export function concentrationPage({ groups, month }) {
+export function concentrationPage({ groups, month, delivered }) {
   const from = `${Number(month.slice(0, 4)) - 1}${month.slice(4)}`;
   const selected = groups.filter(g => g.month > from && g.month <= month);
   const rows = ranking(selected), t = sum(selected);
@@ -177,7 +178,7 @@ export function concentrationPage({ groups, month }) {
   return layout({ path: '/estudos/concentracao', title: 'Concentração das compras e vendas de insiders na bolsa brasileira', index: t.bought > 0 || t.sold > 0,
     description: `Nos 12 meses até ${monthYear(month)}, as operações declaradas à CVM em ${rows.length} companhias totalizaram ${reais(t.bought)} em compras e ${reais(t.sold)} em vendas.`,
     hero: cover('Onde se concentram as compras e vendas de insiders?', `Nos 12 meses até ${monthYear(month)}, foram registrados ${reais(t.bought)} em compras e ${reais(t.sold)} em vendas em ${rows.length} companhias.`, 'paulista'),
-    body: side('bought', 'Maiores compras', t.bought) + side('sold', 'Maiores vendas', t.sold) + section('Como calculamos', '<p>Somamos os valores elegíveis por companhia e dividimos os cinco maiores totais pelo total de cada sentido, separadamente. A base inclui grupos internos, não pessoas identificadas; excluímos preços em verificação dos valores. Não somamos dados da SEC, não inferimos coordenação e não medimos retorno de investimento.</p>' + NOTE + '<p><a href="/dados.json">Dados derivados (JSON, ODbL)</a> · <a href="/mes/' + month + '">Último mês completo</a> · <a href="/rankings">Outros rankings</a></p>') });
+    body: section('',editorial(month,delivered)) + side('bought', 'Maiores compras', t.bought) + side('sold', 'Maiores vendas', t.sold) + section('Exportar dados',download('webjornal-concentracao-'+month,[['companhia','compras_brl','vendas_brl'],...rows.map(r=>[r.label||r.short||r.id,r.bought,r.sold])])) + section('Como calculamos', '<p>Somamos os valores elegíveis por companhia e dividimos os cinco maiores totais pelo total de cada sentido, separadamente. A base inclui grupos internos, não pessoas identificadas; excluímos preços em verificação dos valores. Não somamos dados da SEC, não inferimos coordenação e não medimos retorno de investimento.</p>' + NOTE + '<p><a href="/dados.json">Dados derivados (JSON, ODbL)</a> · <a href="/mes/' + month + '">Último mês completo</a> · <a href="/rankings">Outros rankings</a></p>') });
 }
 
 export function guidePage(g) {
@@ -206,3 +207,4 @@ export function indexes({ companies, sectors, months, years, people, bodies, new
       hero: cover('Entenda em poucos minutos', 'Sem jargão, com o link para a regra oficial.', 'patio'), body: section('', cards(GUIDES.map(g => ({ url: '/guia/' + g.id, icon: g.icon, name: g.title, text: esc(g.lead) }))) + '<p><a class="botao" href="/glossario">Abrir o glossário</a></p>') }),
   };
 }
+
