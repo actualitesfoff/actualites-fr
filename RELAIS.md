@@ -3,6 +3,10 @@
 Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État courant, Décisions en attente, Priorités,
 Journal (entrée la plus récente en premier).
 
+## Rédaction programmée et accès inter-comptes (31 décembre 2026)
+- PR 65 fusionnée 8b6911c ; premier passage 52975833901 : mode probe, sourceFresh=true, eligibleRows=91, drafts=0, decisions=0, published=0, privateStore=true ; 17 tests réussis, base D1 isolée accessible via GitHub. Créneaux automatiques 06:30/11:30/17:30, contrôles d’échéance 08:00/12:30/18:30.
+- Compte Garderi confirmé : domaine actualites.fr et Worker actualites-domaine, équipe Access existante ; ancien atelier réservé au propriétaire, inchangé. Le compte Pages distinct reste accessible via le secret GitHub existant. Préparation du relais dédié et du déploiement de l’origine privée ; politique Access individuelle, aucun email privé en dépôt, vérification RS256 et AUD, refus anonyme et inter-origine, machine non exposée. Configuration désactivée en attente de l’autorisation ciblée pour le nouveau sous-domaine sur le compte partagé.
+- Tests locaux : 22 pass, 0 fail. Publication publique et login réel non testés, aucun envoi d’invitation ni changement sur le compte partagé, coût supplémentaire 0 €. Voir docs/editorial-acces-intercomptes.md.
 
 ## Publication groupée : contrôle de continuité et origine Pages (31 décembre 2026, Codex)
 - PR 63 fusionnée 8b64ed28 ; CI 52973701908 : 235 tests, 235 réussis, 0 échec. Build réel 52973801651 : 1189 sociétés, 2134 déclarants, 17 lettres, 3323/3323 fiches atteignables, 0 orpheline, 6965 fichiers. Déploiement suspendu avant téléversement par le HTTP 403 du domaine public sur sitemap-site.xml depuis le runner.

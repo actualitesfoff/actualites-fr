@@ -28,7 +28,8 @@ async function bodyWithin(req,max){
   const buffer=new Uint8Array(len);let off=0;for(const value of all){buffer.set(value,off);off+=value.length;}
   return new TextDecoder('utf-8',{fatal:true}).decode(buffer);
 }
-function sameOrigin(req,env){return env.EDITOR_ORIGIN&&new URL(req.url).origin===env.EDITOR_ORIGIN&&req.headers.get('Origin')===env.EDITOR_ORIGIN;}
+function allowedOrigin(req,env){return Boolean(env.EDITOR_ORIGIN)&&[env.EDITOR_ORIGIN,env.EDITOR_INTERNAL_ORIGIN].includes(new URL(req.url).origin);}
+function sameOrigin(req,env){return allowedOrigin(req,env)&&req.headers.get('Origin')===env.EDITOR_ORIGIN;}
 const dayAt=now=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
 async function systemRun(request,env,now){
   if(!machineAuthorized(request,env))return response('Interdit',403);
@@ -56,7 +57,7 @@ export function makeHandler({authorize=editorAuthorized,clock=()=>new Date().toI
       const path=new URL(request.url).pathname;
       if(path==='/system/run')return await systemRun(request,env,clock());
       if(!await authorize(request,env))return response('Accès privé',403);
-      if(!env.EDITOR_ORIGIN||new URL(request.url).origin!==env.EDITOR_ORIGIN)return response('Origine non autorisée',403);
+      if(!allowedOrigin(request,env))return response('Origine non autorisée',403);
       if(path==='/'&&request.method==='GET')return listing(await listArticles(env.DB));
       const match=path.match(/^\/article\/([^/]+)$/);if(!match||!idOk(match[1]))return response('Introuvable',404);
       const a=await getArticle(env.DB,match[1]);if(!a)return response('Introuvable',404);

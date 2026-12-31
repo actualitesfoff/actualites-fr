@@ -21,3 +21,5 @@ Les tests utilisent une vraie base SQLite en mémoire via un adaptateur de l'API
 5. Intégrer le rendu NewsArticle, images originales et sitemap Google Actualités, et vérifier les URL en production. Sans ces étapes, ne pas annoncer un CMS opérationnel.
 
 Références : https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/ et https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/
+
+Voir [accès inter-comptes](../../docs/editorial-acces-intercomptes.md) : le déploiement est maintenant préparé, désactivé tant que la politique dédiée n’est pas confirmée.

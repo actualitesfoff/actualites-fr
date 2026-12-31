@@ -1,0 +1,9 @@
+# Accès éditorial inter-comptes
+
+Le domaine et l'équipe Access sont sur le compte historique Garderi; le projet Pages et la base privée actualites-fr-editorial sont sur le compte de production distinct. Aucun transfert, aucun accès aux bases d'autres sites. L'atelier historique appartient à une autre application (propriétaire seul) et reste inchangé.
+
+Le nouveau sous-domaine proposé redaction.actualites.fr nécessite un accord ciblé sur la création de l'application Access, de sa politique à adresse unique, et du routage dédié sur le compte partagé. Pas d'envoi d'invitation. L'origine D1 est déployée par le jeton GitHub existant; elle refuse toute requête sans JWT Access signé de l'audience dédiée et identité humaine. Le relais vérifie en plus l'adresse exacte, stockée comme secret Cloudflare, transmet exclusivement le JWT et les en-têtes nécessaires et interdit la route machine. Toutes les réponses sont privées, sans cache ni indexation. La décision d'accès dans le compte émetteur doit rester limitée à l'unique personne autorisée. L'accès direct au backend reste refusé aux personnes sans assertion valide de cette application; les URL de preview sont désactivées.
+
+Déploiement : config/editorial-access.json reste disabled tant que le nouvel Access n'est pas créé et contrôlé. Après vérification de la politique, mettre l'audience (identifiant non secret) et activer. Le workflow editorial-access.yml déploie seulement le Worker actualites-editorial et vérifie le refus anonyme, sans écriture de brouillon. Relier ensuite le relais dédié au sous-domaine, tester le refus sans jeton et demander à Max de se connecter avec son adresse. Ne pas annoncer le login réel sans vérification. La publication sur le site reste indépendante et non activée.
+
+Tests locaux : node --test test/editorial*.test.mjs. Les scénarios testent JWT RSA réel, refus d'un autre AUD, proxy sans cookies, refus des POST hors origine et des redirections externes.

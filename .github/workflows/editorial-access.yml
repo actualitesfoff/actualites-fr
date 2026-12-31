@@ -1,0 +1,32 @@
+name: Interface privée de rédaction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'config/editorial-access.json'
+      - 'scripts/deploy-editorial.mjs'
+      - 'worker/editorial/**'
+      - 'lib/editorial.mjs'
+      - '.github/workflows/editorial-access.yml'
+permissions:
+  contents: read
+concurrency:
+  group: editorial-access
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test/editorial*.test.mjs
+      - name: Déployer l’origine privée
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node scripts/deploy-editorial.mjs

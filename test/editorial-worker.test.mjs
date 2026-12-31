@@ -79,3 +79,12 @@ test('Cycle machine: fraîcheur, quota borné, aucune publication ni fausse vali
  assert.ok((await listArticles(DB)).every(a=>a.status==='ready'&&a.publishedAt===null&&a.reviewedAt===null));
  assert.equal((await handle(request('/'),config)).status,403);
 });
+test('origine dédiée : assertion signée de la seule application, pas de simple en-tête email',async()=>{
+ const cfg={...env,EDITOR_EMAIL:undefined,EDITOR_INTERNAL_ORIGIN:'https://backend.test',ACCESS_DEDICATED_POLICY:'true'};
+ const validate=token=>editorAuthorized(new Request('https://backend.test/',{headers:{'X-Editorial-Access-Assertion':token}}),cfg,{fetcher,now:Date.parse(now)});
+ assert.equal(await validate(jwt()),true);
+ assert.equal(await validate(jwt({aud:['another-application']})),false);
+ assert.equal(await validate(jwt({email:''})),false);
+ assert.equal(await validate(jwt({type:'org'})),false);
+ assert.equal(await editorAuthorized(new Request('https://backend.test/',{headers:{'Cf-Access-Authenticated-User-Email':email}}),cfg,{fetcher,now:Date.parse(now)}),false);
+});
