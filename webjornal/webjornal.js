@@ -73,3 +73,32 @@
     filters.hidden=false;draw();
   }
 }
+
+
+// Gráfico editorial em PNG: renderização local, com crédito e origem incorporados.
+{
+  const button=document.getElementById('press-png'), data=document.getElementById('press-chart-data');
+  if(button && data){
+    const {month,rows}=JSON.parse(data.textContent);
+    button.hidden=false;
+    button.addEventListener('click',()=>{
+      const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=1040;
+      const ctx=canvas.getContext('2d'); if(!ctx)return;
+      ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1600,1040);
+      ctx.fillStyle='#07382f';ctx.font='bold 38px sans-serif';ctx.fillText('Webjornal | Maiores saldos absolutos',55,65);
+      ctx.font='25px sans-serif';ctx.fillText('Mês de referência: '+month+' · Valores declarados em R$',55,108);
+      ctx.font='bold 22px sans-serif';ctx.fillStyle='#c8402b';ctx.fillText('Vendas',405,160);ctx.fillStyle='#0a7a55';ctx.fillText('Compras',1010,160);
+      const maximum=Math.max(1,...rows.flatMap(r=>[r[1],r[2]])), fmt=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+      rows.forEach(([name,bought,sold],i)=>{
+        const y=188+i*74,xl=690,xr=910,max=440;
+        ctx.fillStyle='#c8402b';ctx.fillRect(xl-max*sold/maximum,y,max*sold/maximum,22);
+        ctx.fillStyle='#0a7a55';ctx.fillRect(xr,y,max*bought/maximum,22);
+        ctx.fillStyle='#0c2a25';ctx.font='bold 21px sans-serif';ctx.textAlign='center';ctx.fillText(name,800,y+17,205);
+        ctx.font='20px sans-serif';ctx.textAlign='right';ctx.fillText(fmt.format(sold),xl,y+49,440);ctx.textAlign='left';ctx.fillText(fmt.format(bought),xr,y+49,440);
+      });
+      ctx.textAlign='left';ctx.font='22px sans-serif';ctx.fillStyle='#07382f';ctx.fillText('Fonte: Webjornal · CVM/VLMO · dados agregados por companhia; valores arredondados no gráfico.',55,975,1490);
+      ctx.fillText('www.webjornal.com/imprensa/pautas · ODbL 1.0 · Não é recomendação de investimento.',55,1010,1490);
+      const a=document.createElement('a');a.download='webjornal-pautas-'+month+'.png';a.href=canvas.toDataURL('image/png');a.click();
+    });
+  }
+}
