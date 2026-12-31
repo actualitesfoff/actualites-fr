@@ -4,6 +4,12 @@ Point d'entrée unique pour reprendre le chantier. Lire dans l'ordre : État cou
 Journal (entrée la plus récente en premier).
 
 
+## Rédaction programmée et relecture facultative (31 décembre 2026, Codex)
+- Demande du porteur du projet : Max Wog supervise et peut corriger/bloquer, mais son silence ne retarde pas une publication contrôlée. Horaire Paris/Bruxelles 06:30, 11:30, 17:30 pour les rédactions ; échéances 08:00, 12:30, 18:30. Cible 5–10 articles originaux seulement si l'actualité le justifie.
+- Lot 1 : lib/editorial.mjs, machine d'état et candidats factuels sourcés ; refus des doublons, absence ou modification de preuve, devise inconnue, rédaction tardive ; statut prêt séparé de publication réelle ; correction conserve date publiée et journalise intervention effective. Pas d'attribution fictive à Max.
+- Tests locaux : node --test test/editorial.test.mjs, 10 réussis, 0 échec ; simulation sans publication sur 38 opérations de la lettre réelle du 30/12 : 3 candidats dans le créneau du 30/12, 0 au créneau du 31/12 car dates trop anciennes. Les contrôles portent sur les données normalisées, pas une relecture indépendante de tous les PDF. Le module ne constitue pas un CMS opérationnel. La création d'une tâche ChatGPT a été refusée (5 tâches actives sur 5) ; aucune tâche existante désactivée.
+- Suite : docs/redaction.md. D1 et interface privée avec identité authentifiée et versionnement, ordonnanceur, publication Pages et vérification de la version publique, intégration Google News. Aucun email envoyé, pas de configuration de production ni de nouvelle ressource ; budget supplémentaire 0 €. CI complète à confirmer.
+
 ## Webjornal : outils journalistes et dates éditoriales (31 décembre 2026, ChatGPT)
 - Deux pages : /imprensa/explorador, filtre compagnie/mois/secteur, tri et export CSV local ; /imprensa/pautas, graphique des plus grands soldes et comparaison sur compagnies présentes aux deux périodes. Données CVM, sociétés agrégées, pas de personnes inventées, limites et sources affichées. Aucun nouveau Worker ni service payant.
 - Signature rédaction Webjornal et lien équipe, mois de référence et dernière remise CVM séparés ; date de première publication UTC vérifiée au cycle précédent pour les trois études comparatives. Dataset datePublished cohérent. Concentration avec export CSV. Pas de validation personnelle déclarée sans trace.
