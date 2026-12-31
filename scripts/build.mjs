@@ -44,7 +44,7 @@ writeFileSync(worker, source.replace(ligne, `export const GABARIT = ${JSON.strin
 const home = path.join(OUT, 'index.html');
 const html = readFileSync(home, 'utf8');
 if (!/<footer[\s\S]*?<\/footer>/.test(html)) throw new Error('pied de page de la home introuvable');
-writeFileSync(home, html.replace('</nav>', '<a href="societes/">Sociétés</a><a href="dirigeants/">Déclarants</a><a href="analyses/">Analyses</a><a href="barometre-declarations/">Études</a></nav>').replace(/<footer[\s\S]*?<\/footer>/, footer('')));
+writeFileSync(home, html.replace('</nav>', '<a href="actualites/">Actualités</a><a href="societes/">Sociétés</a><a href="dirigeants/">Déclarants</a><a href="analyses/">Analyses</a><a href="barometre-declarations/">Études</a></nav>').replace(/<footer[\s\S]*?<\/footer>/, footer('')));
 
 let state = {};
 let status = null;
@@ -91,7 +91,7 @@ if (releve.dirigeants || releve.journal) {
 }
 if (!renderedHome.includes(anchor)) throw new Error('Emplacement des dossiers absent');
 writeFileSync(home, renderedHome.replace(anchor, () => discoveryHtml + anchor)
-  .replace('</head>', '<link rel="alternate" type="application/atom+xml" title="Analyses Actualites.fr" href="/analyses.xml">\n</head>'));
+  .replace('</head>', '<link rel="alternate" type="application/atom+xml" title="Actualités Actualites.fr" href="/actualites.xml">\n<link rel="alternate" type="application/atom+xml" title="Analyses Actualites.fr" href="/analyses.xml">\n</head>'));
 for (const [rel, content] of Object.entries(files)) {
   const file = path.join(OUT, rel);
   if (!file.startsWith(OUT + path.sep)) throw new Error('chemin refusé : ' + rel);

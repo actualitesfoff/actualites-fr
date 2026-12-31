@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { letterNews, letterNewsSchema, newsSitemap } from '../lib/google-news.mjs';
 import { letterPage } from '../lib/pages.mjs';
 import { buildSite } from '../lib/site.mjs';
+import { newsVisuals, renderNewsVisual } from '../lib/news-visual.mjs';
 
 // Donnée fictive de qualification uniquement, aucun résultat financier réel.
 const item = {id:'fixture',source:'sec',accession:'test',date:'2026-12-29',filingDate:'2026-12-29',
@@ -50,4 +51,31 @@ test('News : assemblage, sitemap ordinaire conservé et seule édition récente 
   assert.ok(files['sitemap-news.xml'].includes('lettre/2026-12-30/'));
   assert.ok(!files['sitemap-news.xml'].includes('lettre/2026-12-28/'));
   assert.ok(!files['sitemap-news.xml'].includes('/societe/'));
+});
+
+test('News : images originales de trois proportions, données réelles de l’édition et indices HTML', ()=>{
+ const {files}=buildSite({state:{},letters:[recent],portfolio:{companies:[]},nowIso:recent.genereeLe,newsNowIso:now});
+ const vis=newsVisuals(recent);
+ assert.equal(vis.length,3);
+ assert.deepEqual(vis.map(v=>[v.width,v.height]),[[1200,675],[1200,900],[1200,1200]]);
+ for(const v of vis){
+  const image=files[v.path];assert.ok(Buffer.isBuffer(image));
+  assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(image.readUInt32BE(16),v.width);assert.equal(image.readUInt32BE(20),v.height);
+  assert.notDeepEqual(image,renderNewsVisual({...v,sec:v.sec+1},recent.date));
+ }
+ assert.deepEqual(newsVisuals({...recent,france:{declarations:-1}}),[]);
+ const html=files['lettre/2026-12-30/index.html'];
+ assert.match(html,/max-image-preview:large/);assert.match(html,/og:image/);
+ assert.match(html,/Arrêté à 06:30/);assert.match(html,/formulaires SEC et 0 déclarations AMF/);
+ assert.equal(JSON.parse(letterNewsSchema(letterNews(recent))).image.length,3);
+});
+test('News : rubrique et flux de découverte sans duplication ni fiches de données', ()=>{
+ const {files}=buildSite({state:{},letters:[recent,old],portfolio:{companies:[]},nowIso:recent.genereeLe,newsNowIso:now});
+ const hub=files['actualites/index.html'];
+ assert.match(hub,/rel="canonical" href="https:\/\/actualites.fr\/actualites\/"/);
+ assert.match(hub,/href="https:\/\/actualites.fr\/lettre\/2026-12-30\/"/);
+ assert.ok(files['sitemap-site.xml'].includes('/actualites/'));
+ assert.equal((files['actualites.xml'].match(/<entry>/g)||[]).length,2);
+ assert.ok(!files['actualites.xml'].includes('/societe/'));
 });
