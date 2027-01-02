@@ -1,0 +1,110 @@
+<ownershipDocument>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-29</periodOfReport>
+
+    <issuer>
+        <issuerCik>0001829635</issuerCik>
+        <issuerName>Transcode Therapeutics, Inc.</issuerName>
+        <issuerTradingSymbol>RNAZ</issuerTradingSymbol>
+        <issuerForeignTradingSymbol />
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002147448</rptOwnerCik>
+            <rptOwnerName>DEFJ, LLC</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>0</isOfficer>
+            <isTenPercentOwner>1</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle />
+            <otherText />
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001297567</rptOwnerCik>
+            <rptOwnerName>CK Life Sciences Intl (Holdings) Inc</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>0</isOfficer>
+            <isTenPercentOwner>1</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle />
+            <otherText />
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <derivativeTable>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>Convertible Promissory Note</value>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <footnoteId id="F1" />
+                <footnoteId id="F2" />
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2026-12-29</value>
+            </transactionDate>
+            <deemedExecutionDate />
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+                <footnoteId id="F1" />
+                <footnoteId id="F2" />
+            </transactionCoding>
+            <transactionTimeliness />
+            <transactionAmounts>
+                <transactionShares>
+                    <value>1000000</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>1000000</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <footnoteId id="F1" />
+                <footnoteId id="F2" />
+            </exerciseDate>
+            <expirationDate>
+                <footnoteId id="F1" />
+                <footnoteId id="F2" />
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>1282052</value>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>1000000</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                    <footnoteId id="F3" />
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+    </derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">On December 29, 2026, DEFJ purchased a convertible promissory note from the Issuer with an aggregate principal amount of $1,000,000.</footnote>
+        </footnotes>
+
+    </ownershipDocument>
