@@ -1,0 +1,22 @@
+# Webjornal
+
+> Compras e vendas de ações por insiders de 425 companhias brasileiras, com resultados, acionistas, remuneração e comunicados, a partir de dados oficiais da CVM e da SEC. Último mês completo: 2026-11.
+
+- [Empresas de A a Z](https://www.webjornal.com/empresas)
+- [Setores](https://www.webjornal.com/setores)
+- [Arquivo mensal](https://www.webjornal.com/meses)
+- [Rankings](https://www.webjornal.com/rankings)
+- [Estudos comparativos](https://www.webjornal.com/estudos)
+- [Sala de imprensa](https://www.webjornal.com/imprensa)
+- [Explorador de dados CVM](https://www.webjornal.com/imprensa/explorador)
+- [Pautas para jornalistas](https://www.webjornal.com/imprensa/pautas)
+- [Estudo de concentração das compras e vendas](https://www.webjornal.com/estudos/concentracao)
+- [Fatos relevantes](https://www.webjornal.com/fatos-relevantes)
+- [Declarações com nome](https://www.webjornal.com/pessoas)
+- [Guias](https://www.webjornal.com/guias)
+- [Glossário](https://www.webjornal.com/glossario)
+- [Metodologia](https://www.webjornal.com/metodologia)
+- [Fontes e licenças (ODbL)](https://www.webjornal.com/fontes-e-licencas)
+- [Base derivada em JSON](https://www.webjornal.com/dados.json)
+
+Cite o Webjornal e a CVM. Informação, não recomendação de investimento.

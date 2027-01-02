@@ -1,0 +1,5 @@
+Contact: https://www.webjornal.com/contato?assunto=seguranca
+Expires: 2027-07-01T10:15:08.718Z
+Preferred-Languages: pt, en, fr
+Canonical: https://www.webjornal.com/.well-known/security.txt
+Policy: https://www.webjornal.com/seguranca
