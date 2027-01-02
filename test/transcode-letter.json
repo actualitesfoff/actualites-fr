@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-31",
+  "periode": {
+    "from": "2026-12-30",
+    "to": "2026-12-30"
+  },
+  "genereeLe": "2026-12-31T05:07:27.365Z",
+  "france": {
+    "declarations": 22,
+    "cessions": [],
+    "cessionsTotal": 6,
+    "achats": [],
+    "achatsTotal": 9,
+    "tardives": [],
+    "remises": 0
+  },
+  "etatsUnis": {
+    "documents": 114,
+    "ventes": [],
+    "ventesTotal": 65,
+    "achats": [
+      {
+        "id": "sec4:0001104659-26-141672:derive:0",
+        "source": "sec",
+        "accession": "0001104659-26-141672",
+        "url": "https://www.sec.gov/Archives/edgar/data/2147448/000110465926141672/0001104659-26-141672-index.htm",
+        "date": "2026-12-29",
+        "dateDebut": "2026-12-29",
+        "filingDate": "2026-12-30",
+        "issuer": {
+          "cik": "0001829635",
+          "name": "Transcode Therapeutics, Inc.",
+          "ticker": "RNAZ"
+        },
+        "owners": [
+          {
+            "cik": "0002147448",
+            "name": "DEFJ, LLC",
+            "roles": [
+              "Actionnaire de plus de 10 %"
+            ]
+          },
+          {
+            "cik": "0001297567",
+            "name": "CK Life Sciences Intl (Holdings) Inc",
+            "roles": [
+              "Actionnaire de plus de 10 %"
+            ]
+          }
+        ],
+        "codeLabel": "Achat sur le marché ou de gré à gré",
+        "direction": "achat",
+        "shares": 1000000,
+        "price": 1000000,
+        "priceIsAverage": false,
+        "value": 1000000000000,
+        "currency": null,
+        "lignes": 1,
+        "prixMin": 1000000,
+        "prixMax": 1000000,
+        "flags": [],
+        "plan10b5_1": null,
+        "companies": [],
+        "declarations": 1,
+        "urls": [
+          "https://www.sec.gov/Archives/edgar/data/2147448/000110465926141672/0001104659-26-141672-index.htm"
+        ]
+      },
+      {
+        "id": "sec4:0001193125-26-515031:action:0",
+        "source": "sec",
+        "accession": "0001193125-26-515031",
+        "url": "https://www.sec.gov/Archives/edgar/data/2042774/000119312526515031/0001193125-26-515031-index.htm",
+        "date": "2026-12-29",
+        "dateDebut": "2026-12-29",
+        "filingDate": "2026-12-30",
+        "issuer": {
+          "cik": "0002011498",
+          "name": "AGL Private Credit Income Fund",
+          "ticker": null
+        },
+        "owners": [
+          {
+            "cik": "0001362558",
+            "name": "Abu Dhabi Investment Authority",
+            "roles": [
+              "Actionnaire de plus de 10 %"
+            ]
+          },
+          {
+            "cik": "0001790748",
+            "name": "Platinum International Investment Holding RSC Ltd",
+            "roles": [
+              "Actionnaire de plus de 10 %"
+            ]
+          }
+        ],
+        "codeLabel": "Achat sur le marché ou de gré à gré",
+        "direction": "achat",
+        "shares": 1633797.673,
+        "price": 23.21,
+        "priceIsAverage": false,
+        "value": 37920443.99,
+        "currency": null,
+        "lignes": 1,
+        "prixMin": 23.21,
+        "prixMax": 23.21,
+        "flags": [],
+        "plan10b5_1": null,
+        "companies": [],
+        "declarations": 1,
+        "urls": [
+          "https://www.sec.gov/Archives/edgar/data/2042774/000119312526515031/0001193125-26-515031-index.htm"
+        ]
+      }
+    ],
+    "achatsTotal": 44
+  },
+  "sources": {
+    "sec": {
+      "statut": "ok",
+      "dernierSucces": "2026-12-31T05:07:27.365Z",
+      "enRetard": false
+    },
+    "amf": {
+      "statut": "ok",
+      "dernierSucces": "2026-12-31T05:07:27.365Z",
+      "enRetard": false
+    }
+  }
+}
